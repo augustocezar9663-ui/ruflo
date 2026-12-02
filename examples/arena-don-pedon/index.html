@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arena Don Pedon — Pizzaria</title>
+<meta name="description" content="Arena Don Pedon: pizzaria com delivery, consumo no local e retirada. Av. José Ribeiro da Costa, 7094 – Centro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#e3262d; --red-dark:#b3141b; --black:#0d0d0f; --ink:#17171a;
+    --card:#1d1d21; --line:#2c2c31; --white:#fff; --muted:#b9b9c0; --yellow:#ffd21f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Poppins,system-ui,sans-serif;background:var(--black);color:var(--white);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{width:min(1120px,92%);margin:auto}
+  .display{font-family:"Bebas Neue",Impact,sans-serif;letter-spacing:1px;line-height:1}
+  .red{color:var(--red)}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(13,13,15,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+  .brand span{font-family:"Bebas Neue";font-size:1.7rem;letter-spacing:1px}
+  .menu{display:flex;gap:28px;list-style:none;font-weight:500}
+  .menu a:hover{color:var(--red)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border-radius:999px;font-weight:600;transition:.2s}
+  .btn-red{background:var(--red);color:#fff;box-shadow:0 8px 24px rgba(227,38,45,.35)}
+  .btn-red:hover{background:var(--red-dark);transform:translateY(-2px)}
+  .btn-ghost{border:2px solid var(--white)}
+  .btn-ghost:hover{background:var(--white);color:var(--black)}
+  .burger{display:none;background:none;border:0;color:#fff;font-size:1.8rem;cursor:pointer}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;padding:90px 0 110px;
+    background:radial-gradient(circle at 80% 40%,rgba(227,38,45,.28),transparent 55%),var(--black)}
+  .hero::before{content:"";position:absolute;inset:0;background:
+    linear-gradient(135deg,transparent 0 46%,rgba(227,38,45,.9) 46% 47%,transparent 47%) no-repeat,
+    linear-gradient(135deg,transparent 0 92%,var(--red) 92%) no-repeat;opacity:.5;pointer-events:none}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .tag{display:inline-block;background:var(--red);padding:6px 16px;border-radius:999px;font-size:.85rem;font-weight:600;margin-bottom:18px}
+  .hero h1{font-size:clamp(3.4rem,8vw,6.4rem)}
+  .hero p{color:var(--muted);font-size:1.1rem;max-width:520px;margin:18px 0 30px}
+  .hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+  .chip{border:1px solid var(--line);background:var(--ink);padding:8px 16px;border-radius:999px;font-size:.9rem}
+  .hero-img{position:relative;justify-self:center}
+  .hero-img .pizza{width:min(440px,80vw);aspect-ratio:1;object-fit:cover;border-radius:50%;
+    border:10px solid var(--ink);box-shadow:0 0 0 4px var(--red),0 30px 60px rgba(0,0,0,.6);animation:spin 60s linear infinite}
+  .hero-img .seal{position:absolute;left:-20px;bottom:10px;width:130px;height:130px;border-radius:50%;
+    object-fit:cover;border:4px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* Sections */
+  section{padding:90px 0}
+  .head{text-align:center;margin-bottom:50px}
+  .head h2{font-size:clamp(2.6rem,5vw,3.8rem)}
+  .head p{color:var(--muted);margin-top:8px}
+  .divider{width:80px;height:4px;background:var(--red);margin:14px auto 0;border-radius:4px}
+
+  /* Serviços */
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .service{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px;text-align:center;transition:.2s}
+  .service:hover{border-color:var(--red);transform:translateY(-4px)}
+  .service .ico{font-size:2.6rem}
+  .service h3{font-family:"Bebas Neue";font-size:1.9rem;letter-spacing:1px;margin:10px 0 6px}
+  .service p{color:var(--muted);font-size:.95rem}
+
+  /* Cardápio */
+  #cardapio{background:var(--ink)}
+  .tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:36px}
+  .tabs button{background:transparent;color:#fff;border:1px solid var(--line);padding:10px 22px;border-radius:999px;
+    font:600 .95rem Poppins;cursor:pointer;transition:.2s}
+  .tabs button.active,.tabs button:hover{background:var(--red);border-color:var(--red)}
+  .items{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .item{display:flex;justify-content:space-between;gap:18px;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:20px 22px}
+  .item h4{font-size:1.05rem}
+  .item p{color:var(--muted);font-size:.9rem}
+  .price{font-family:"Bebas Neue";font-size:1.7rem;color:var(--yellow);white-space:nowrap}
+  .note{text-align:center;color:var(--muted);font-size:.85rem;margin-top:24px}
+
+  /* Promo */
+  .promo{background:linear-gradient(120deg,var(--red) 0 60%,var(--red-dark));border-radius:26px;overflow:hidden;
+    display:grid;grid-template-columns:1.2fr .8fr;align-items:center}
+  .promo .txt{padding:50px}
+  .promo .kicker{font-weight:700;text-transform:uppercase;letter-spacing:2px}
+  .promo h2{font-size:clamp(3rem,7vw,5.4rem);color:var(--yellow);text-shadow:4px 4px 0 var(--black)}
+  .promo p{margin:12px 0 26px;max-width:460px}
+  .promo .btn{background:var(--black);color:#fff}
+  .promo img{height:100%;object-fit:cover;min-height:320px}
+
+  /* Sobre */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+  .about img{border-radius:22px;border:1px solid var(--line)}
+  .about h2{font-size:clamp(2.6rem,5vw,3.8rem);margin-bottom:16px}
+  .about p{color:var(--muted);margin-bottom:14px}
+  .sign{font-family:"Dancing Script",cursive;font-size:2rem;color:#fff;margin-top:10px}
+  .stats{display:flex;gap:30px;margin-top:24px}
+  .stats strong{display:block;font-family:"Bebas Neue";font-size:2.4rem;color:var(--red)}
+  .stats span{color:var(--muted);font-size:.85rem}
+
+  /* Contato */
+  #contato{background:var(--ink)}
+  .contact{display:grid;grid-template-columns:1fr 1.2fr;gap:30px}
+  .info{display:flex;flex-direction:column;gap:16px}
+  .info .row{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .info .row .ico{font-size:1.6rem}
+  .info h4{font-size:1rem}
+  .info p{color:var(--muted);font-size:.92rem}
+  .map{border-radius:18px;overflow:hidden;border:1px solid var(--line);min-height:360px}
+  .map iframe{width:100%;height:100%;min-height:360px;border:0;filter:grayscale(.3) contrast(1.1)}
+
+  footer{border-top:4px solid var(--red);padding:36px 0;text-align:center;color:var(--muted);font-size:.9rem}
+  footer .social{display:flex;justify-content:center;gap:14px;margin:14px 0}
+  footer .social a{width:44px;height:44px;border-radius:50%;background:var(--card);display:grid;place-items:center;border:1px solid var(--line)}
+  footer .social a:hover{background:var(--red)}
+
+  .float{position:fixed;right:20px;bottom:20px;z-index:60}
+
+  @media (max-width:880px){
+    .menu{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:var(--black);border-bottom:1px solid var(--line)}
+    .menu.open{display:flex}
+    .menu li a{display:block;padding:16px 4%}
+    .burger{display:block}
+    .nav .btn{display:none}
+    .hero{padding:50px 0 70px}
+    .hero-grid,.about,.contact,.promo{grid-template-columns:1fr}
+    .hero-img{order:-1}
+    .services,.items{grid-template-columns:1fr}
+    .promo .txt{padding:34px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#inicio" class="brand"><img src="assets/logo.jpg" alt="Logo Arena Don Pedon"><span>Arena Don Pedon</span></a>
+    <ul class="menu" id="menu">
+      <li><a href="#inicio">Início</a></li>
+      <li><a href="#cardapio">Cardápio</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <a class="btn btn-red" href="https://shre.ink/G4fZ" target="_blank" rel="noopener">Faça seu pedido</a>
+    <button class="burger" id="burger" aria-label="Abrir menu">☰</button>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag">🍕 Nova direção · Mesma paixão por pizza</span>
+      <h1 class="display">A pizza que<br>joga em <span class="red">casa</span>.</h1>
+      <p>Massa artesanal, recheio caprichado e forno quente todo dia. Peça no delivery, retire no balcão ou venha curtir a Arena com a gente.</p>
+      <div class="ctas">
+        <a class="btn btn-red" href="https://shre.ink/G4fZ" target="_blank" rel="noopener">Pedir agora →</a>
+        <a class="btn btn-ghost" href="#cardapio">Ver cardápio</a>
+      </div>
+      <div class="chips">
+        <span class="chip">⭐ 4,3 no Google</span>
+        <span class="chip">🛵 Delivery</span>
+        <span class="chip">🕚 Aberto até 23h</span>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img class="pizza" src="assets/pizza.jpg" alt="Pizza de calabresa com bacon da Arena Don Pedon">
+      <img class="seal" src="assets/logo.jpg" alt="">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head"><h2 class="display">Do seu <span class="red">jeito</span></h2><div class="divider"></div></div>
+    <div class="services">
+      <div class="service"><div class="ico">🛵</div><h3>Delivery</h3><p>Sua pizza quentinha na porta de casa.</p></div>
+      <div class="service"><div class="ico">🍽️</div><h3>Consumo no local</h3><p>Ambiente para reunir a família e os amigos.</p></div>
+      <div class="service"><div class="ico">🥡</div><h3>Retirada</h3><p>Peça antes e retire sem espera no balcão.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="cardapio">
+  <div class="wrap">
+    <div class="head"><h2 class="display">Nosso <span class="red">cardápio</span></h2><div class="divider"></div>
+      <p>Escolha a categoria e monte seu pedido.</p></div>
+    <div class="tabs" id="tabs"></div>
+    <div class="items" id="items"></div>
+    <p class="note">* Cardápio e preços ilustrativos. Atualize em <code>MENU</code> no final deste arquivo.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap promo">
+    <div class="txt">
+      <div class="kicker">Promoção</div>
+      <h2 class="display">Concorra a 3 pizzas BIG</h2>
+      <p>Siga <strong>@donpedonnm</strong> no Instagram, curta e marque seus amigos no post da promoção para participar.</p>
+      <a class="btn" href="https://instagram.com/donpedonnm" target="_blank" rel="noopener">Participar no Instagram</a>
+    </div>
+    <img src="assets/pizza.jpg" alt="">
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="wrap about">
+    <img src="assets/fachada.jpg" alt="Fachada da pizzaria Arena Don Pedon">
+    <div>
+      <h2 class="display">Um novo <span class="red">capítulo</span></h2>
+      <p>É com grande satisfação que a Arena Don Pedon chega sob nova direção, mantendo o compromisso com a qualidade e preparando novidades para oferecer uma experiência cada vez melhor aos nossos clientes.</p>
+      <p>Visitantes elogiam a qualidade da pizza e o atendimento da casa. Venha conferir!</p>
+      <div class="sign">Esperamos por você.</div>
+      <div class="stats">
+        <div><strong>4,3★</strong><span>Avaliação no Google</span></div>
+        <div><strong>R$ 20–40</strong><span>Por pessoa</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="wrap">
+    <div class="head"><h2 class="display">Venha nos <span class="red">visitar</span></h2><div class="divider"></div></div>
+    <div class="contact">
+      <div class="info">
+        <div class="row"><div class="ico">📍</div><div><h4>Endereço</h4><p>Av. José Ribeiro da Costa, 7094 – Centro<br>(Próximo ao hospital)</p></div></div>
+        <div class="row"><div class="ico">🕚</div><div><h4>Horário</h4><p>Todos os dias até 23h</p></div></div>
+        <div class="row"><div class="ico">📲</div><div><h4>Pedidos</h4><p><a class="red" href="https://shre.ink/G4fZ" target="_blank" rel="noopener">shre.ink/G4fZ</a></p></div></div>
+        <div class="row"><div class="ico">📸</div><div><h4>Instagram</h4><p><a class="red" href="https://instagram.com/donpedonnm" target="_blank" rel="noopener">@donpedonnm</a></p></div></div>
+      </div>
+      <div class="map">
+        <iframe loading="lazy" title="Mapa"
+          src="https://www.google.com/maps?q=Pizzaria+Don+Pedon+Av.+Jos%C3%A9+Ribeiro+da+Costa+7094&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="display" style="font-size:2rem;color:#fff">Arena Don Pedon</div>
+    <div class="social">
+      <a href="https://instagram.com/donpedonnm" target="_blank" rel="noopener" aria-label="Instagram">📸</a>
+      <a href="https://shre.ink/G4fZ" target="_blank" rel="noopener" aria-label="Pedido">🛵</a>
+    </div>
+    © <span id="ano"></span> Arena Don Pedon · Todos os direitos reservados
+  </div>
+</footer>
+
+<a class="btn btn-red float" href="https://shre.ink/G4fZ" target="_blank" rel="noopener">🍕 Pedir</a>
+
+<script>
+  // Cardápio ilustrativo — substitua pelos sabores e preços reais.
+  const MENU = {
+    "Pizzas Tradicionais": [
+      ["Mussarela","Molho de tomate, mussarela e orégano","R$ 39,90"],
+      ["Calabresa","Calabresa fatiada, cebola e mussarela","R$ 42,90"],
+      ["Portuguesa","Presunto, ovos, cebola, ervilha e mussarela","R$ 46,90"],
+      ["Frango c/ Catupiry","Frango desfiado e catupiry","R$ 46,90"]
+    ],
+    "Pizzas Especiais": [
+      ["Don Pedon","Calabresa, bacon, mussarela e cheddar","R$ 52,90"],
+      ["Bacon","Bacon crocante, presunto e mussarela","R$ 49,90"],
+      ["Quatro Queijos","Mussarela, provolone, parmesão e catupiry","R$ 49,90"],
+      ["Pizza BIG","Tamanho família, até 3 sabores","R$ 69,90"]
+    ],
+    "Pizzas Doces": [
+      ["Chocolate","Chocolate ao leite e granulado","R$ 39,90"],
+      ["Romeu e Julieta","Mussarela e goiabada","R$ 39,90"]
+    ],
+    "Bebidas": [
+      ["Refrigerante 2L","Consulte os sabores","R$ 14,00"],
+      ["Refrigerante lata","350ml","R$ 6,00"],
+      ["Suco natural","500ml","R$ 9,00"],
+      ["Água","500ml","R$ 4,00"]
+    ]
+  };
+  const tabs = document.getElementById('tabs'), items = document.getElementById('items');
+  const show = cat => {
+    [...tabs.children].forEach(b => b.classList.toggle('active', b.textContent === cat));
+    items.innerHTML = MENU[cat].map(([n,d,p]) =>
+      `<div class="item"><div><h4>${n}</h4><p>${d}</p></div><div class="price">${p}</div></div>`).join('');
+  };
+  Object.keys(MENU).forEach(cat => {
+    const b = document.createElement('button'); b.textContent = cat; b.onclick = () => show(cat); tabs.append(b);
+  });
+  show(Object.keys(MENU)[0]);
+  document.getElementById('burger').onclick = () => document.getElementById('menu').classList.toggle('open');
+  document.querySelectorAll('#menu a').forEach(a => a.onclick = () => document.getElementById('menu').classList.remove('open'));
+  document.getElementById('ano').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
