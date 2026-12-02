@@ -41,7 +41,7 @@
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Esfera de partículas (hero) — pontos teal/branco com toque rosa nas bordas
+  // Esfera de partículas (hero) — pontos rosé/cobre e creme, rosé claro nas bordas
   var canvas = document.getElementById('sphere');
   if (canvas && canvas.getContext) {
     var ctx = canvas.getContext('2d');
@@ -67,7 +67,7 @@
         var y2 = p[1] * ct - z * st; z = p[1] * st + z * ct;
         var depth = (z + 1) / 2;                       // 0 = fundo, 1 = frente
         var edge = Math.sqrt(x * x + y2 * y2);          // ~1 na borda
-        var color = edge > 0.93 && k % 3 === 0 ? '253,233,255' : (k % 4 === 0 ? '237,255,254' : '0,180,170');
+        var color = edge > 0.93 && k % 3 === 0 ? '246,220,205' : (k % 4 === 0 ? '247,235,228' : '217,160,136');
         ctx.fillStyle = 'rgba(' + color + ',' + (0.12 + depth * 0.7).toFixed(3) + ')';
         var s = 0.6 + depth * 1.4;
         ctx.fillRect(cx + x * R, cy + y2 * R, s, s);
