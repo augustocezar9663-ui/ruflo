@@ -8,11 +8,11 @@
   <meta property="og:title" content="Nova Odonto | Nova Mamoré" />
   <meta property="og:description" content="Sorrisos que transformam. Odontologia de excelência em Nova Mamoré/RO." />
   <meta property="og:image" content="assets/logo.png" />
-  <meta name="theme-color" content="#1d2029" />
+  <meta name="theme-color" content="#121419" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -21,18 +21,17 @@
   <header class="header" id="header">
     <div class="container nav">
       <a href="#inicio" class="brand" aria-label="Nova Odonto - início">
-        <img src="assets/logo.png" alt="Logo Nova Odonto" width="40" height="40" />
-        <span>Nova Odonto</span>
+        <img src="assets/logo.png" alt="Logo Nova Odonto" width="38" height="38" />
+        <span>NOVA ODONTO</span>
       </a>
       <nav class="menu" id="menu" aria-label="Menu principal">
-        <a href="#sobre">Sobre</a>
+        <a href="#sobre">A clínica</a>
         <a href="#servicos">Tratamentos</a>
         <a href="#resultados">Resultados</a>
         <a href="#equipe">Equipe</a>
         <a href="#contato">Contato</a>
-        <a href="#agendar" class="btn btn-primary menu-cta-mobile">Agendar consulta</a>
+        <a href="#agendar" class="btn btn-primary">Agendar</a>
       </nav>
-      <a href="#agendar" class="btn btn-primary nav-cta">Agendar consulta</a>
       <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
         <span></span><span></span><span></span>
       </button>
@@ -42,238 +41,281 @@
   <main>
     <!-- HERO -->
     <section class="hero" id="inicio">
-      <canvas class="sphere" id="sphere" aria-hidden="true"></canvas>
-      <div class="container hero-stack">
-        <span class="label">Centro odontológico · Nova Mamoré – RO</span>
-        <h1>Sorrisos que transformam</h1>
-        <p class="lead">Odontologia de excelência com atendimento humano, tecnologia e todo o cuidado que o seu sorriso merece.</p>
-        <div class="hero-actions">
-          <a href="https://wa.me/5569999179072?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20na%20Nova%20Odonto." class="btn btn-primary" target="_blank" rel="noopener">Agende pelo WhatsApp</a>
-          <a href="#servicos" class="btn btn-ghost">Conheça os tratamentos</a>
-        </div>
-      </div>
-    </section>
+      <svg class="skyline" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <pattern id="win" width="14" height="18" patternUnits="userSpaceOnUse"><rect x="4" y="5" width="4" height="6" fill="#d9a088" opacity=".22"/></pattern>
+          <linearGradient id="fadeSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121419" stop-opacity="0"/><stop offset="1" stop-color="#121419"/></linearGradient>
+        </defs>
+        <g fill="#1c1f28">
+          <rect x="560" y="120" width="70" height="400"/><rect x="640" y="40" width="54" height="480"/><rect x="700" y="180" width="90" height="340"/>
+          <rect x="800" y="90" width="64" height="430"/><rect x="1180" y="150" width="80" height="370"/><rect x="1270" y="60" width="70" height="460"/>
+          <rect x="1350" y="200" width="90" height="320"/><rect x="1090" y="240" width="80" height="280"/><rect x="480" y="260" width="70" height="260"/>
+        </g>
+        <g fill="url(#win)">
+          <rect x="640" y="40" width="54" height="480"/><rect x="800" y="90" width="64" height="430"/><rect x="1270" y="60" width="70" height="460"/><rect x="1180" y="150" width="80" height="370"/>
+        </g>
+        <rect width="1440" height="520" fill="url(#fadeSky)"/>
+      </svg>
+      <span class="side-label" aria-hidden="true">Nova Odonto · Centro odontológico</span>
 
-    <!-- ESTATÍSTICAS -->
-    <section class="stats-band">
-      <div class="container stats">
-        <div class="stat"><strong>5,0</strong><span>Avaliação no Google</span></div>
-        <div class="stat"><strong>+700</strong><span>Seguidores no Instagram</span></div>
-        <div class="stat"><strong>4</strong><span>Formas de pagamento</span></div>
-      </div>
-    </section>
-
-    <!-- SOBRE -->
-    <section class="section" id="sobre">
-      <div class="container narrow reveal">
-        <span class="label">Sobre a clínica</span>
-        <h2>Cuidado completo para toda a família</h2>
-        <p>A Nova Odonto é um centro odontológico localizado no Centro de Nova Mamoré, em Rondônia. Unimos técnica, estética e acolhimento para oferecer tratamentos que devolvem saúde, função e confiança ao seu sorriso.</p>
-        <ul class="checks">
-          <li>Atendimento personalizado e humanizado</li>
-          <li>Planejamento estético do sorriso</li>
-          <li>Ambiente confortável e biossegurança rigorosa</li>
-          <li>Pix, débito, crédito e boleto</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- TEXTO CINÉTICO -->
-    <div class="kinetic" aria-hidden="true"><span>Sorria.</span></div>
-
-    <!-- TRATAMENTOS -->
-    <section class="section" id="servicos">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="label">Tratamentos</span>
-          <h2>Tudo o que o seu sorriso precisa</h2>
-        </div>
-        <div class="explore">
-          <div class="cards">
-            <article class="card reveal">
-              <a class="arrow" href="#agendar" aria-label="Agendar clareamento">↗</a>
-              <h3>Clareamento dental</h3>
-              <p>Dentes mais brancos e naturais com técnicas seguras de consultório ou caseiras supervisionadas.</p>
-            </article>
-            <article class="card reveal">
-              <a class="arrow" href="#agendar" aria-label="Agendar lentes e facetas">↗</a>
-              <h3>Lentes e facetas</h3>
-              <p>Estética do sorriso com resina ou cerâmica para corrigir forma, cor e alinhamento.</p>
-            </article>
-            <article class="card reveal">
-              <a class="arrow" href="#agendar" aria-label="Agendar implantes">↗</a>
-              <h3>Implantes dentários</h3>
-              <p>Reposição de dentes perdidos com segurança, devolvendo mastigação e autoestima.</p>
-            </article>
-            <article class="card reveal">
-              <a class="arrow" href="#agendar" aria-label="Agendar ortodontia">↗</a>
-              <h3>Ortodontia</h3>
-              <p>Aparelhos fixos e alinhadores para um sorriso alinhado e uma mordida equilibrada.</p>
-            </article>
-            <article class="card reveal">
-              <a class="arrow" href="#agendar" aria-label="Agendar limpeza">↗</a>
-              <h3>Limpeza e prevenção</h3>
-              <p>Profilaxia, remoção de tártaro e orientação para manter a saúde bucal em dia.</p>
-            </article>
-            <article class="card reveal">
-              <a class="arrow" href="#agendar" aria-label="Agendar próteses">↗</a>
-              <h3>Próteses e restaurações</h3>
-              <p>Reabilitação oral com próteses fixas, móveis e restaurações estéticas.</p>
-            </article>
-          </div>
-          <div class="molecule" aria-hidden="true">
-            <svg viewBox="0 0 400 640" fill="none" stroke="#d9a088" stroke-opacity=".5" stroke-width="1">
-              <line x1="120" y1="90" x2="260" y2="170"/><line x1="260" y1="170" x2="200" y2="300"/>
-              <line x1="200" y1="300" x2="320" y2="380"/><line x1="200" y1="300" x2="90" y2="400"/>
-              <line x1="320" y1="380" x2="250" y2="520"/><line x1="90" y1="400" x2="150" y2="560"/>
-              <line x1="250" y1="520" x2="150" y2="560"/><line x1="260" y1="170" x2="340" y2="80"/>
-              <circle cx="120" cy="90" r="22" fill="#f7ebe4" stroke="none"/>
-              <circle cx="260" cy="170" r="34" fill="#f0c7b3" stroke="none"/>
-              <circle cx="340" cy="80" r="10" fill="#d9a088" stroke="none"/>
-              <circle cx="200" cy="300" r="46" fill="#f7ebe4" stroke="none"/>
-              <circle cx="320" cy="380" r="18" fill="#d9a088" stroke="none"/>
-              <circle cx="90" cy="400" r="26" fill="#f0c7b3" stroke="none"/>
-              <circle cx="250" cy="520" r="30" fill="#f7ebe4" stroke="none"/>
-              <circle cx="150" cy="560" r="12" fill="#d9a088" stroke="none"/>
-              <circle cx="200" cy="300" r="70"/><circle cx="250" cy="520" r="52"/>
-            </svg>
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <span class="eyebrow">Odontologia de excelência em Nova Mamoré</span>
+          <h1>Sorrisos que<br>transformam<br>vidas</h1>
+          <p class="lead">Estética, reabilitação e prevenção com planejamento individual e atendimento humanizado.</p>
+          <div class="hero-row">
+            <a class="round-cta" href="https://wa.me/5569999179072?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20na%20Nova%20Odonto." target="_blank" rel="noopener">
+              <span class="round">↗</span>
+              <span><strong>Agende sua consulta</strong><small>Avaliação pelo WhatsApp</small></span>
+            </a>
+            <div class="proof">
+              <div class="dots"><i>5,0</i><i>★</i><i>G</i></div>
+              <span><strong>5,0</strong><small>avaliação no Google</small></span>
+            </div>
           </div>
         </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <svg viewBox="0 0 420 480" class="tooth-scene">
+            <defs>
+              <radialGradient id="toothFill" cx="38%" cy="30%" r="75%">
+                <stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#f1e6e1"/><stop offset=".8" stop-color="#bfaea9"/><stop offset="1" stop-color="#7d6f70"/>
+              </radialGradient>
+              <radialGradient id="dome" cx="50%" cy="35%" r="65%">
+                <stop offset="0" stop-color="#ffffff" stop-opacity=".07"/><stop offset=".85" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#f0c7b3" stop-opacity=".25"/>
+              </radialGradient>
+              <linearGradient id="ring" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#f0c7b3" stop-opacity=".1"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".85"/><stop offset="1" stop-color="#d9a088" stop-opacity=".2"/>
+              </linearGradient>
+              <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#d9a088" stop-opacity=".55"/><stop offset="1" stop-color="#d9a088" stop-opacity="0"/>
+              </radialGradient>
+              <clipPath id="front"><rect x="0" y="240" width="420" height="240"/></clipPath>
+            </defs>
+            <ellipse cx="210" cy="420" rx="170" ry="40" fill="url(#glow)"/>
+            <ellipse cx="210" cy="410" rx="120" ry="20" fill="#1c1f28" stroke="#d9a088" stroke-opacity=".5"/>
+            <circle cx="210" cy="225" r="185" fill="url(#dome)" stroke="#ffffff" stroke-opacity=".12"/>
+            <g class="ring-spin"><ellipse cx="210" cy="250" rx="165" ry="48" fill="none" stroke="url(#ring)" stroke-width="10" transform="rotate(-14 210 250)"/></g>
+            <g class="tooth-float">
+              <path fill="url(#toothFill)" d="M210 92c-34-20-92-22-108 30-14 46 6 82 16 120 12 48 8 128 36 140 26 10 32-70 42-104 5-16 23-16 28 0 10 34 16 114 42 104 28-12 24-92 36-140 10-38 30-74 16-120-16-52-74-50-108-30z"/>
+              <path d="M150 120c-18 10-26 34-20 64" stroke="#fff" stroke-opacity=".8" stroke-width="6" fill="none" stroke-linecap="round"/>
+            </g>
+            <g class="ring-spin" clip-path="url(#front)"><ellipse cx="210" cy="250" rx="165" ry="48" fill="none" stroke="url(#ring)" stroke-width="10" transform="rotate(-14 210 250)"/></g>
+          </svg>
+          <span class="side-note">Precisão.<br>Cuidado.<br>Confiança.</span>
+        </div>
       </div>
     </section>
 
-    <!-- RESULTADOS -->
-    <section class="section section-deep" id="resultados">
+    <!-- DIFERENCIAIS (escuro) -->
+    <section class="section dark" id="sobre">
+      <div class="container split">
+        <div class="split-text reveal">
+          <span class="eyebrow">A clínica</span>
+          <h2>Cuidado completo<br>para o seu sorriso</h2>
+          <p>A Nova Odonto fica no Centro de Nova Mamoré e une técnica, estética e acolhimento para devolver saúde, função e confiança ao seu sorriso.</p>
+          <a href="#servicos" class="link-arrow">Conheça os tratamentos <span>↗</span></a>
+        </div>
+        <div class="feature-cards">
+          <article class="feature reveal">
+            <div class="feature-img">
+              <svg viewBox="0 0 120 120"><g fill="none" stroke="#f0c7b3" stroke-width="2"><rect x="20" y="20" width="80" height="80" rx="8" stroke-opacity=".3"/><path d="M20 47h80M20 73h80M47 20v80M73 20v80" stroke-opacity=".15"/><path d="M30 70c18 18 42 18 60 0" stroke-width="4" stroke-linecap="round"/><circle cx="45" cy="50" r="4" fill="#f0c7b3"/><circle cx="75" cy="50" r="4" fill="#f0c7b3"/></g></svg>
+            </div>
+            <div class="feature-body">
+              <span class="f-icon">◇</span>
+              <div><h3>Planejamento do sorriso</h3><p>Avaliação detalhada e plano de tratamento feito para você.</p></div>
+            </div>
+          </article>
+          <article class="feature reveal">
+            <div class="feature-img">
+              <svg viewBox="0 0 120 120"><g fill="none" stroke="#f0c7b3" stroke-width="2.5" stroke-linejoin="round"><path d="M60 30c-9-6-26-6-30 9-4 13 2 23 4 34 3 14 3 28 10 30 7 2 8-16 11-26 2-5 8-5 10 0 3 10 4 28 11 26 7-2 7-16 10-30 2-11 8-21 4-34-4-15-21-15-30-9z"/><path d="M88 22l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#f0c7b3"/></g></svg>
+            </div>
+            <div class="feature-body">
+              <span class="f-icon">✦</span>
+              <div><h3>Estética e naturalidade</h3><p>Resultados harmônicos que respeitam o seu rosto.</p></div>
+            </div>
+          </article>
+          <article class="feature reveal">
+            <div class="feature-img">
+              <svg viewBox="0 0 120 120"><g fill="none" stroke="#f0c7b3" stroke-width="2.5" stroke-linejoin="round"><path d="M60 22l32 12v24c0 22-14 36-32 42-18-6-32-20-32-42V34z"/><path d="M46 60l10 10 18-20" stroke-linecap="round" stroke-width="4"/></g></svg>
+            </div>
+            <div class="feature-body">
+              <span class="f-icon">○</span>
+              <div><h3>Biossegurança</h3><p>Ambiente confortável, esterilização rigorosa e cuidado em cada etapa.</p></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRATAMENTOS (claro) -->
+    <section class="section light" id="servicos">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="label">Resultados</span>
-          <h2>Sorrisos transformados</h2>
-          <p>Casos reais da clínica. Substitua os quadros abaixo pelas fotos de antes e depois.</p>
+        <div class="head-row reveal">
+          <div>
+            <span class="eyebrow">Tratamentos</span>
+            <h2>Tudo o que o seu<br>sorriso precisa</h2>
+          </div>
+          <a href="#agendar" class="link-arrow dark-link">Agendar avaliação <span>↗</span></a>
+        </div>
+        <div class="services">
+          <article class="service reveal">
+            <div class="service-img"><svg viewBox="0 0 160 110"><g fill="none" stroke="#c4876b" stroke-width="2.5" stroke-linejoin="round"><path d="M80 20c-9-6-26-6-30 9-4 13 2 23 4 34 3 14 3 28 10 30 7 2 8-16 11-26 2-5 8-5 10 0 3 10 4 28 11 26 7-2 7-16 10-30 2-11 8-21 4-34-4-15-21-15-30-9z" fill="#fff"/><path d="M114 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM40 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#f0c7b3"/></g></svg></div>
+            <h3>Clareamento dental</h3>
+            <p>Dentes mais brancos com técnicas seguras de consultório ou caseiras supervisionadas.</p>
+            <span class="corner">↗</span>
+          </article>
+          <article class="service reveal">
+            <div class="service-img"><svg viewBox="0 0 160 110"><g fill="#fff" stroke="#c4876b" stroke-width="2.5"><rect x="38" y="30" width="22" height="46" rx="10"/><rect x="62" y="26" width="36" height="54" rx="14"/><rect x="100" y="30" width="22" height="46" rx="10"/></g><path d="M30 88c30 12 70 12 100 0" stroke="#f0c7b3" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+            <h3>Lentes e facetas</h3>
+            <p>Estética do sorriso em resina ou cerâmica para corrigir forma, cor e alinhamento.</p>
+            <span class="corner">↗</span>
+          </article>
+          <article class="service reveal">
+            <div class="service-img"><svg viewBox="0 0 160 110"><g stroke="#c4876b" stroke-width="2.5" stroke-linejoin="round"><path d="M80 10c-7-4-20-4-23 6-3 9 1 16 3 22h40c2-6 6-13 3-22-3-10-16-10-23-6z" fill="#fff"/><path d="M66 44h28l-4 50-10 8-10-8z" fill="#f3eeeb"/><path d="M64 54h32M66 64h28M68 74h24M70 84h20" fill="none"/></g></svg></div>
+            <h3>Implantes dentários</h3>
+            <p>Reposição de dentes perdidos com segurança, devolvendo mastigação e autoestima.</p>
+            <span class="corner">↗</span>
+          </article>
+          <article class="service reveal">
+            <div class="service-img"><svg viewBox="0 0 160 110"><path d="M24 70c10-40 102-40 112 0" fill="none" stroke="#c4876b" stroke-width="10" stroke-opacity=".18" stroke-linecap="round"/><path d="M24 70c10-40 102-40 112 0" fill="none" stroke="#c4876b" stroke-width="2.5" stroke-linecap="round"/><g fill="#fff" stroke="#c4876b" stroke-width="2"><rect x="34" y="50" width="12" height="12" rx="2"/><rect x="56" y="38" width="12" height="12" rx="2"/><rect x="92" y="38" width="12" height="12" rx="2"/><rect x="114" y="50" width="12" height="12" rx="2"/></g></svg></div>
+            <h3>Ortodontia</h3>
+            <p>Aparelhos fixos e alinhadores para um sorriso alinhado e uma mordida equilibrada.</p>
+            <span class="corner">↗</span>
+          </article>
+          <article class="service reveal">
+            <div class="service-img"><svg viewBox="0 0 160 110"><g stroke="#c4876b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M30 86l70-56" fill="none"/><rect x="96" y="16" width="30" height="18" rx="4" transform="rotate(-38 111 25)" fill="#fff"/><path d="M100 24l6 8M108 18l6 8M116 12l6 8" fill="none" stroke="#f0c7b3"/><circle cx="52" cy="40" r="5" fill="#f0c7b3" stroke="none"/><circle cx="40" cy="56" r="3" fill="#f0c7b3" stroke="none"/></g></svg></div>
+            <h3>Limpeza e prevenção</h3>
+            <p>Profilaxia, remoção de tártaro e orientação para manter a saúde bucal em dia.</p>
+            <span class="corner">↗</span>
+          </article>
+          <article class="service reveal">
+            <div class="service-img"><svg viewBox="0 0 160 110"><g stroke="#c4876b" stroke-width="2.5" stroke-linejoin="round" fill="#fff"><path d="M50 40l10-16 10 12 10-14 10 14 10-12 10 16v30H50z"/><path d="M50 70h60v10H50z" fill="#f0c7b3"/></g></svg></div>
+            <h3>Próteses e restaurações</h3>
+            <p>Reabilitação oral com próteses fixas, móveis e restaurações estéticas.</p>
+            <span class="corner">↗</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTADOS + NÚMEROS -->
+    <section class="section dark" id="resultados">
+      <div class="container">
+        <div class="head-row reveal">
+          <div>
+            <span class="eyebrow">Resultados</span>
+            <h2>Sorrisos<br>transformados</h2>
+          </div>
+          <a href="https://www.instagram.com/novaodontonm/" target="_blank" rel="noopener" class="link-arrow">Ver no Instagram <span>↗</span></a>
         </div>
         <div class="gallery">
-          <figure class="shot reveal"><div class="ph"><span class="label">Antes &amp; depois</span>Clareamento</div></figure>
-          <figure class="shot reveal"><div class="ph"><span class="label">Antes &amp; depois</span>Lentes em resina</div></figure>
-          <figure class="shot reveal"><div class="ph"><span class="label">Antes &amp; depois</span>Reabilitação</div></figure>
-          <figure class="shot reveal"><div class="ph"><span class="label">Antes &amp; depois</span>Ortodontia</div></figure>
+          <figure class="shot reveal"><div class="ph"><small>Antes &amp; depois</small>Clareamento</div></figure>
+          <figure class="shot reveal"><div class="ph"><small>Antes &amp; depois</small>Lentes em resina</div></figure>
+          <figure class="shot reveal"><div class="ph"><small>Antes &amp; depois</small>Reabilitação</div></figure>
+          <figure class="shot reveal"><div class="ph"><small>Antes &amp; depois</small>Ortodontia</div></figure>
         </div>
-        <div class="center reveal">
-          <a href="https://www.instagram.com/novaodontonm/" target="_blank" rel="noopener" class="btn btn-ghost">Ver mais no Instagram @novaodontonm</a>
+        <div class="stats reveal">
+          <div><strong>5,0</strong><span>Avaliação no Google</span></div>
+          <div><strong>+700</strong><span>Seguidores no Instagram</span></div>
+          <div><strong>4</strong><span>Formas de pagamento</span></div>
         </div>
       </div>
     </section>
 
-    <!-- EQUIPE -->
-    <section class="section" id="equipe">
+    <!-- EQUIPE + DEPOIMENTOS (claro) -->
+    <section class="section light" id="equipe">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="label">Equipe</span>
-          <h2>Profissionais dedicados ao seu sorriso</h2>
+        <div class="head-row reveal">
+          <div>
+            <span class="eyebrow">Equipe</span>
+            <h2>Quem cuida<br>do seu sorriso</h2>
+          </div>
         </div>
         <div class="team">
-          <article class="card member reveal">
+          <article class="service member reveal">
             <div class="avatar">TA</div>
             <h3>Dra. Thaiane Amantino</h3>
-            <span class="label">CRO/RO 2960</span>
+            <span class="cro">CRO/RO 2960</span>
             <p>Cirurgiã-dentista com foco em estética do sorriso e reabilitação oral.</p>
           </article>
-          <article class="card member reveal">
+          <article class="service member reveal">
             <div class="avatar">+</div>
             <h3>Nome do(a) profissional</h3>
-            <span class="label">CRO/RO 0000</span>
+            <span class="cro">CRO/RO 0000</span>
             <p>Espaço para apresentar outro profissional da equipe.</p>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- DEPOIMENTOS -->
-    <section class="section" id="depoimentos">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="label">Depoimentos</span>
-          <h2>Quem cuida com a gente, recomenda</h2>
-        </div>
-        <div class="testimonials">
-          <blockquote class="card quote reveal">
-            <span class="label">★★★★★</span>
+          <blockquote class="service quote reveal">
+            <span class="stars">★★★★★</span>
             <p>“Atendimento excelente, equipe atenciosa e resultado maravilhoso no meu clareamento.”</p>
             <cite>Paciente Nova Odonto</cite>
           </blockquote>
-          <blockquote class="card quote reveal">
-            <span class="label">★★★★★</span>
+          <blockquote class="service quote reveal">
+            <span class="stars">★★★★★</span>
             <p>“Fiz minhas lentes e hoje sorrio sem vergonha. Recomendo de olhos fechados!”</p>
-            <cite>Paciente Nova Odonto</cite>
-          </blockquote>
-          <blockquote class="card quote reveal">
-            <span class="label">★★★★★</span>
-            <p>“Clínica linda, organizada e com várias formas de pagamento. Me senti muito bem acolhida.”</p>
             <cite>Paciente Nova Odonto</cite>
           </blockquote>
         </div>
       </div>
     </section>
 
-    <!-- AGENDAR -->
-    <section class="section section-deep" id="agendar">
-      <div class="container cta-grid">
-        <div class="reveal">
-          <span class="label">Agende sua consulta</span>
-          <h2>Seu sorriso reflete sua saúde bucal</h2>
-          <p>Preencha os dados e envie direto para o nosso WhatsApp. Respondemos o mais rápido possível.</p>
-          <span class="label pay-label">Formas de pagamento</span>
-          <ul class="pay"><li>Pix</li><li>Débito</li><li>Crédito</li><li>Boleto</li></ul>
+    <!-- CTA FINAL -->
+    <section class="cta-band">
+      <div class="cta-photo reveal">
+        <img src="assets/logo.png" alt="Fachada interna com o logo da Nova Odonto" loading="lazy" />
+        <span class="cta-brand">NOVA ODONTO</span>
+      </div>
+      <div class="cta-text reveal">
+        <span class="eyebrow">Seu sorriso — nossa prioridade</span>
+        <h2>Dê o primeiro passo<br>para o seu novo <em>sorriso</em></h2>
+        <p>Agende sua avaliação — vamos encontrar o tratamento ideal para você.</p>
+        <div class="cta-row">
+          <a href="#agendar" class="btn btn-primary btn-lg">Agendar online <span>↗</span></a>
+          <a href="tel:+5569999179072" class="phone"><small>Ligue para nós</small>(69) 99917-9072</a>
         </div>
-        <form class="card form reveal" id="bookingForm" novalidate>
+      </div>
+    </section>
+
+    <!-- AGENDAR + CONTATO -->
+    <section class="section dark" id="agendar">
+      <div class="container book-grid">
+        <form class="form reveal" id="bookingForm" novalidate>
+          <span class="eyebrow">Agende sua consulta</span>
+          <h2>Envie pelo WhatsApp</h2>
           <label>Nome
             <input type="text" name="nome" required maxlength="80" autocomplete="name" placeholder="Seu nome" />
           </label>
           <label>Telefone / WhatsApp
             <input type="tel" name="telefone" required maxlength="20" autocomplete="tel" placeholder="(69) 99999-9999" />
           </label>
-          <label>Tratamento de interesse
-            <select name="tratamento">
-              <option>Avaliação / consulta</option>
-              <option>Limpeza</option>
-              <option>Clareamento</option>
-              <option>Lentes / facetas</option>
-              <option>Implantes</option>
-              <option>Ortodontia</option>
-              <option>Próteses / restaurações</option>
-            </select>
-          </label>
-          <label>Melhor período
-            <select name="periodo">
-              <option>Manhã</option>
-              <option>Tarde</option>
-            </select>
-          </label>
+          <div class="form-row">
+            <label>Tratamento
+              <select name="tratamento">
+                <option>Avaliação / consulta</option><option>Limpeza</option><option>Clareamento</option>
+                <option>Lentes / facetas</option><option>Implantes</option><option>Ortodontia</option><option>Próteses / restaurações</option>
+              </select>
+            </label>
+            <label>Período
+              <select name="periodo"><option>Manhã</option><option>Tarde</option></select>
+            </label>
+          </div>
           <p class="form-error" id="formError" role="alert"></p>
-          <button type="submit" class="btn btn-primary btn-block">Enviar pelo WhatsApp</button>
+          <button type="submit" class="btn btn-primary btn-lg">Enviar pelo WhatsApp <span>↗</span></button>
         </form>
-      </div>
-    </section>
 
-    <!-- CONTATO -->
-    <section class="section" id="contato">
-      <div class="container contact-grid">
-        <div class="reveal">
-          <span class="label">Contato</span>
-          <h2>Venha nos visitar</h2>
+        <div class="contact reveal" id="contato">
+          <span class="eyebrow">Contato</span>
           <dl class="info">
-            <dt class="label">Endereço</dt>
-            <dd>Av. Princesa Isabel, 7074 – Centro<br>Nova Mamoré – RO, 76857-000</dd>
-            <dt class="label">Telefone / WhatsApp</dt>
-            <dd><a href="tel:+5569999179072">(69) 99917-9072</a></dd>
-            <dt class="label">Horário</dt>
-            <dd>Segunda a sexta, a partir das 8h</dd>
-            <dt class="label">Instagram</dt>
-            <dd><a href="https://www.instagram.com/novaodontonm/" target="_blank" rel="noopener">@novaodontonm</a></dd>
+            <dt>Endereço</dt><dd>Av. Princesa Isabel, 7074 – Centro<br>Nova Mamoré – RO, 76857-000</dd>
+            <dt>Telefone / WhatsApp</dt><dd><a href="tel:+5569999179072">(69) 99917-9072</a></dd>
+            <dt>Horário</dt><dd>Segunda a sexta, a partir das 8h</dd>
+            <dt>Pagamento</dt><dd>Pix · Débito · Crédito · Boleto</dd>
           </dl>
-          <a class="btn btn-filled" href="https://www.google.com/maps/search/?api=1&query=Av.+Princesa+Isabel+7074+Nova+Mamor%C3%A9+RO" target="_blank" rel="noopener">Como chegar ↗</a>
-        </div>
-        <div class="map reveal">
-          <iframe title="Mapa Nova Odonto" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-            src="https://www.google.com/maps?q=Av.+Princesa+Isabel+7074+Nova+Mamor%C3%A9+RO&output=embed"></iframe>
+          <div class="map">
+            <iframe title="Mapa Nova Odonto" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=Av.+Princesa+Isabel+7074+Nova+Mamor%C3%A9+RO&output=embed"></iframe>
+          </div>
+          <a class="link-arrow" href="https://www.google.com/maps/search/?api=1&query=Av.+Princesa+Isabel+7074+Nova+Mamor%C3%A9+RO" target="_blank" rel="noopener">Como chegar <span>↗</span></a>
         </div>
       </div>
     </section>
@@ -282,11 +324,11 @@
   <footer class="footer">
     <div class="container footer-grid">
       <a href="#inicio" class="brand">
-        <img src="assets/logo.png" alt="" width="40" height="40" />
-        <span>Nova Odonto</span>
+        <img src="assets/logo.png" alt="" width="38" height="38" />
+        <span>NOVA ODONTO</span>
       </a>
-      <span class="label">Centro odontológico · Nova Mamoré – RO</span>
-      <p>© <span id="year"></span> Nova Odonto. Todos os direitos reservados.</p>
+      <a href="https://www.instagram.com/novaodontonm/" target="_blank" rel="noopener">@novaodontonm</a>
+      <p>© <span id="year"></span> Nova Odonto · Nova Mamoré – RO</p>
     </div>
   </footer>
 
