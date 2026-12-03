@@ -14,8 +14,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+
+  <!-- INTRO / PRELOADER -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="pre-inner">
+      <svg class="pre-ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/></svg>
+      <img src="assets/logo.png" alt="" width="160" height="160" />
+    </div>
+    <span class="pre-word">Sorrisos que transformam</span>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
   <!-- NAVEGAÇÃO -->
   <header class="header" id="header">
@@ -30,7 +43,7 @@
         <a href="#resultados">Resultados</a>
         <a href="#equipe">Equipe</a>
         <a href="#contato">Contato</a>
-        <a href="#agendar" class="btn btn-primary">Agendar</a>
+        <a href="#agendar" class="btn btn-primary magnetic">Agendar</a>
       </nav>
       <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
         <span></span><span></span><span></span>
@@ -41,7 +54,7 @@
   <main>
     <!-- HERO -->
     <section class="hero" id="inicio">
-      <svg class="skyline" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <svg class="skyline" id="skyline" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <defs>
           <pattern id="win" width="14" height="18" patternUnits="userSpaceOnUse"><rect x="4" y="5" width="4" height="6" fill="#d9a088" opacity=".22"/></pattern>
           <linearGradient id="fadeSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121419" stop-opacity="0"/><stop offset="1" stop-color="#121419"/></linearGradient>
@@ -60,11 +73,11 @@
 
       <div class="container hero-grid">
         <div class="hero-text">
-          <span class="eyebrow">Odontologia de excelência em Nova Mamoré</span>
-          <h1>Sorrisos que<br>transformam<br>vidas</h1>
-          <p class="lead">Estética, reabilitação e prevenção com planejamento individual e atendimento humanizado.</p>
-          <div class="hero-row">
-            <a class="round-cta" href="https://wa.me/5569999179072?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20na%20Nova%20Odonto." target="_blank" rel="noopener">
+          <span class="eyebrow intro">Odontologia de excelência em Nova Mamoré</span>
+          <h1 class="split-lines"><span class="line"><span>Sorrisos que</span></span><span class="line"><span>transformam</span></span><span class="line"><span class="accent">vidas</span></span></h1>
+          <p class="lead intro">Estética, reabilitação e prevenção com planejamento individual e atendimento humanizado.</p>
+          <div class="hero-row intro">
+            <a class="round-cta magnetic" href="https://wa.me/5569999179072?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20na%20Nova%20Odonto." target="_blank" rel="noopener">
               <span class="round">↗</span>
               <span><strong>Agende sua consulta</strong><small>Avaliação pelo WhatsApp</small></span>
             </a>
@@ -75,8 +88,9 @@
           </div>
         </div>
 
-        <div class="hero-visual" aria-hidden="true">
-          <svg viewBox="0 0 420 480" class="tooth-scene">
+        <div class="hero-visual intro-visual" aria-hidden="true">
+          <div class="sparkles" id="sparkles"></div>
+          <svg viewBox="0 0 420 480" class="tooth-scene" id="toothScene">
             <defs>
               <radialGradient id="toothFill" cx="38%" cy="30%" r="75%">
                 <stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#f1e6e1"/><stop offset=".8" stop-color="#bfaea9"/><stop offset="1" stop-color="#7d6f70"/>
@@ -101,11 +115,21 @@
               <path d="M150 120c-18 10-26 34-20 64" stroke="#fff" stroke-opacity=".8" stroke-width="6" fill="none" stroke-linecap="round"/>
             </g>
             <g class="ring-spin" clip-path="url(#front)"><ellipse cx="210" cy="250" rx="165" ry="48" fill="none" stroke="url(#ring)" stroke-width="10" transform="rotate(-14 210 250)"/></g>
+            <g class="ring-spin"><ellipse class="ring-shine" cx="210" cy="250" rx="165" ry="48" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" pathLength="100" transform="rotate(-14 210 250)"/></g>
+            <path class="tooth-shine" d="M210 92c-34-20-92-22-108 30-14 46 6 82 16 120 12 48 8 128 36 140 26 10 32-70 42-104 5-16 23-16 28 0 10 34 16 114 42 104 28-12 24-92 36-140 10-38 30-74 16-120-16-52-74-50-108-30z" fill="none" stroke="#f6dccd" stroke-width="2" pathLength="100"/>
           </svg>
           <span class="side-note">Precisão.<br>Cuidado.<br>Confiança.</span>
         </div>
       </div>
     </section>
+
+    <!-- FAIXA ROLANTE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Clareamento</span><i>✦</i><span>Lentes de contato dental</span><i>✦</i><span>Implantes</span><i>✦</i><span>Ortodontia</span><i>✦</i><span>Próteses</span><i>✦</i><span>Limpeza</span><i>✦</i>
+        <span>Clareamento</span><i>✦</i><span>Lentes de contato dental</span><i>✦</i><span>Implantes</span><i>✦</i><span>Ortodontia</span><i>✦</i><span>Próteses</span><i>✦</i><span>Limpeza</span><i>✦</i>
+      </div>
+    </div>
 
     <!-- DIFERENCIAIS (escuro) -->
     <section class="section dark" id="sobre">
@@ -118,7 +142,7 @@
         </div>
         <div class="feature-cards">
           <article class="feature reveal">
-            <div class="feature-img">
+            <div class="feature-img tilt">
               <svg viewBox="0 0 120 120"><g fill="none" stroke="#f0c7b3" stroke-width="2"><rect x="20" y="20" width="80" height="80" rx="8" stroke-opacity=".3"/><path d="M20 47h80M20 73h80M47 20v80M73 20v80" stroke-opacity=".15"/><path d="M30 70c18 18 42 18 60 0" stroke-width="4" stroke-linecap="round"/><circle cx="45" cy="50" r="4" fill="#f0c7b3"/><circle cx="75" cy="50" r="4" fill="#f0c7b3"/></g></svg>
             </div>
             <div class="feature-body">
@@ -127,7 +151,7 @@
             </div>
           </article>
           <article class="feature reveal">
-            <div class="feature-img">
+            <div class="feature-img tilt">
               <svg viewBox="0 0 120 120"><g fill="none" stroke="#f0c7b3" stroke-width="2.5" stroke-linejoin="round"><path d="M60 30c-9-6-26-6-30 9-4 13 2 23 4 34 3 14 3 28 10 30 7 2 8-16 11-26 2-5 8-5 10 0 3 10 4 28 11 26 7-2 7-16 10-30 2-11 8-21 4-34-4-15-21-15-30-9z"/><path d="M88 22l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#f0c7b3"/></g></svg>
             </div>
             <div class="feature-body">
@@ -136,7 +160,7 @@
             </div>
           </article>
           <article class="feature reveal">
-            <div class="feature-img">
+            <div class="feature-img tilt">
               <svg viewBox="0 0 120 120"><g fill="none" stroke="#f0c7b3" stroke-width="2.5" stroke-linejoin="round"><path d="M60 22l32 12v24c0 22-14 36-32 42-18-6-32-20-32-42V34z"/><path d="M46 60l10 10 18-20" stroke-linecap="round" stroke-width="4"/></g></svg>
             </div>
             <div class="feature-body">
@@ -159,37 +183,37 @@
           <a href="#agendar" class="link-arrow dark-link">Agendar avaliação <span>↗</span></a>
         </div>
         <div class="services">
-          <article class="service reveal">
+          <article class="service reveal tilt">
             <div class="service-img"><svg viewBox="0 0 160 110"><g fill="none" stroke="#c4876b" stroke-width="2.5" stroke-linejoin="round"><path d="M80 20c-9-6-26-6-30 9-4 13 2 23 4 34 3 14 3 28 10 30 7 2 8-16 11-26 2-5 8-5 10 0 3 10 4 28 11 26 7-2 7-16 10-30 2-11 8-21 4-34-4-15-21-15-30-9z" fill="#fff"/><path d="M114 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM40 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#f0c7b3"/></g></svg></div>
             <h3>Clareamento dental</h3>
             <p>Dentes mais brancos com técnicas seguras de consultório ou caseiras supervisionadas.</p>
             <span class="corner">↗</span>
           </article>
-          <article class="service reveal">
+          <article class="service reveal tilt">
             <div class="service-img"><svg viewBox="0 0 160 110"><g fill="#fff" stroke="#c4876b" stroke-width="2.5"><rect x="38" y="30" width="22" height="46" rx="10"/><rect x="62" y="26" width="36" height="54" rx="14"/><rect x="100" y="30" width="22" height="46" rx="10"/></g><path d="M30 88c30 12 70 12 100 0" stroke="#f0c7b3" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
             <h3>Lentes e facetas</h3>
             <p>Estética do sorriso em resina ou cerâmica para corrigir forma, cor e alinhamento.</p>
             <span class="corner">↗</span>
           </article>
-          <article class="service reveal">
+          <article class="service reveal tilt">
             <div class="service-img"><svg viewBox="0 0 160 110"><g stroke="#c4876b" stroke-width="2.5" stroke-linejoin="round"><path d="M80 10c-7-4-20-4-23 6-3 9 1 16 3 22h40c2-6 6-13 3-22-3-10-16-10-23-6z" fill="#fff"/><path d="M66 44h28l-4 50-10 8-10-8z" fill="#f3eeeb"/><path d="M64 54h32M66 64h28M68 74h24M70 84h20" fill="none"/></g></svg></div>
             <h3>Implantes dentários</h3>
             <p>Reposição de dentes perdidos com segurança, devolvendo mastigação e autoestima.</p>
             <span class="corner">↗</span>
           </article>
-          <article class="service reveal">
+          <article class="service reveal tilt">
             <div class="service-img"><svg viewBox="0 0 160 110"><path d="M24 70c10-40 102-40 112 0" fill="none" stroke="#c4876b" stroke-width="10" stroke-opacity=".18" stroke-linecap="round"/><path d="M24 70c10-40 102-40 112 0" fill="none" stroke="#c4876b" stroke-width="2.5" stroke-linecap="round"/><g fill="#fff" stroke="#c4876b" stroke-width="2"><rect x="34" y="50" width="12" height="12" rx="2"/><rect x="56" y="38" width="12" height="12" rx="2"/><rect x="92" y="38" width="12" height="12" rx="2"/><rect x="114" y="50" width="12" height="12" rx="2"/></g></svg></div>
             <h3>Ortodontia</h3>
             <p>Aparelhos fixos e alinhadores para um sorriso alinhado e uma mordida equilibrada.</p>
             <span class="corner">↗</span>
           </article>
-          <article class="service reveal">
+          <article class="service reveal tilt">
             <div class="service-img"><svg viewBox="0 0 160 110"><g stroke="#c4876b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M30 86l70-56" fill="none"/><rect x="96" y="16" width="30" height="18" rx="4" transform="rotate(-38 111 25)" fill="#fff"/><path d="M100 24l6 8M108 18l6 8M116 12l6 8" fill="none" stroke="#f0c7b3"/><circle cx="52" cy="40" r="5" fill="#f0c7b3" stroke="none"/><circle cx="40" cy="56" r="3" fill="#f0c7b3" stroke="none"/></g></svg></div>
             <h3>Limpeza e prevenção</h3>
             <p>Profilaxia, remoção de tártaro e orientação para manter a saúde bucal em dia.</p>
             <span class="corner">↗</span>
           </article>
-          <article class="service reveal">
+          <article class="service reveal tilt">
             <div class="service-img"><svg viewBox="0 0 160 110"><g stroke="#c4876b" stroke-width="2.5" stroke-linejoin="round" fill="#fff"><path d="M50 40l10-16 10 12 10-14 10 14 10-12 10 16v30H50z"/><path d="M50 70h60v10H50z" fill="#f0c7b3"/></g></svg></div>
             <h3>Próteses e restaurações</h3>
             <p>Reabilitação oral com próteses fixas, móveis e restaurações estéticas.</p>
@@ -216,9 +240,9 @@
           <figure class="shot reveal"><div class="ph"><small>Antes &amp; depois</small>Ortodontia</div></figure>
         </div>
         <div class="stats reveal">
-          <div><strong>5,0</strong><span>Avaliação no Google</span></div>
-          <div><strong>+700</strong><span>Seguidores no Instagram</span></div>
-          <div><strong>4</strong><span>Formas de pagamento</span></div>
+          <div><strong data-count="5" data-decimals="1">5,0</strong><span>Avaliação no Google</span></div>
+          <div><strong data-count="700" data-prefix="+">+700</strong><span>Seguidores no Instagram</span></div>
+          <div><strong data-count="4">4</strong><span>Formas de pagamento</span></div>
         </div>
       </div>
     </section>
@@ -261,7 +285,7 @@
 
     <!-- CTA FINAL -->
     <section class="cta-band">
-      <div class="cta-photo reveal">
+      <div class="cta-photo reveal" id="ctaPhoto">
         <img src="assets/logo.png" alt="Fachada interna com o logo da Nova Odonto" loading="lazy" />
         <span class="cta-brand">NOVA ODONTO</span>
       </div>
@@ -270,7 +294,7 @@
         <h2>Dê o primeiro passo<br>para o seu novo <em>sorriso</em></h2>
         <p>Agende sua avaliação — vamos encontrar o tratamento ideal para você.</p>
         <div class="cta-row">
-          <a href="#agendar" class="btn btn-primary btn-lg">Agendar online <span>↗</span></a>
+          <a href="#agendar" class="btn btn-primary btn-lg magnetic">Agendar online <span>↗</span></a>
           <a href="tel:+5569999179072" class="phone"><small>Ligue para nós</small>(69) 99917-9072</a>
         </div>
       </div>
@@ -300,7 +324,7 @@
             </label>
           </div>
           <p class="form-error" id="formError" role="alert"></p>
-          <button type="submit" class="btn btn-primary btn-lg">Enviar pelo WhatsApp <span>↗</span></button>
+          <button type="submit" class="btn btn-primary btn-lg magnetic">Enviar pelo WhatsApp <span>↗</span></button>
         </form>
 
         <div class="contact reveal" id="contato">
@@ -337,5 +361,6 @@
   </a>
 
   <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
 </body>
 </html>
