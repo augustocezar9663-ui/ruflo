@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Master Pizza — A sua casa de massa · Guajará-Mirim</title>
+<meta name="description" content="Master Pizza: pizzas, massas, executivos e sopas em Guajará-Mirim (RO). Delivery, retirada e consumo no local. Av. Quintino Bocaiúva, 1840 – Tamandaré.">
+<meta name="theme-color" content="#100506">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Dancing+Script:wght@600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="loading">
+
+<!-- Ingredientes em SVG reutilizáveis -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="gTom" cx=".35" cy=".35"><stop offset="0" stop-color="#ff6b5a"/><stop offset=".6" stop-color="#d81f1f"/><stop offset="1" stop-color="#8d0d0d"/></radialGradient>
+    <linearGradient id="gLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fcf4a"/><stop offset="1" stop-color="#1f6b1c"/></linearGradient>
+    <radialGradient id="gBowl" cx=".5" cy=".3"><stop offset="0" stop-color="#5a4a42"/><stop offset="1" stop-color="#241b17"/></radialGradient>
+    <radialGradient id="gOil" cx=".4" cy=".4"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#b88a07"/></radialGradient>
+  </defs>
+  <symbol id="basil" viewBox="-30 -50 60 100"><path d="M0-46C26-30 26 22 0 46-26 22-26-30 0-46Z" fill="url(#gLeaf)"/><path d="M0-40V44M0-14 12-24M0 4 14-6M0-14-12-24M0 4-14-6" stroke="#bff0a0" stroke-width="1.6" fill="none" opacity=".7"/></symbol>
+  <symbol id="tomato" viewBox="-50 -50 100 100"><circle r="42" fill="url(#gTom)"/><ellipse cx="-14" cy="-16" rx="10" ry="6" fill="#fff" opacity=".35" transform="rotate(-30)"/><path d="M0-40 6-52 4-36 18-44 8-32 22-30 6-28 0-22-6-28-22-30-8-32-18-44-4-36-6-52Z" fill="#2f8a24"/></symbol>
+  <symbol id="mozza" viewBox="-60 -40 120 80"><ellipse cy="6" rx="56" ry="30" fill="url(#gBowl)"/><ellipse cy="-2" rx="50" ry="22" fill="#3c302a"/><ellipse cx="-12" cy="-6" rx="22" ry="14" fill="#fffaf0"/><ellipse cx="16" cy="-2" rx="18" ry="12" fill="#f5efe3"/><ellipse cx="-16" cy="-12" rx="8" ry="4" fill="#fff"/><use href="#basil" x="2" y="-26" width="16" height="26" transform="rotate(30)"/></symbol>
+  <symbol id="oil" viewBox="-50 -30 100 60"><ellipse cy="4" rx="46" ry="24" fill="url(#gBowl)"/><ellipse cy="-1" rx="38" ry="16" fill="url(#gOil)"/><ellipse cx="-12" cy="-5" rx="10" ry="3" fill="#fff8c8" opacity=".8"/></symbol>
+  <symbol id="flour" viewBox="-60 -40 120 70"><path d="M-56 26C-40-6-14-34 0-34S40-6 56 26Z" fill="#f3ede4"/><path d="M-30 12C-16-10 0-24 10-26" stroke="#fff" stroke-width="5" fill="none" opacity=".8"/><circle cx="-44" cy="24" r="2" fill="#f3ede4"/><circle cx="50" cy="20" r="2.5" fill="#f3ede4"/></symbol>
+  <symbol id="pepp" viewBox="-30 -30 60 60"><circle r="26" fill="#b3261e"/><circle r="22" fill="#d2392c"/><circle cx="-8" cy="-6" r="3" fill="#f6c3a8"/><circle cx="7" cy="5" r="2.5" fill="#f6c3a8"/><circle cx="5" cy="-11" r="2" fill="#8d1a14"/></symbol>
+  <symbol id="olive" viewBox="-20 -20 40 40"><ellipse rx="15" ry="12" fill="#2b1838"/><ellipse cx="-5" cy="-5" rx="4" ry="2.5" fill="#fff" opacity=".35"/></symbol>
+</svg>
+
+<div id="intro" aria-hidden="true">
+  <div class="door l"></div><div class="door r"></div>
+  <div class="ring"></div>
+  <div class="seal"><img src="assets/logo.jpg" alt=""></div>
+  <div class="bar"><i></i></div>
+  <div class="txt">PREPARANDO SUA MESA</div>
+</div>
+<div id="progress"></div>
+<div id="cursor"></div>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#inicio" class="logo"><img src="assets/logo.jpg" alt="Logo Master Pizza"><div><b>MASTER PIZZA</b><small>A SUA CASA DE MASSA</small></div></a>
+    <ul class="menu" id="menu">
+      <li><a href="#ingredientes">Ingredientes</a></li>
+      <li><a href="#cardapio">Cardápio</a></li>
+      <li><a href="#forno">Preparo</a></li>
+      <li><a href="#sobre">A casa</a></li>
+      <li><a href="#contato">Localização</a></li>
+    </ul>
+    <a class="pill pill-red" href="#pedido">Faça seu pedido</a>
+    <button class="burger" id="burger" aria-label="Abrir menu">☰</button>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="panel shape-a hero wrap" id="inicio">
+  <canvas id="embers"></canvas>
+  <div class="hero-grid">
+    <div>
+      <p class="caps h-in" style="transition-delay:1.5s">Pizzas · Massas · Executivos · Sopas</p>
+      <h1 data-split>A sua casa de <em>massa.</em></h1>
+      <p class="lead h-in" style="transition-delay:1.9s">Pizza caprichada, massa feita com carinho e um ambiente climatizado para reunir quem você gosta. Aqui em Guajará-Mirim, você está em casa.</p>
+      <div class="h-in" style="transition-delay:2.1s;display:flex;gap:12px;flex-wrap:wrap">
+        <a class="pill pill-red" href="#pedido">Pedir agora →</a>
+        <a class="pill pill-line" href="#cardapio">Ver cardápio</a>
+      </div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="plate"></div>
+      <div class="pz art" id="heroArt"></div>
+      <div class="steam"><i></i><i></i><i></i></div>
+      <div class="ing" data-x="-46" data-y="-38" data-depth="30" style="--s:70px"><svg viewBox="0 0 60 100"><use href="#basil"/></svg></div>
+      <div class="ing" data-x="44" data-y="-40" data-depth="50" style="--s:78px"><svg viewBox="0 0 100 100"><use href="#tomato"/></svg></div>
+      <div class="ing" data-x="50" data-y="34" data-depth="20" style="--s:58px"><svg viewBox="0 0 60 100"><use href="#basil"/></svg></div>
+      <div class="ing" data-x="-38" data-y="48" data-depth="40" style="--s:96px"><svg viewBox="0 0 100 60"><use href="#oil"/></svg></div>
+      <div class="ing" data-x="-8" data-y="-54" data-depth="60" style="--s:44px"><svg viewBox="0 0 60 60"><use href="#pepp"/></svg></div>
+      <div class="ing" data-x="14" data-y="52" data-depth="35" style="--s:34px"><svg viewBox="0 0 40 40"><use href="#olive"/></svg></div>
+    </div>
+    <div class="hero-side h-in" style="transition-delay:2.3s">
+      <span class="script">Destaque 2025</span>
+      <p class="caps">Delivery · Retirada · No local</p>
+      <div class="stats">
+        <div><b data-count="4.7" data-dec="1">0</b><span class="caps">Google ★</span></div>
+        <div><b>18h30</b><span class="caps">Ter a dom</span></div>
+      </div>
+      <a class="link" href="https://wa.me/5569984620550" target="_blank" rel="noopener">(69) 98462-0550 →</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><span class="caps">Role</span><i></i></div>
+</section>
+
+<!-- 01 INGREDIENTES -->
+<section class="panel shape-b wrap sec" id="ingredientes">
+  <div>
+    <span class="caps num rv">01 — Ingredientes</span>
+    <h2 class="rv d1">Sabor que <em>conquista.</em></h2>
+    <p class="lead rv d2">Ingredientes frescos e selecionados, molhos especiais e muito carinho em cada etapa. Qualidade que você sente na primeira garfada.</p>
+    <a class="link rv d3" href="#cardapio">Conheça o cardápio →</a>
+  </div>
+  <div class="ingredients">
+    <div class="ingr" style="left:8%;top:10%;transition-delay:.1s;--s:90px"><svg viewBox="0 0 60 100"><use href="#basil"/></svg><h4>Manjericão</h4><span>Perfumado</span></div>
+    <div class="ingr" style="left:36%;top:6%;transition-delay:.25s;--s:150px"><svg viewBox="0 0 120 80"><use href="#mozza"/></svg><h4>Mussarela</h4><span>Derrete na boca</span></div>
+    <div class="ingr" style="right:6%;top:12%;transition-delay:.4s;--s:110px"><svg viewBox="0 0 100 100"><use href="#tomato"/></svg><h4>Tomate</h4><span>Molho especial</span></div>
+    <div class="ingr" style="left:14%;bottom:8%;transition-delay:.55s;--s:120px"><svg viewBox="0 0 100 60"><use href="#oil"/></svg><h4>Azeite</h4><span>Dourado</span></div>
+    <div class="ingr" style="left:44%;bottom:6%;transition-delay:.7s;--s:140px"><svg viewBox="0 0 120 70"><use href="#flour"/></svg><h4>Farinha</h4><span>Massa da casa</span></div>
+    <div class="ingr" style="right:8%;bottom:10%;transition-delay:.85s;--s:80px"><svg viewBox="0 0 60 60"><use href="#pepp"/></svg><h4>Pepperoni</h4><span>Picante</span></div>
+  </div>
+</section>
+
+<!-- 02 CARDÁPIO -->
+<section class="panel shape-a wrap sec menu-sec" id="cardapio">
+  <div>
+    <span class="caps num rv">02 — Cardápio</span>
+    <h2 class="rv d1">Um sabor para cada <em>momento.</em></h2>
+    <p class="caps rv d2" style="margin:14px 0">Pizza · massa · executivo · sopa</p>
+    <ul class="cats rv d3" id="cats"></ul>
+  </div>
+  <div>
+    <div class="carousel rv d2" id="carousel">
+      <div class="car-info"><span class="caps" id="cIng"></span><h3 id="cName"></h3><span class="script" id="cTag"></span><div class="price" id="cPrice"></div></div>
+      <div class="car-side prev" id="cPrev"></div>
+      <div class="car-main"><div class="disc"></div><div class="art" id="cArt"></div></div>
+      <div class="car-side next" id="cNext"></div>
+      <button class="arrow l" id="aL" aria-label="Anterior">‹</button>
+      <button class="arrow r" id="aR" aria-label="Próximo">›</button>
+    </div>
+    <div style="text-align:right"><button class="link" id="toggleMenu">Ver cardápio completo →</button></div>
+    <div class="full-menu" id="fullMenu"></div>
+  </div>
+</section>
+
+<!-- 03 PREPARO -->
+<section class="panel shape-b wrap sec fire-sec" id="forno">
+  <div>
+    <span class="caps num rv">03 — Nosso preparo</span>
+    <h2 class="rv d1">Feita com <em>carinho.</em></h2>
+    <div class="step-text rv d2"><p class="lead" id="stepText"></p></div>
+    <a class="link rv d3" href="#pedido">Quero a minha →</a>
+  </div>
+  <div class="oven rv d2"><canvas id="fire"></canvas><div class="pz art" id="ovenArt"></div></div>
+  <ul class="steps rv d3" id="steps">
+    <li data-t="Massa preparada na casa, sovada e descansada no tempo certo: leve por dentro e com a borda dourada.">Massa</li>
+    <li data-t="Molhos especiais e ingredientes frescos e selecionados, distribuídos até a borda.">Recheio</li>
+    <li data-t="Forno bem quente: o queijo derrete, a borda doura e o sabor ganha caráter.">Forno</li>
+    <li data-t="Quentinha, saborosa e do jeito que você merece, na mesa ou na sua casa.">Resultado</li>
+  </ul>
+</section>
+
+<!-- PROMO -->
+<section class="panel shape-a wrap promo" id="promo">
+  <div class="txt">
+    <span class="caps rv" style="color:#fff">Tá esperando o quê?</span>
+    <h2 class="rv d1">Já pediu sua <br>pizza de <em>hoje?</em></h2>
+    <p class="rv d2" style="margin:14px 0 26px;max-width:420px">Peça já a sua pelo WhatsApp ou pelo nosso cardápio on-line. Delivery, retirada ou aqui com a gente.</p>
+    <a class="pill rv d3" href="https://wa.me/5569984620550?text=Ol%C3%A1%2C%20Master%20Pizza!%20Quero%20fazer%20um%20pedido%20%F0%9F%8D%95" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+  </div>
+  <div class="shot-wrap" id="confetti"><img class="shot" src="assets/pizzas.jpg" alt="Pizzas de frango com batata palha e de pepperoni com jalapeño da Master Pizza"></div>
+</section>
+
+<!-- 04 A CASA -->
+<section class="panel shape-b wrap sec about" id="sobre">
+  <div class="medal rv">
+    <svg viewBox="-100 -100 200 200" aria-hidden="true">
+      <g fill="#d6a64f" opacity=".85">
+        <g id="laurel"><path d="M-70 40C-90 10-88-30-62-62" stroke="#d6a64f" stroke-width="2" fill="none"/>
+          <ellipse cx="-82" cy="18" rx="4" ry="9" transform="rotate(-20 -82 18)"/><ellipse cx="-84" cy="-4" rx="4" ry="9" transform="rotate(0 -84 -4)"/>
+          <ellipse cx="-80" cy="-26" rx="4" ry="9" transform="rotate(20 -80 -26)"/><ellipse cx="-70" cy="-46" rx="4" ry="9" transform="rotate(40 -70 -46)"/>
+          <ellipse cx="-74" cy="34" rx="4" ry="9" transform="rotate(-40 -74 34)"/></g>
+        <use href="#laurel" transform="scale(-1 1)"/>
+      </g>
+    </svg>
+    <div class="in">
+      <div class="stars">★★★★★</div>
+      <h3>Destaques de 2025</h3>
+      <p>INSTITUTO SONDA</p>
+      <p style="margin-top:10px;color:var(--muted)">GUAJARÁ-MIRIM · RO</p>
+    </div>
+  </div>
+  <div>
+    <span class="caps num rv">04 — A casa</span>
+    <h2 class="rv d1">Um lugar para estar <em>junto.</em></h2>
+    <p class="lead rv d2" style="max-width:480px">Casual e descontraída, a Master Pizza é o ponto de encontro do Tamandaré: ambiente calmo para receber a família, os amigos e os colegas, com a melhor pizza da cidade.</p>
+    <div class="feats rv d3">
+      <span><i>❄</i>Ambiente climatizado</span>
+      <span><i>☀</i>Mesas ao ar livre</span>
+      <span><i>📶</i>Wi-Fi</span>
+      <span><i>♿</i>Acessível para cadeirantes</span>
+      <span><i>💳</i>Aceitamos cartões</span>
+      <span><i>👨‍👩‍👧</i>Ideal para famílias</span>
+    </div>
+    <p class="quote rv d4">“Um verdadeiro abraço<br>em cada garfada.”</p>
+  </div>
+</section>
+
+<!-- 05 PEDIDO -->
+<section class="panel shape-a wrap order" id="pedido">
+  <div>
+    <span class="caps num rv">05 — Sua mesa espera</span>
+    <h2 class="rv d1">Vamos fazer <em>acontecer.</em></h2>
+    <p class="caps rv d2" style="margin-top:14px">O pedido sai direto no WhatsApp</p>
+  </div>
+  <form class="form rv d2" id="orderForm">
+    <p class="caps" style="margin-bottom:16px;color:var(--cream)">Monte seu pedido</p>
+    <div class="types">
+      <label><input type="radio" name="tipo" value="Delivery" checked><span>🛵 Delivery</span></label>
+      <label><input type="radio" name="tipo" value="Retirada"><span>🥡 Retirada</span></label>
+      <label><input type="radio" name="tipo" value="Consumo no local"><span>🍽️ No local</span></label>
+      <label><input type="radio" name="tipo" value="Reserva de mesa"><span>📅 Reserva</span></label>
+    </div>
+    <div class="row">
+      <div class="field"><label for="fSabor">Prato</label><select id="fSabor"></select></div>
+      <div class="field"><label for="fQtd">Quantidade</label><select id="fQtd"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+      <div class="field"><label for="fNome">Seu nome</label><input id="fNome" placeholder="Nome" autocomplete="name"></div>
+      <button class="go" type="submit" aria-label="Enviar pedido pelo WhatsApp">→</button>
+    </div>
+    <small>Ou peça pelo cardápio on-line: <a href="https://pedir.delivery/app/masterpizzaRO/menu" target="_blank" rel="noopener" style="color:var(--gold)">pedir.delivery</a></small>
+  </form>
+</section>
+
+<!-- LOCALIZAÇÃO -->
+<section class="panel shape-b wrap sec contact" id="contato">
+  <div class="info">
+    <span class="caps num rv">06 — Onde estamos</span>
+    <div class="rv d1"><h4>Endereço</h4><p>Av. Quintino Bocaiúva, 1840 – Tamandaré<br>Guajará-Mirim – RO · Esquina do mercado</p></div>
+    <div class="rv d2"><h4>Horário</h4><p>Terça a domingo · 18h30 às 23h30</p></div>
+    <div class="rv d3"><h4>WhatsApp</h4><p><a href="https://wa.me/5569984620550" target="_blank" rel="noopener" style="color:var(--gold)">(69) 98462-0550</a></p></div>
+    <div class="rv d4"><h4>Instagram</h4><p><a href="https://instagram.com/masterpizzagm_" target="_blank" rel="noopener" style="color:var(--gold)">@masterpizzagm_</a></p></div>
+  </div>
+  <div class="map rv d2"><iframe loading="lazy" title="Mapa da Master Pizza"
+    src="https://www.google.com/maps?q=Master+Pizza+Av.+Quintino+Bocai%C3%BAva+1840+Tamandar%C3%A9+Guajar%C3%A1-Mirim+RO&output=embed"></iframe></div>
+</section>
+</main>
+
+<footer class="wrap">
+  <a href="#inicio" class="logo"><img src="assets/logo.jpg" alt=""><div><b>MASTER PIZZA</b><small>A SUA CASA DE MASSA</small></div></a>
+  <nav><a href="#cardapio">Cardápio</a><a href="#forno">Preparo</a><a href="#sobre">A casa</a><a href="#contato">Localização</a><a href="https://instagram.com/masterpizzagm_" target="_blank" rel="noopener">Instagram</a></nav>
+  <span class="caps">© <span id="ano"></span> · Guajará-Mirim – RO</span>
+</footer>
+
+<a class="pill pill-red fab" id="fab" href="#pedido">🍕 Pedir</a>
+<div class="toast" id="toast"></div>
+
+<script src="js/menu-data.js"></script>
+<script src="js/pizza-art.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
