@@ -1,17 +1,46 @@
-/* Imobiliária Ipê — interações e animações */
+/* Imobiliária Ipê — abertura, animações e navegação */
 (() => {
   'use strict';
 
-  const WHATSAPP = '5569999115455';
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(pointer: fine)').matches;
-  document.documentElement.classList.add('js');
-  document.getElementById('ano').textContent = new Date().getFullYear();
+  const root = document.documentElement;
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const clamp01 = (v) => Math.min(1, Math.max(0, v));
+
+  $('#ano').textContent = new Date().getFullYear();
 
   // Foto que não carrega some e deixa o fundo em degradê no lugar
   document.addEventListener('error', (e) => {
     if (e.target.tagName === 'IMG') e.target.style.visibility = 'hidden';
   }, true);
+
+  /* ---------- Abertura ---------- */
+  const intro = $('.intro');
+  let introDone = false;
+  const ready = () => {
+    if (introDone) return;
+    introDone = true;
+    root.classList.add('is-ready');
+    startPetals();
+  };
+  const seen = sessionStorage.getItem('ipe-intro');
+  if (reduceMotion || seen) {
+    intro.classList.add('is-skipped');
+    ready();
+  } else {
+    sessionStorage.setItem('ipe-intro', '1');
+    const leave = () => {
+      if (intro.classList.contains('is-leaving')) return;
+      intro.classList.add('is-leaving');
+      setTimeout(ready, 250);
+      setTimeout(() => intro.remove(), 1300);
+    };
+    const timer = setTimeout(leave, 1500);
+    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach((ev) =>
+      window.addEventListener(ev, () => { clearTimeout(timer); leave(); }, { once: true, passive: true }));
+  }
 
   /* ---------- Flores de ipê caindo (canvas) ---------- */
   function makeFlowerSprite(size, hue) {
@@ -38,7 +67,7 @@
     return c;
   }
 
-  function petals(canvas, { count, maxSize, opacity }) {
+  function petals(canvas, { count, maxSize, opacity, burst = false }) {
     const ctx = canvas.getContext('2d');
     const sprites = [44, 46, 48, 50].map((h) => makeFlowerSprite(64, h));
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -52,12 +81,18 @@
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
-    const spawn = (p, initial) => {
+    const spawn = (p, mode) => {
       p.size = 10 + Math.random() * maxSize;
-      p.x = Math.random() * w;
-      p.y = initial ? Math.random() * h : -p.size - Math.random() * 80;
-      p.vy = .35 + Math.random() * .7 + p.size / 60;
-      p.vx = -.3 + Math.random() * .6;
+      if (mode === 'burst') {               // explosão inicial a partir do centro
+        p.x = w / 2; p.y = h * .45;
+        const a = Math.random() * Math.PI * 2, s = 3 + Math.random() * 7;
+        p.vx = Math.cos(a) * s; p.vy = Math.sin(a) * s - 2;
+      } else {
+        p.x = Math.random() * w;
+        p.y = mode === 'scatter' ? Math.random() * h : -p.size - Math.random() * 80;
+        p.vx = -.3 + Math.random() * .6;
+        p.vy = .35 + Math.random() * .7 + p.size / 60;
+      }
       p.rot = Math.random() * Math.PI * 2;
       p.vr = (-.5 + Math.random()) * .03;
       p.flip = Math.random() * Math.PI * 2;
@@ -68,7 +103,7 @@
     };
 
     resize();
-    const flowers = Array.from({ length: count }, () => spawn({}, true));
+    const flowers = Array.from({ length: count }, () => spawn({}, burst ? 'burst' : 'scatter'));
 
     const tick = () => {
       ctx.clearRect(0, 0, w, h);
@@ -77,16 +112,16 @@
         const dx = p.x - mouse.x, dy = p.y - mouse.y;
         const d2 = dx * dx + dy * dy;
         if (d2 < 16000) {                      // o mouse sopra as flores
-          const f = (1 - d2 / 16000) * 1.6;
-          p.vx += (dx / Math.sqrt(d2 + 1)) * f;
-          p.vy += (dy / Math.sqrt(d2 + 1)) * f * .4;
+          const f = (1 - d2 / 16000) * 1.6, d = Math.sqrt(d2 + 1);
+          p.vx += (dx / d) * f;
+          p.vy += (dy / d) * f * .4;
         }
         p.vx *= .97;
-        p.vy = Math.max(p.vy * .985, .3 + p.size / 70);
+        p.vy = p.vy < .3 + p.size / 70 ? p.vy + .06 : p.vy * .985;
         p.x += p.vx + wind.x + Math.sin(p.flip) * .4;
         p.y += p.vy;
         p.rot += p.vr; p.flip += p.vf;
-        if (p.y > h + p.size || p.x < -80 || p.x > w + 80) spawn(p, false);
+        if (p.y > h + p.size || p.x < -80 || p.x > w + 80) spawn(p, 'top');
         ctx.save();
         ctx.globalAlpha = p.alpha;
         ctx.translate(p.x, p.y);
@@ -113,44 +148,92 @@
     host.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; wind.target = 0; });
   }
 
-  if (!reduceMotion) {
-    const heroCanvas = document.querySelector('.hero .petals');
-    // Flores começam a cair depois que o wordmark aparece
-    setTimeout(() => petals(heroCanvas, { count: window.innerWidth < 700 ? 18 : 38, maxSize: 26, opacity: 1 }), 900);
-    document.querySelectorAll('.petals-soft').forEach((c) => petals(c, { count: 16, maxSize: 20, opacity: .6 }));
+  function startPetals() {
+    if (reduceMotion) return;
+    const small = window.innerWidth < 700;
+    petals($('.hero .petals'), { count: small ? 22 : 44, maxSize: 26, opacity: 1, burst: !seen });
+    $$('.petals-soft').forEach((c) => petals(c, { count: small ? 10 : 18, maxSize: 20, opacity: .55 }));
   }
 
-  /* ---------- Parallax + navegação sólida + linha dos passos ---------- */
-  const parallaxEls = [...document.querySelectorAll('[data-parallax]')];
-  const nav = document.querySelector('.nav');
-  const steps = document.querySelector('.steps');
-  const stepLine = document.querySelector('.step-line');
-  let ticking = false;
+  /* ---------- Manifesto: palavras que acendem ---------- */
+  const scrub = $('.scrub');
+  const destaque = ['simples', 'passo', 'valor', 'prazo'];
+  scrub.setAttribute('aria-label', scrub.textContent.trim());
+  scrub.innerHTML = scrub.textContent.trim().split(/\s+/).map((w) => {
+    const hl = destaque.includes(w.toLowerCase().replace(/[^\p{L}]/gu, ''));
+    return `<span class="w${hl ? ' hl' : ''}" aria-hidden="true">${w}</span>`;
+  }).join(' ');
+  const scrubWords = $$('.w', scrub);
+
+  /* ---------- Galeria horizontal ---------- */
+  const hs = $('.hscroll');
+  const hsSticky = $('.hscroll-sticky');
+  const hsTrack = $('.hscroll-track');
+  const hsPanels = $$('.hpanel');
+  const setHsMode = () => hs.classList.toggle('is-static', reduceMotion || window.innerWidth < 860);
+  setHsMode();
+  window.addEventListener('resize', setHsMode);
+
+  /* ---------- Rolagem: um único loop ---------- */
+  const parallaxEls = $$('[data-parallax]');
+  const nav = $('.nav');
+  const steps = $('.steps');
+  const stepLine = $('.step-line');
+  const stepItems = $$('.step-list li');
+  let lastY = window.scrollY, ticking = false;
 
   const onScroll = () => {
-    const y = window.scrollY;
+    const y = window.scrollY, vh = window.innerHeight;
     nav.classList.toggle('is-solid', y > 40);
-    if (!reduceMotion && y < window.innerHeight * 1.2) {
+    nav.classList.toggle('is-hidden', y > vh && y > lastY + 2 && !nav.contains(document.activeElement));
+    if (y < lastY - 2) nav.classList.remove('is-hidden');
+    lastY = y;
+
+    if (!reduceMotion && y < vh * 1.2) {
       for (const el of parallaxEls) el.style.transform = `translate3d(0, ${y * parseFloat(el.dataset.parallax)}px, 0)`;
     }
-    if (steps && stepLine) {
+
+    // manifesto
+    const mr = scrub.getBoundingClientRect();
+    const mp = reduceMotion ? 1 : clamp01((vh * .8 - mr.top) / (mr.height + vh * .35));
+    const lit = Math.round(mp * scrubWords.length);
+    scrubWords.forEach((w, i) => w.classList.toggle('on', i < lit));
+
+    // galeria horizontal
+    if (!hs.classList.contains('is-static')) {
+      const r = hs.getBoundingClientRect();
+      const p = clamp01(-r.top / (hs.offsetHeight - vh));
+      const dist = hsTrack.scrollWidth - hsSticky.clientWidth;
+      hsTrack.style.transform = `translate3d(${-p * dist}px, 0, 0)`;
+      hs.style.setProperty('--hp', p.toFixed(3));
+      const mid = window.innerWidth / 2;
+      for (const panel of hsPanels) {
+        const pr = panel.getBoundingClientRect();
+        panel.style.setProperty('--px', `${((pr.left + pr.width / 2 - mid) / window.innerWidth) * -6}%`);
+      }
+    }
+
+    // passos
+    if (steps) {
       const r = steps.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (window.innerHeight * .85 - r.top) / (r.height + window.innerHeight * .2)));
+      const p = clamp01((vh * .85 - r.top) / (r.height + vh * .1));
       stepLine.style.setProperty('--p', p.toFixed(3));
+      stepItems.forEach((li, i) => li.classList.toggle('is-lit', p >= (i + .3) / stepItems.length));
     }
     ticking = false;
   };
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  window.addEventListener('resize', onScroll);
   onScroll();
 
   /* ---------- Títulos revelados linha a linha ---------- */
   function splitLines(el) {
-    const words = el.textContent.trim().split(/\s+/);
-    el.setAttribute('aria-label', el.textContent.trim());
-    el.innerHTML = words.map((w) => `<span class="w">${w}</span>`).join(' ');
+    const text = el.textContent.trim();
+    el.setAttribute('aria-label', text);
+    el.innerHTML = text.split(/\s+/).map((w) => `<span class="w">${w}</span>`).join(' ');
     const lines = [];
     let top = null;
-    el.querySelectorAll('.w').forEach((s) => {
+    $$('.w', el).forEach((s) => {
       if (s.offsetTop !== top) { lines.push([]); top = s.offsetTop; }
       lines[lines.length - 1].push(s.textContent);
     });
@@ -165,127 +248,51 @@
     }
   }, { threshold: .18, rootMargin: '0px 0px -6% 0px' });
 
-  const startReveals = () => {
-    document.querySelectorAll('.reveal-text').forEach((el) => { splitLines(el); io.observe(el); });
-    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-    // Um elemento 100% recortado por clip-path nunca "intersecta": observa o pai.
-    const curtainIO = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        e.target.querySelectorAll(':scope > .curtain').forEach((c) => c.classList.add('is-in'));
-        curtainIO.unobserve(e.target);
-      }
-    }, { threshold: .2 });
-    document.querySelectorAll('.curtain').forEach((el) => curtainIO.observe(el.parentElement));
-    document.querySelectorAll('.service-list, .step-list').forEach((list) =>
+  // Um elemento 100% recortado por clip-path nunca "intersecta": observa o pai.
+  const curtainIO = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      $$(':scope > .curtain', e.target).forEach((c) => c.classList.add('is-in'));
+      curtainIO.unobserve(e.target);
+    }
+  }, { threshold: .2 });
+
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+    $$('.reveal-text').forEach((el) => { splitLines(el); io.observe(el); });
+    $$('.reveal').forEach((el) => io.observe(el));
+    $$('.curtain').forEach((el) => curtainIO.observe(el.parentElement));
+    $$('.service-list, .step-list').forEach((list) =>
       [...list.children].forEach((c, i) => c.style.setProperty('--d', `${i * .12}s`)));
-  };
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(startReveals);
-
-  /* ---------- Vitrine de imóveis ---------- */
-  const lista = document.getElementById('lista-imoveis');
-  const vazio = document.getElementById('vazio');
-  const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
-  const plural = (n, s, p) => `${n} ${n === 1 ? s : p}`;
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const tipoNome = { casa: 'Casa', apartamento: 'Apartamento', comercial: 'Comercial' };
-
-  function cardHTML(im) {
-    const venda = im.finalidade === 'venda';
-    const msg = encodeURIComponent(`Olá! Tenho interesse no imóvel "${im.titulo}" (${im.bairro}) que vi no site.`);
-    const specs = [
-      im.quartos ? plural(im.quartos, 'quarto', 'quartos') : null,
-      plural(im.banheiros, 'banheiro', 'banheiros'),
-      im.vagas ? plural(im.vagas, 'vaga', 'vagas') : null,
-      `${im.area} m²`
-    ].filter(Boolean);
-    return `
-      <article class="card reveal" data-tipo="${esc(im.tipo)}" data-finalidade="${esc(im.finalidade)}">
-        <div class="card-media"><img src="${esc(im.foto)}" alt="${esc(im.titulo)}" loading="lazy"></div>
-        <span class="card-tag ${venda ? 'venda' : ''}">${venda ? 'À venda' : 'Aluguel'} | ${tipoNome[im.tipo] || ''}</span>
-        <div class="card-body">
-          <p class="card-price">${brl.format(im.preco)}${venda ? '' : ' <small>/mês</small>'}</p>
-          <h3 class="card-title">${esc(im.titulo)}</h3>
-          <p class="card-place">${esc(im.bairro)}, Nova Mamoré</p>
-          <ul class="card-specs">${specs.map((s) => `<li>${s}</li>`).join('')}</ul>
-          <a class="btn btn-ghost card-cta" href="https://wa.me/${WHATSAPP}?text=${msg}" target="_blank" rel="noopener">Tenho interesse</a>
-        </div>
-      </article>`;
-  }
-
-  lista.innerHTML = (window.IMOVEIS || []).map(cardHTML).join('');
-  const cards = [...lista.querySelectorAll('.card')];
-  cards.forEach((c, i) => { c.style.setProperty('--d', `${(i % 3) * .1}s`); io.observe(c); });
-
-  const matches = (card, filtro, finalidade) => {
-    if (filtro === 'venda') return card.dataset.finalidade === 'venda';
-    const okTipo = filtro === 'todos' || card.dataset.tipo === filtro;
-    const okFin = !finalidade || card.dataset.finalidade === finalidade;
-    return okTipo && okFin;
-  };
-
-  const filterButtons = [...document.querySelectorAll('.filters button')];
-  function applyFilter(filtro, finalidade) {
-    filterButtons.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.filter === filtro)));
-    let shown = 0;
-    cards.forEach((card) => {
-      const ok = matches(card, filtro, finalidade);
-      if (ok) shown++;
-      if (ok && card.hidden) {
-        card.hidden = false; card.classList.add('is-out');
-        requestAnimationFrame(() => requestAnimationFrame(() => card.classList.remove('is-out')));
-      } else if (!ok && !card.hidden) {
-        card.classList.add('is-out');
-        setTimeout(() => { if (card.classList.contains('is-out')) card.hidden = true; }, reduceMotion ? 0 : 380);
-      }
-    });
-    vazio.hidden = shown > 0;
-  }
-  filterButtons.forEach((b) => b.addEventListener('click', () => applyFilter(b.dataset.filter)));
-
-  document.getElementById('busca').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const finalidade = data.get('finalidade');
-    const tipo = data.get('tipo');
-    if (finalidade === 'venda' && tipo === 'todos') applyFilter('venda');
-    else applyFilter(tipo, finalidade);
-    document.getElementById('imoveis').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
   });
 
-  /* ---------- Inclinação 3D nos cards e botões magnéticos ---------- */
+  /* ---------- Brilho que segue o cursor e botões magnéticos ---------- */
   if (finePointer && !reduceMotion) {
-    cards.forEach((card) => {
-      card.addEventListener('pointermove', (e) => {
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - .5;
-        const y = (e.clientY - r.top) / r.height - .5;
-        card.style.transform = `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) translateY(-4px)`;
-      });
-      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
-    });
-
-    document.querySelectorAll('.magnetic').forEach((el) => {
+    $$('.spot').forEach((el) => el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      el.style.setProperty('--my', `${e.clientY - r.top}px`);
+    }));
+    $$('.magnetic').forEach((el) => {
       el.addEventListener('pointermove', (e) => {
         const r = el.getBoundingClientRect();
-        el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px, ${(e.clientY - r.top - r.height / 2) * .35}px)`;
+        el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .22}px, ${(e.clientY - r.top - r.height / 2) * .32}px)`;
       });
       el.addEventListener('pointerleave', () => { el.style.transform = ''; });
     });
   }
 
   /* ---------- Menu mobile + link ativo ---------- */
-  const toggle = document.querySelector('.nav-toggle');
-  const menu = document.getElementById('menu');
+  const toggle = $('.nav-toggle');
+  const menu = $('#menu');
   toggle.addEventListener('click', () => {
     const open = menu.classList.toggle('is-open');
     toggle.setAttribute('aria-expanded', String(open));
   });
-  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+  $$('a', menu).forEach((a) => a.addEventListener('click', () => {
     menu.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false');
   }));
 
-  const links = new Map([...menu.querySelectorAll('a')].map((a) => [a.getAttribute('href').slice(1), a]));
+  const links = new Map($$('a', menu).map((a) => [a.getAttribute('href').slice(1), a]));
   const sectionObserver = new IntersectionObserver((entries) => {
     for (const e of entries) {
       if (e.isIntersecting) links.forEach((a, id) => a.classList.toggle('is-active', id === e.target.id));

@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Imobiliária Ipê | Aluguel de casas e salas em Nova Mamoré - RO</title>
-  <meta name="description" content="Imobiliária Ipê: casas, apartamentos e salas comerciais para alugar e comprar em Nova Mamoré, Rondônia. Fale pelo WhatsApp (69) 99911-5455.">
+  <title>Imobiliária Ipê | Aluguel, compra e venda em Nova Mamoré - RO</title>
+  <meta name="description" content="Imobiliária Ipê: locação, compra e venda de imóveis em Nova Mamoré, Rondônia. Agende seu atendimento pelo WhatsApp (69) 99911-5455.">
   <meta name="theme-color" content="#121814">
   <meta property="og:title" content="Imobiliária Ipê | Nova Mamoré - RO">
-  <meta property="og:description" content="Casas, apartamentos e salas comerciais para alugar e comprar em Nova Mamoré.">
+  <meta property="og:description" content="Locação, compra e venda de imóveis em Nova Mamoré. Agende seu atendimento.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <link rel="icon" href="img/ipe.svg" type="image/svg+xml">
@@ -15,6 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/sections.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -35,9 +36,25 @@
     "areaServed": "Nova Mamoré, RO"
   }
   </script>
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Abertura: a flor de ipê desabrocha e revela o site -->
+  <div class="intro" aria-hidden="true">
+    <svg class="intro-flower" viewBox="0 0 200 200">
+      <g class="intro-petals">
+        <ellipse cx="100" cy="52" rx="28" ry="42"/>
+        <ellipse cx="100" cy="52" rx="28" ry="42" transform="rotate(72 100 100)"/>
+        <ellipse cx="100" cy="52" rx="28" ry="42" transform="rotate(144 100 100)"/>
+        <ellipse cx="100" cy="52" rx="28" ry="42" transform="rotate(216 100 100)"/>
+        <ellipse cx="100" cy="52" rx="28" ry="42" transform="rotate(288 100 100)"/>
+      </g>
+      <circle class="intro-core" cx="100" cy="100" r="17"/>
+    </svg>
+    <p class="intro-name">Imobiliária Ipê</p>
+  </div>
 
   <div class="frame">
     <header class="nav" id="topo">
@@ -48,15 +65,14 @@
       <nav aria-label="Principal">
         <button class="nav-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
         <ul id="menu">
-          <li><a href="#imoveis">Imóveis</a></li>
           <li><a href="#servicos">Serviços</a></li>
-          <li><a href="#como-alugar">Como alugar</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
           <li><a href="#sobre">Sobre</a></li>
           <li><a href="#contato">Contato</a></li>
         </ul>
       </nav>
-      <a class="btn btn-light magnetic" href="https://wa.me/5569999115455?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Imobili%C3%A1ria%20Ip%C3%AA." target="_blank" rel="noopener">
-        WhatsApp <span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <a class="btn btn-light magnetic" href="#agendar">
+        Agendar atendimento <span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
     </header>
 
@@ -75,92 +91,101 @@
         </h1>
 
         <div class="hero-copy">
-          <p class="hero-lead">Seu próximo endereço em Nova Mamoré começa aqui.</p>
-          <p class="hero-sub">Casas, apartamentos e salas comerciais para alugar, com atendimento de quem conhece a cidade.</p>
-        </div>
-
-        <form class="search glass" id="busca" aria-label="Buscar imóveis">
-          <div class="seg" role="radiogroup" aria-label="Finalidade">
-            <label><input type="radio" name="finalidade" value="aluguel" checked><span>Alugar</span></label>
-            <label><input type="radio" name="finalidade" value="venda"><span>Comprar</span></label>
+          <p class="hero-lead">Seu próximo endereço em Nova Mamoré começa com uma conversa.</p>
+          <p class="hero-sub">Locação, compra e venda de imóveis com atendimento próximo, condições claras e quem conhece a cidade de verdade.</p>
+          <div class="hero-cta">
+            <a class="btn btn-ipe magnetic" href="#agendar">Agendar atendimento <span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+            <a class="btn btn-ghost" href="https://wa.me/5569999115455?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Imobili%C3%A1ria%20Ip%C3%AA." target="_blank" rel="noopener">Falar no WhatsApp</a>
           </div>
-          <label class="field">
-            <span>Tipo de imóvel</span>
-            <select name="tipo">
-              <option value="todos">Todos os tipos</option>
-              <option value="casa">Casa</option>
-              <option value="apartamento">Apartamento</option>
-              <option value="comercial">Sala comercial</option>
-            </select>
-          </label>
-          <button class="btn btn-ipe" type="submit">Ver imóveis</button>
-        </form>
+        </div>
 
         <aside class="hero-facts">
           <div class="glass fact"><strong>Desde 2022</strong><span>no Centro de Nova Mamoré</span></div>
           <div class="glass fact"><strong>Locação</strong><span>nossa especialidade, do contrato à entrega das chaves</span></div>
+          <div class="glass fact"><strong>Compra e venda</strong><span>orientação em cada etapa da negociação</span></div>
         </aside>
 
-        <a class="scroll-cue" href="#imoveis" aria-label="Rolar para os imóveis"><span></span></a>
+        <a class="scroll-cue" href="#manifesto" aria-label="Rolar para baixo"><span></span></a>
       </section>
 
       <!-- MARQUEE -->
       <div class="marquee" aria-hidden="true">
         <div class="marquee-track">
-          <span>Casas para alugar</span><img src="img/ipe.svg" alt=""><span>Apartamentos</span><img src="img/ipe.svg" alt=""><span>Salas comerciais</span><img src="img/ipe.svg" alt=""><span>Imóveis à venda</span><img src="img/ipe.svg" alt="">
-          <span>Casas para alugar</span><img src="img/ipe.svg" alt=""><span>Apartamentos</span><img src="img/ipe.svg" alt=""><span>Salas comerciais</span><img src="img/ipe.svg" alt=""><span>Imóveis à venda</span><img src="img/ipe.svg" alt="">
+          <span>Casas</span><img src="img/ipe.svg" alt=""><span>Apartamentos</span><img src="img/ipe.svg" alt=""><span>Salas comerciais</span><img src="img/ipe.svg" alt=""><span>Administração de aluguel</span><img src="img/ipe.svg" alt="">
+          <span>Casas</span><img src="img/ipe.svg" alt=""><span>Apartamentos</span><img src="img/ipe.svg" alt=""><span>Salas comerciais</span><img src="img/ipe.svg" alt=""><span>Administração de aluguel</span><img src="img/ipe.svg" alt="">
         </div>
       </div>
 
-      <!-- IMÓVEIS -->
-      <section class="panel" id="imoveis" aria-labelledby="imoveis-title">
-        <div class="panel-head">
-          <h2 id="imoveis-title" class="reveal-text">Imóveis disponíveis</h2>
-          <div class="filters" role="tablist" aria-label="Filtrar imóveis">
-            <button role="tab" aria-selected="true" data-filter="todos">Todos</button>
-            <button role="tab" aria-selected="false" data-filter="casa">Casas</button>
-            <button role="tab" aria-selected="false" data-filter="apartamento">Apartamentos</button>
-            <button role="tab" aria-selected="false" data-filter="comercial">Comercial</button>
-            <button role="tab" aria-selected="false" data-filter="venda">À venda</button>
-          </div>
-        </div>
-        <div class="grid" id="lista-imoveis" aria-live="polite"></div>
-        <p class="empty" id="vazio" hidden>Nenhum imóvel desse tipo agora. <a href="https://wa.me/5569999115455?text=Ol%C3%A1%21%20Estou%20procurando%20um%20im%C3%B3vel." target="_blank" rel="noopener">Conte pelo WhatsApp o que você procura</a> e avisamos quando surgir.</p>
+      <!-- MANIFESTO: palavras acendem conforme a rolagem -->
+      <section class="manifesto" id="manifesto" aria-label="Nosso compromisso">
+        <p class="scrub">Alugar, comprar ou vender um imóvel deveria ser simples. Na Ipê, você conhece cada passo, cada valor e cada prazo antes de assinar qualquer papel.</p>
       </section>
 
       <!-- SERVIÇOS -->
       <section class="panel services" id="servicos" aria-labelledby="servicos-title">
-        <h2 id="servicos-title" class="reveal-text">Como podemos ajudar</h2>
+        <div class="panel-head">
+          <h2 id="servicos-title" class="reveal-text">Como podemos ajudar</h2>
+          <p class="panel-lede">Escolha o que você precisa e agende uma conversa. Atendemos na imobiliária ou vamos até o imóvel.</p>
+        </div>
         <div class="service-list">
-          <article class="service glass reveal">
+          <article class="service glass spot reveal">
             <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 22 24 9l16 13v17H8z"/><path d="M19 39V28h10v11"/></svg>
             <h3>Quero alugar</h3>
-            <p>Mostramos as opções que cabem no seu orçamento, marcamos as visitas e cuidamos do contrato.</p>
+            <p>Entendemos o que você procura, selecionamos as opções que cabem no seu orçamento, marcamos as visitas e cuidamos do contrato.</p>
+            <a class="service-link" href="#agendar" data-assunto="alugar">Agendar para alugar</a>
           </article>
-          <article class="service glass reveal">
+          <article class="service glass spot reveal">
             <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="18" cy="24" r="8"/><path d="M26 24h16M36 24v6M41 24v4"/></svg>
             <h3>Tenho um imóvel para alugar</h3>
-            <p>Anunciamos, apresentamos aos interessados, analisamos a documentação e entregamos as chaves ao inquilino certo.</p>
+            <p>Avaliamos o valor de mercado, divulgamos, apresentamos aos interessados, analisamos a documentação e entregamos as chaves ao inquilino certo.</p>
+            <a class="service-link" href="#agendar" data-assunto="anunciar">Agendar avaliação</a>
           </article>
-          <article class="service glass reveal">
+          <article class="service glass spot reveal">
             <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38V18l14-9 14 9v20"/><path d="M18 30h12M24 24v12"/></svg>
             <h3>Comprar ou vender</h3>
-            <p>Também intermediamos compra e venda, com orientação em cada etapa da negociação.</p>
+            <p>Intermediamos a negociação do primeiro contato à escritura, com orientação sobre documentos, valores e prazos.</p>
+            <a class="service-link" href="#agendar" data-assunto="comprar-vender">Agendar conversa</a>
           </article>
         </div>
       </section>
 
-      <!-- COMO ALUGAR -->
-      <section class="panel steps" id="como-alugar" aria-labelledby="steps-title">
+      <!-- GALERIA HORIZONTAL FIXADA -->
+      <section class="hscroll" aria-labelledby="hscroll-title">
+        <div class="hscroll-sticky">
+          <h2 id="hscroll-title" class="hscroll-title">Para cada fase da vida, um endereço</h2>
+          <div class="hscroll-track">
+            <figure class="hpanel">
+              <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1400&q=72&auto=format&fit=crop" alt="Fachada de casa com jardim" loading="lazy">
+              <figcaption><strong>Casas</strong><span>Espaço para a família crescer, com quintal e garagem.</span></figcaption>
+            </figure>
+            <figure class="hpanel">
+              <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1400&q=72&auto=format&fit=crop" alt="Sala de apartamento iluminada" loading="lazy">
+              <figcaption><strong>Apartamentos</strong><span>Praticidade perto do comércio e dos serviços do Centro.</span></figcaption>
+            </figure>
+            <figure class="hpanel">
+              <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1400&q=72&auto=format&fit=crop" alt="Sala comercial moderna" loading="lazy">
+              <figcaption><strong>Salas comerciais</strong><span>O ponto certo para abrir ou ampliar o seu negócio.</span></figcaption>
+            </figure>
+            <figure class="hpanel">
+              <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1400&q=72&auto=format&fit=crop" alt="Casa de alto padrão com piscina" loading="lazy">
+              <figcaption><strong>Compra e venda</strong><span>Negociação segura para quem vai realizar um sonho ou fechar um bom negócio.</span></figcaption>
+            </figure>
+          </div>
+          <div class="hscroll-progress" aria-hidden="true"><span></span></div>
+        </div>
+      </section>
+
+      <!-- COMO FUNCIONA -->
+      <section class="panel steps" id="como-funciona" aria-labelledby="steps-title">
         <div class="steps-intro">
-          <h2 id="steps-title" class="reveal-text">Como alugar com a Ipê</h2>
-          <p>Quatro passos, sem complicação.</p>
+          <h2 id="steps-title" class="reveal-text">Como funciona</h2>
+          <p>Do primeiro contato às chaves na mão, em quatro passos.</p>
         </div>
         <ol class="step-list">
-          <li class="reveal"><span class="step-n">1</span><h3>Escolha o imóvel</h3><p>Veja as opções no site ou peça uma seleção pelo WhatsApp.</p></li>
-          <li class="reveal"><span class="step-n">2</span><h3>Faça a visita</h3><p>Agendamos no horário que for melhor para você.</p></li>
-          <li class="reveal"><span class="step-n">3</span><h3>Envie os documentos</h3><p>Avisamos exatamente o que é preciso e analisamos rápido.</p></li>
-          <li class="reveal"><span class="step-n">4</span><h3>Assine e pegue as chaves</h3><p>Contrato claro, vistoria registrada e pronto para mudar.</p></li>
+          <li class="reveal"><span class="step-n">1</span><h3>Agende o atendimento</h3><p>Escolha o dia e o período pelo formulário. Confirmamos pelo WhatsApp.</p></li>
+          <li class="reveal"><span class="step-n">2</span><h3>Converse e visite</h3><p>Entendemos sua necessidade e visitamos os imóveis juntos.</p></li>
+          <li class="reveal"><span class="step-n">3</span><h3>Documentação</h3><p>Avisamos exatamente o que é preciso e analisamos rápido.</p></li>
+          <li class="reveal"><span class="step-n">4</span><h3>Assinatura e chaves</h3><p>Contrato claro, vistoria registrada e pronto para mudar.</p></li>
         </ol>
         <div class="step-line" aria-hidden="true"><span></span></div>
       </section>
@@ -169,7 +194,7 @@
       <section class="panel about" id="sobre" aria-labelledby="sobre-title">
         <div class="about-copy">
           <h2 id="sobre-title" class="reveal-text">Uma imobiliária da cidade, para a cidade</h2>
-          <p>A Imobiliária Ipê nasceu em 2022 no Centro de Nova Mamoré com um foco claro: tornar o aluguel simples para quem procura e seguro para quem anuncia.</p>
+          <p>A Imobiliária Ipê nasceu em 2022 no Centro de Nova Mamoré com um propósito claro: tornar o aluguel simples para quem procura e seguro para quem anuncia.</p>
           <p>Conhecemos cada bairro, respondemos rápido e explicamos as condições do contrato antes de qualquer assinatura.</p>
           <ul class="values">
             <li><strong>Atendimento próximo</strong><span>Você fala direto com quem cuida do seu imóvel.</span></li>
@@ -183,17 +208,73 @@
         </figure>
       </section>
 
-      <!-- PROPRIETÁRIOS -->
-      <section class="owner" aria-labelledby="owner-title">
+      <!-- AGENDAMENTO -->
+      <section class="schedule" id="agendar" aria-labelledby="agendar-title">
         <canvas class="petals petals-soft" aria-hidden="true"></canvas>
-        <h2 id="owner-title" class="reveal-text">Tem um imóvel parado? A gente encontra o inquilino.</h2>
-        <a class="btn btn-ipe magnetic" href="https://wa.me/5569999115455?text=Ol%C3%A1%21%20Tenho%20um%20im%C3%B3vel%20para%20alugar%20com%20a%20Ip%C3%AA." target="_blank" rel="noopener">Anunciar meu imóvel <span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <div class="schedule-copy">
+          <h2 id="agendar-title" class="reveal-text">Agende seu atendimento</h2>
+          <p>Escolha o assunto, o dia e o período. Seu pedido chega pronto no nosso WhatsApp e confirmamos o horário com você.</p>
+          <ul class="schedule-notes">
+            <li>Sem custo e sem compromisso</li>
+            <li>Na imobiliária ou no imóvel</li>
+            <li>Resposta rápida pelo WhatsApp</li>
+          </ul>
+        </div>
+
+        <form class="booking glass" id="booking" novalidate>
+          <fieldset class="chips" aria-describedby="err-assunto">
+            <legend>Assunto</legend>
+            <label><input type="radio" name="assunto" value="alugar" required><span>Quero alugar</span></label>
+            <label><input type="radio" name="assunto" value="anunciar"><span>Anunciar meu imóvel</span></label>
+            <label><input type="radio" name="assunto" value="comprar-vender"><span>Comprar ou vender</span></label>
+            <p class="err" id="err-assunto" hidden>Escolha um assunto.</p>
+          </fieldset>
+
+          <fieldset class="chips days" aria-describedby="err-dia">
+            <legend>Dia</legend>
+            <div class="day-list" id="day-list"></div>
+            <p class="err" id="err-dia" hidden>Escolha um dia.</p>
+          </fieldset>
+
+          <fieldset class="chips" aria-describedby="err-periodo">
+            <legend>Período</legend>
+            <label><input type="radio" name="periodo" value="manhã" required><span>Manhã</span></label>
+            <label><input type="radio" name="periodo" value="tarde"><span>Tarde</span></label>
+            <p class="err" id="err-periodo" hidden>Escolha um período.</p>
+          </fieldset>
+
+          <div class="row">
+            <label class="input">
+              <span>Seu nome</span>
+              <input name="nome" autocomplete="name" required aria-describedby="err-nome">
+              <em class="err" id="err-nome" hidden>Digite seu nome.</em>
+            </label>
+            <label class="input">
+              <span>WhatsApp</span>
+              <input name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(69) 9 0000-0000" required aria-describedby="err-tel">
+              <em class="err" id="err-tel" hidden>Digite um número com DDD.</em>
+            </label>
+          </div>
+          <label class="input">
+            <span>Algo que devemos saber? (opcional)</span>
+            <textarea name="obs" rows="2" placeholder="Ex.: procuro casa com 3 quartos perto do Centro"></textarea>
+          </label>
+
+          <button class="btn btn-ipe btn-block" type="submit">Enviar pedido pelo WhatsApp <span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+
+          <div class="booking-done" hidden tabindex="-1">
+            <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
+            <h3>Pedido pronto no WhatsApp</h3>
+            <p>Abrimos o WhatsApp com seu pedido. É só tocar em enviar e confirmamos o horário com você.</p>
+            <button type="button" class="btn btn-ghost" id="booking-again">Fazer outro pedido</button>
+          </div>
+        </form>
       </section>
 
       <!-- CONTATO -->
       <section class="panel contact" id="contato" aria-labelledby="contato-title">
         <div class="contact-copy">
-          <h2 id="contato-title" class="reveal-text">Vamos conversar</h2>
+          <h2 id="contato-title" class="reveal-text">Visite a Ipê</h2>
           <ul class="contact-list">
             <li>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c0 8 7 15 15 15l1-4-4-2-2 2c-2-1-4-3-5-5l2-2-2-4z"/></svg>
@@ -205,7 +286,7 @@
             </li>
           </ul>
           <div class="contact-actions">
-            <a class="btn btn-ipe magnetic" href="https://wa.me/5569999115455?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Imobili%C3%A1ria%20Ip%C3%AA." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+            <a class="btn btn-ipe" href="https://www.google.com/maps/dir/?api=1&destination=Imobili%C3%A1ria+Ip%C3%AA+Nova+Mamor%C3%A9" target="_blank" rel="noopener">Como chegar</a>
             <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Imobili%C3%A1ria+Ip%C3%AA+Nova+Mamor%C3%A9" target="_blank" rel="noopener">Ver avaliações no Google</a>
           </div>
         </div>
@@ -227,7 +308,7 @@
     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5l-.6-.3z"/></svg>
   </a>
 
-  <script src="js/imoveis.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/agendamento.js"></script>
 </body>
 </html>
