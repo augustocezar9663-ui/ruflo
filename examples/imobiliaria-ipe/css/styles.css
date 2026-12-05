@@ -21,6 +21,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 96px; }
 body {
   margin: 0;
   background: #0d120f radial-gradient(1200px 600px at 80% -10%, #22301f 0%, transparent 60%);
