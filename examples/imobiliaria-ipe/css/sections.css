@@ -3,32 +3,29 @@
 /* ---------- Abertura ---------- */
 .intro {
   position: fixed; inset: 0; z-index: 200;
-  display: grid; place-items: center; align-content: center; gap: 1.4rem;
+  display: grid; place-items: center;
   background: var(--mata);
   pointer-events: none;
+  clip-path: inset(0 0 0 0);
   animation: introFailsafe 0s 5s forwards;   /* nunca prende a página se o JS falhar */
 }
 html:not(.js) .intro, .intro.is-skipped { display: none; }
-.intro-flower { width: clamp(110px, 16vw, 170px); overflow: visible; }
-.intro-petals { transform-origin: 100px 100px; animation: bloom 1.25s var(--ease) both; }
-.intro-petals ellipse { fill: var(--ipe); opacity: 0; animation: petalIn .5s var(--ease) forwards; }
-.intro-petals ellipse:nth-child(1) { animation-delay: .05s; }
-.intro-petals ellipse:nth-child(2) { animation-delay: .15s; }
-.intro-petals ellipse:nth-child(3) { animation-delay: .25s; }
-.intro-petals ellipse:nth-child(4) { animation-delay: .35s; }
-.intro-petals ellipse:nth-child(5) { animation-delay: .45s; }
-.intro-core { fill: #8a5d00; transform-origin: 100px 100px; animation: coreIn .5s .6s var(--ease) both; }
-.intro-name { font: 400 clamp(1.3rem, 2.4vw, 1.8rem)/1 var(--serif); color: var(--areia); animation: fadeIn .8s .55s var(--ease) both; }
-.intro.is-leaving { animation: introOut .9s .15s var(--ease) forwards; }
-.intro.is-leaving .intro-flower { animation: flowerZoom 1s var(--ease) forwards; }
-.intro.is-leaving .intro-name { animation: fadeOut .35s forwards; }
+.intro-logo { display: grid; justify-items: center; text-align: center; }
+.intro-kicker { font: 500 clamp(.95rem, 1.6vw, 1.15rem)/1 var(--sans); letter-spacing: .32em; text-indent: .32em; color: var(--musgo); animation: fadeIn .8s .1s var(--ease) both; }
+.intro-mark { display: flex; font: 400 clamp(5.5rem, 16vw, 11rem)/.9 var(--serif); letter-spacing: -.03em; margin-top: .6rem; overflow: hidden; padding: 0 .05em .08em; }
+.intro-mark i { font-style: normal; display: inline-block; animation: letterUp 1s var(--ease) both; }
+.intro-mark i:nth-child(1) { animation-delay: .2s; }
+.intro-mark i:nth-child(2) { animation-delay: .3s; }
+.intro-mark i:nth-child(3) { animation-delay: .4s; color: var(--ipe); }
+.intro-rule { width: min(260px, 50vw); height: 1px; margin: 1.1rem 0 .9rem; background: var(--ipe); transform-origin: center; animation: ruleIn .9s .6s var(--ease) both; }
+.intro-place { font-size: .95rem; color: rgba(238,231,215,.75); animation: fadeIn .8s .8s var(--ease) both; }
+.intro.is-leaving { animation: curtainUp 1s var(--ease) forwards; }
+.intro.is-leaving .intro-logo { animation: logoOut .8s var(--ease) forwards; }
 
-@keyframes bloom { from { transform: rotate(-110deg) scale(.35); } to { transform: none; } }
-@keyframes petalIn { to { opacity: 1; } }
-@keyframes coreIn { from { transform: scale(0); } to { transform: none; } }
-@keyframes flowerZoom { to { transform: scale(16) rotate(40deg); opacity: 0; } }
-@keyframes introOut { to { opacity: 0; visibility: hidden; } }
-@keyframes fadeOut { to { opacity: 0; } }
+@keyframes letterUp { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes ruleIn { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes logoOut { to { transform: translateY(-40px); opacity: 0; } }
+@keyframes curtainUp { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
 @keyframes introFailsafe { to { opacity: 0; visibility: hidden; } }
 
 /* ---------- Manifesto ---------- */
@@ -93,13 +90,12 @@ html:not(.js) .intro, .intro.is-skipped { display: none; }
     var(--folha);
   display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start;
 }
-.schedule .petals { z-index: -1; }
 .schedule-copy { position: sticky; top: 110px; }
 .schedule-copy h2 { font-size: clamp(2.4rem, 5vw, 4.4rem); }
 .schedule-copy > p { color: rgba(238,231,215,.8); margin-top: 1.2rem; max-width: 40ch; }
 .schedule-notes { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: .7rem; }
 .schedule-notes li { display: flex; align-items: center; gap: .75rem; }
-.schedule-notes li::before { content: ''; width: 18px; height: 18px; flex: none; background: url('../img/ipe.svg') center / contain no-repeat; }
+.schedule-notes li::before { content: ''; width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--ipe); }
 
 .booking { position: relative; border-radius: 24px; padding: clamp(1.25rem, 3vw, 2rem); display: grid; gap: 1.4rem; background: rgba(18,24,20,.55); }
 .chips { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }

@@ -23,7 +23,6 @@
     if (introDone) return;
     introDone = true;
     root.classList.add('is-ready');
-    startPetals();
   };
   const seen = sessionStorage.getItem('ipe-intro');
   if (reduceMotion || seen) {
@@ -34,125 +33,12 @@
     const leave = () => {
       if (intro.classList.contains('is-leaving')) return;
       intro.classList.add('is-leaving');
-      setTimeout(ready, 250);
-      setTimeout(() => intro.remove(), 1300);
+      setTimeout(ready, 200);
+      setTimeout(() => intro.remove(), 1200);
     };
-    const timer = setTimeout(leave, 1500);
+    const timer = setTimeout(leave, 1900);
     ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach((ev) =>
       window.addEventListener(ev, () => { clearTimeout(timer); leave(); }, { once: true, passive: true }));
-  }
-
-  /* ---------- Flores de ipê caindo (canvas) ---------- */
-  function makeFlowerSprite(size, hue) {
-    const c = document.createElement('canvas');
-    c.width = c.height = size;
-    const g = c.getContext('2d');
-    const cx = size / 2;
-    g.translate(cx, cx);
-    for (let i = 0; i < 5; i++) {
-      g.save();
-      g.rotate((Math.PI * 2 * i) / 5);
-      const grad = g.createLinearGradient(0, 0, 0, -cx);
-      grad.addColorStop(0, `hsl(${hue - 6}, 92%, 38%)`);
-      grad.addColorStop(.45, `hsl(${hue}, 96%, 50%)`);
-      grad.addColorStop(1, `hsl(${hue + 6}, 98%, 70%)`);
-      g.fillStyle = grad;
-      g.beginPath();
-      g.ellipse(0, -cx * .48, cx * .3, cx * .48, 0, 0, Math.PI * 2);
-      g.fill();
-      g.restore();
-    }
-    g.fillStyle = 'hsl(38, 80%, 28%)';
-    g.beginPath(); g.arc(0, 0, cx * .16, 0, Math.PI * 2); g.fill();
-    return c;
-  }
-
-  function petals(canvas, { count, maxSize, opacity, burst = false }) {
-    const ctx = canvas.getContext('2d');
-    const sprites = [44, 46, 48, 50].map((h) => makeFlowerSprite(64, h));
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let w = 0, h = 0, raf = 0, visible = false;
-    const wind = { x: 0, target: 0 };
-    const mouse = { x: -9999, y: -9999 };
-
-    const resize = () => {
-      const r = canvas.getBoundingClientRect();
-      w = r.width; h = r.height;
-      canvas.width = w * dpr; canvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-    const spawn = (p, mode) => {
-      p.size = 10 + Math.random() * maxSize;
-      if (mode === 'burst') {               // explosão inicial a partir do centro
-        p.x = w / 2; p.y = h * .45;
-        const a = Math.random() * Math.PI * 2, s = 3 + Math.random() * 7;
-        p.vx = Math.cos(a) * s; p.vy = Math.sin(a) * s - 2;
-      } else {
-        p.x = Math.random() * w;
-        p.y = mode === 'scatter' ? Math.random() * h : -p.size - Math.random() * 80;
-        p.vx = -.3 + Math.random() * .6;
-        p.vy = .35 + Math.random() * .7 + p.size / 60;
-      }
-      p.rot = Math.random() * Math.PI * 2;
-      p.vr = (-.5 + Math.random()) * .03;
-      p.flip = Math.random() * Math.PI * 2;
-      p.vf = .01 + Math.random() * .03;
-      p.sprite = sprites[(Math.random() * sprites.length) | 0];
-      p.alpha = (.55 + Math.random() * .45) * opacity;
-      return p;
-    };
-
-    resize();
-    const flowers = Array.from({ length: count }, () => spawn({}, burst ? 'burst' : 'scatter'));
-
-    const tick = () => {
-      ctx.clearRect(0, 0, w, h);
-      wind.x += (wind.target - wind.x) * .02;
-      for (const p of flowers) {
-        const dx = p.x - mouse.x, dy = p.y - mouse.y;
-        const d2 = dx * dx + dy * dy;
-        if (d2 < 16000) {                      // o mouse sopra as flores
-          const f = (1 - d2 / 16000) * 1.6, d = Math.sqrt(d2 + 1);
-          p.vx += (dx / d) * f;
-          p.vy += (dy / d) * f * .4;
-        }
-        p.vx *= .97;
-        p.vy = p.vy < .3 + p.size / 70 ? p.vy + .06 : p.vy * .985;
-        p.x += p.vx + wind.x + Math.sin(p.flip) * .4;
-        p.y += p.vy;
-        p.rot += p.vr; p.flip += p.vf;
-        if (p.y > h + p.size || p.x < -80 || p.x > w + 80) spawn(p, 'top');
-        ctx.save();
-        ctx.globalAlpha = p.alpha;
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
-        ctx.scale(1, .55 + Math.abs(Math.cos(p.flip)) * .45);   // flor girando no ar
-        ctx.drawImage(p.sprite, -p.size / 2, -p.size / 2, p.size, p.size);
-        ctx.restore();
-      }
-      raf = visible ? requestAnimationFrame(tick) : 0;
-    };
-
-    new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      if (visible && !raf) raf = requestAnimationFrame(tick);
-    }).observe(canvas);
-
-    window.addEventListener('resize', resize);
-    const host = canvas.parentElement;
-    host.addEventListener('pointermove', (e) => {
-      const r = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
-      wind.target = ((e.clientX - r.left) / r.width - .5) * 1.2;
-    });
-    host.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; wind.target = 0; });
-  }
-
-  function startPetals() {
-    if (reduceMotion) return;
-    const small = window.innerWidth < 700;
-    petals($('.hero .petals'), { count: small ? 22 : 44, maxSize: 26, opacity: 1, burst: !seen });
-    $$('.petals-soft').forEach((c) => petals(c, { count: small ? 10 : 18, maxSize: 20, opacity: .55 }));
   }
 
   /* ---------- Manifesto: palavras que acendem ---------- */

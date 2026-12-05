@@ -1,4 +1,4 @@
-/* Imobiliária Ipê — paleta "mata noturna + flor de ipê" */
+/* Imobiliária Ipê — paleta "mata noturna + amarelo-ipê" */
 :root {
   --mata: #121814;        /* fundo */
   --folha: #1b241e;       /* superfícies */
@@ -82,7 +82,7 @@ p { margin: 0; }
 .nav.is-solid { background: rgba(18, 24, 20, .72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 0 0 1px var(--glass-line); }
 .nav.is-hidden { transform: translateY(-140%); }
 .brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; }
-.brand strong { display: block; font: 400 1.15rem/1 var(--serif); }
+.brand strong { display: block; font: 400 1.3rem/1 var(--serif); letter-spacing: -.01em; }
 .brand small { display: block; color: var(--musgo); font-size: .75rem; margin-top: .2rem; }
 .nav ul { display: flex; gap: .25rem; list-style: none; margin: 0; padding: 0; }
 .nav ul a { display: block; padding: .5rem .9rem; border-radius: var(--r-pill); text-decoration: none; font-size: .93rem; opacity: .82; transition: background-color .25s, opacity .25s; }
@@ -109,7 +109,6 @@ p { margin: 0; }
     linear-gradient(180deg, rgba(13,18,15,.55) 0%, rgba(13,18,15,.05) 35%, rgba(13,18,15,.25) 60%, rgba(13,18,15,.92) 100%),
     linear-gradient(90deg, rgba(13,18,15,.6), transparent 60%);
 }
-.petals { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; }
 
 .wordmark {
   grid-column: 1; grid-row: 1; align-self: start;
@@ -149,7 +148,7 @@ p { margin: 0; }
 .marquee { overflow: hidden; padding: 1.6rem 0; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
 .marquee-track { display: flex; align-items: center; gap: 2rem; width: max-content; animation: marquee 40s linear infinite; }
 .marquee span { font: 400 clamp(1.6rem, 3vw, 2.4rem)/1 var(--serif); color: var(--musgo); white-space: nowrap; }
-.marquee img { width: 28px; height: 28px; animation: spin 9s linear infinite; }
+.marquee .dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--ipe); }
 
 /* ---------- Painéis ---------- */
 .panel { background: var(--folha); border-radius: var(--r-frame); padding: var(--pad); margin-top: 14px; position: relative; }
@@ -222,7 +221,6 @@ p { margin: 0; }
 @keyframes rise { from { transform: translateY(60%) rotate(4deg); opacity: 0; filter: blur(14px); } to { transform: none; opacity: 1; filter: none; } }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes marquee { to { transform: translateX(-50%); } }
-@keyframes spin { to { transform: rotate(360deg); } }
 @keyframes cue { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(12px); opacity: 0; } 100% { opacity: 0; } }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,.55); } 80%, 100% { box-shadow: 0 0 0 18px rgba(37,211,102,0); } }
 
