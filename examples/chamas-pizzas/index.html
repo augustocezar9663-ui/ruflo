@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chamas Pizzas — Incendiando sua fome · Porto Velho</title>
+<meta name="description" content="Chamas Pizzas: as maiores pizzas de Porto Velho. Pizza 1 Metro, Pizza Trem, massa fresca feita na hora e delivery rápido. Peça pelo WhatsApp (69) 99208-1026.">
+<meta name="theme-color" content="#0a0908">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Lobster&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="loading">
+
+<!-- Ingredientes em SVG reutilizáveis -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="gTom" cx=".35" cy=".35"><stop offset="0" stop-color="#ff6b5a"/><stop offset=".6" stop-color="#d81f1f"/><stop offset="1" stop-color="#8d0d0d"/></radialGradient>
+    <linearGradient id="gLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fcf4a"/><stop offset="1" stop-color="#1f6b1c"/></linearGradient>
+    <radialGradient id="gBowl" cx=".5" cy=".3"><stop offset="0" stop-color="#5a4a42"/><stop offset="1" stop-color="#241b17"/></radialGradient>
+    <radialGradient id="gOil" cx=".4" cy=".4"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#b88a07"/></radialGradient>
+  </defs>
+  <symbol id="basil" viewBox="-30 -50 60 100"><path d="M0-46C26-30 26 22 0 46-26 22-26-30 0-46Z" fill="url(#gLeaf)"/><path d="M0-40V44M0-14 12-24M0 4 14-6M0-14-12-24M0 4-14-6" stroke="#bff0a0" stroke-width="1.6" fill="none" opacity=".7"/></symbol>
+  <symbol id="tomato" viewBox="-50 -50 100 100"><circle r="42" fill="url(#gTom)"/><ellipse cx="-14" cy="-16" rx="10" ry="6" fill="#fff" opacity=".35" transform="rotate(-30)"/><path d="M0-40 6-52 4-36 18-44 8-32 22-30 6-28 0-22-6-28-22-30-8-32-18-44-4-36-6-52Z" fill="#2f8a24"/></symbol>
+  <symbol id="mozza" viewBox="-60 -40 120 80"><ellipse cy="6" rx="56" ry="30" fill="url(#gBowl)"/><ellipse cy="-2" rx="50" ry="22" fill="#3c302a"/><ellipse cx="-12" cy="-6" rx="22" ry="14" fill="#fffaf0"/><ellipse cx="16" cy="-2" rx="18" ry="12" fill="#f5efe3"/><ellipse cx="-16" cy="-12" rx="8" ry="4" fill="#fff"/><use href="#basil" x="2" y="-26" width="16" height="26" transform="rotate(30)"/></symbol>
+  <symbol id="oil" viewBox="-50 -30 100 60"><ellipse cy="4" rx="46" ry="24" fill="url(#gBowl)"/><ellipse cy="-1" rx="38" ry="16" fill="url(#gOil)"/><ellipse cx="-12" cy="-5" rx="10" ry="3" fill="#fff8c8" opacity=".8"/></symbol>
+  <symbol id="flour" viewBox="-60 -40 120 70"><path d="M-56 26C-40-6-14-34 0-34S40-6 56 26Z" fill="#f3ede4"/><path d="M-30 12C-16-10 0-24 10-26" stroke="#fff" stroke-width="5" fill="none" opacity=".8"/><circle cx="-44" cy="24" r="2" fill="#f3ede4"/><circle cx="50" cy="20" r="2.5" fill="#f3ede4"/></symbol>
+  <symbol id="pepp" viewBox="-30 -30 60 60"><circle r="26" fill="#b3261e"/><circle r="22" fill="#d2392c"/><circle cx="-8" cy="-6" r="3" fill="#f6c3a8"/><circle cx="7" cy="5" r="2.5" fill="#f6c3a8"/><circle cx="5" cy="-11" r="2" fill="#8d1a14"/></symbol>
+  <symbol id="olive" viewBox="-20 -20 40 40"><ellipse rx="15" ry="12" fill="#2b1838"/><ellipse cx="-5" cy="-5" rx="4" ry="2.5" fill="#fff" opacity=".35"/></symbol>
+  <symbol id="flame" viewBox="-30 -50 60 100"><path d="M0-48C14-26 30-10 22 18 18 34 8 46 0 46-12 46-26 34-26 14-26-4-12-10-8-26-4-14 2-10 6-6 8-22 2-36 0-48Z" fill="#ff7a00"/><path d="M0-14C8 0 16 10 12 26 10 36 4 42 0 42-8 42-14 34-14 24-14 12-6 8 0-14Z" fill="#ffc400"/></symbol>
+</svg>
+
+<div id="intro" aria-hidden="true">
+  <div class="door l"></div><div class="door r"></div>
+  <div class="ring"></div>
+  <div class="seal"><img src="assets/logo.jpg" alt=""></div>
+  <div class="bar"><i></i></div>
+  <div class="txt">ACENDENDO O FORNO 🔥</div>
+</div>
+<div id="progress"></div>
+<div id="cursor"></div>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#inicio" class="logo"><img src="assets/logo.jpg" alt="Logo Chamas Pizzas"><div><b>Chamas</b><small>PIZZAS</small></div></a>
+    <ul class="menu" id="menu">
+      <li><a href="#gigantes">Gigantes</a></li>
+      <li><a href="#cardapio">Cardápio</a></li>
+      <li><a href="#forno">Forno</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#contato">Localização</a></li>
+    </ul>
+    <a class="pill pill-red" href="#pedido">Faça seu pedido</a>
+    <button class="burger" id="burger" aria-label="Abrir menu">☰</button>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="panel shape-a hero wrap" id="inicio">
+  <canvas id="embers"></canvas>
+  <div class="hero-grid">
+    <div>
+      <p class="caps h-in" style="transition-delay:1.5s">🔥 Pizzaria · Porto Velho – RO</p>
+      <h1 data-split>Incendiando sua <em>fome.</em></h1>
+      <p class="lead h-in" style="transition-delay:1.9s">As maiores pizzas de Porto Velho: massa fresca feita na hora, muito recheio e delivery rápido para a pizza chegar quentinha até você.</p>
+      <div class="h-in" style="transition-delay:2.1s;display:flex;gap:12px;flex-wrap:wrap">
+        <a class="pill pill-red" href="#pedido">Pedir agora →</a>
+        <a class="pill pill-line" href="#gigantes">Ver pizza de 1 metro</a>
+      </div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="plate"></div>
+      <div class="pz art" id="heroArt"></div>
+      <div class="steam"><i></i><i></i><i></i></div>
+      <div class="ing" data-x="-34" data-y="-48" data-depth="30" style="--s:70px"><svg viewBox="0 0 60 100"><use href="#flame"/></svg></div>
+      <div class="ing" data-x="44" data-y="-40" data-depth="50" style="--s:78px"><svg viewBox="0 0 100 100"><use href="#tomato"/></svg></div>
+      <div class="ing" data-x="50" data-y="34" data-depth="20" style="--s:58px"><svg viewBox="0 0 60 100"><use href="#basil"/></svg></div>
+      <div class="ing" data-x="-38" data-y="48" data-depth="40" style="--s:64px"><svg viewBox="0 0 60 100"><use href="#flame"/></svg></div>
+      <div class="ing" data-x="-8" data-y="-54" data-depth="60" style="--s:44px"><svg viewBox="0 0 60 60"><use href="#pepp"/></svg></div>
+      <div class="ing" data-x="14" data-y="52" data-depth="35" style="--s:50px"><svg viewBox="0 0 100 100"><use href="#tomato"/></svg></div>
+    </div>
+    <div class="hero-side h-in" style="transition-delay:2.3s">
+      <span class="script">#Chamaslovers</span>
+      <p class="caps">Delivery · Salão · Retirada</p>
+      <div class="stats">
+        <div><b data-count="31.2" data-dec="1">0</b><span class="caps">mil seguidores</span></div>
+        <div><b>1m</b><span class="caps">de pizza</span></div>
+      </div>
+      <a class="link" href="https://wa.me/5569992081026" target="_blank" rel="noopener">(69) 99208-1026 →</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><span class="caps">Role</span><i></i></div>
+</section>
+
+<!-- 01 GIGANTES -->
+<section class="panel shape-b wrap promo" id="gigantes">
+  <div class="txt">
+    <span class="caps rv">01 — Pizzas gigantes</span>
+    <h2 class="rv d1">Peça uma das maiores pizzas de <em>Porto Velho.</em></h2>
+    <p class="rv d2" style="margin:14px 0 26px;max-width:440px">Sabores incríveis, muito recheio e tamanho para reunir a família e os amigos. Monte com vários sabores na mesma pizza.</p>
+    <a class="pill rv d3" href="#cardapio" data-cat="Gigantes">Ver as gigantes →</a>
+  </div>
+  <div class="sizes" id="confetti">
+    <div class="size rv d1"><b>Pizza Trem</b><span>35 × 70 cm</span><div class="bar" style="width:70%" data-w="200" data-h="100" data-f="calabresa,frango,queijos,tomatissima"></div><small>Até 4 sabores</small></div>
+    <div class="size rv d3"><b>Pizza 1 Metro</b><span>100 × 40 cm</span><div class="bar" data-w="250" data-h="100" data-f="calabresa,frango,queijos,portuguesa,bacon"></div><small>Até 5 sabores · a gigante da cidade</small></div>
+  </div>
+</section>
+
+<!-- 02 CARDÁPIO -->
+<section class="panel shape-a wrap sec menu-sec" id="cardapio">
+  <div>
+    <span class="caps num rv">02 — Cardápio</span>
+    <h2 class="rv d1">Escolha seu <em>sabor.</em></h2>
+    <p class="caps rv d2" style="margin:14px 0">Sabores incríveis · muito recheio</p>
+    <ul class="cats rv d3" id="cats"></ul>
+  </div>
+  <div>
+    <div class="carousel rv d2" id="carousel">
+      <div class="car-info"><span class="caps" id="cIng"></span><h3 id="cName"></h3><span class="script" id="cTag"></span><div class="price" id="cPrice"></div></div>
+      <div class="car-side prev" id="cPrev"></div>
+      <div class="car-main"><div class="disc"></div><div class="art" id="cArt"></div></div>
+      <div class="car-side next" id="cNext"></div>
+      <button class="arrow l" id="aL" aria-label="Anterior">‹</button>
+      <button class="arrow r" id="aR" aria-label="Próximo">›</button>
+    </div>
+    <div style="text-align:right"><button class="link" id="toggleMenu">Ver cardápio completo →</button></div>
+    <div class="full-menu" id="fullMenu"></div>
+  </div>
+</section>
+
+<!-- 03 FORNO -->
+<section class="panel shape-b wrap sec fire-sec" id="forno">
+  <div>
+    <span class="caps num rv">03 — Feita na hora</span>
+    <h2 class="rv d1">Do fogo direto pra sua <em>mesa.</em></h2>
+    <div class="step-text rv d2"><p class="lead" id="stepText"></p></div>
+    <a class="link rv d3" href="#pedido">Quero a minha →</a>
+  </div>
+  <div class="oven rv d2"><canvas id="fire"></canvas><div class="pz art" id="ovenArt"></div></div>
+  <ul class="steps rv d3" id="steps">
+    <li data-t="Massa fresca, preparada na hora do seu pedido: leve, macia e com a borda no ponto.">Massa</li>
+    <li data-t="Muito recheio, de ponta a ponta. Aqui pizza é feita para matar a fome de verdade.">Recheio</li>
+    <li data-t="Assada no ponto perfeito: queijo derretendo e borda douradinha.">Forno</li>
+    <li data-t="Delivery rápido: sua pizza chega quentinha, preparada com o máximo de capricho.">Entrega</li>
+  </ul>
+</section>
+
+<!-- 04 SOBRE -->
+<section class="panel shape-a wrap sec about" id="sobre">
+  <div class="flame-badge rv"><canvas id="badgeFire"></canvas><img src="assets/logo.jpg" alt="Logo Chamas Pizzas"></div>
+  <div>
+    <span class="caps num rv">04 — Chamas Pizzas</span>
+    <h2 class="rv d1">Pizza que deixa <em>saudade.</em></h2>
+    <p class="lead rv d2" style="max-width:480px">Mais de 31 mil #Chamaslovers já sabem: aqui a pizza é gigante, o recheio é generoso e o carinho vai em cada fatia. Venha para o salão ou peça em casa.</p>
+    <div class="feats rv d3">
+      <span><i>🍕</i>Pizzas gigantes</span>
+      <span><i>🔥</i>Massa fresca feita na hora</span>
+      <span><i>🛵</i>Delivery rápido</span>
+      <span><i>🪑</i>Salão e retirada</span>
+      <span><i>⭐</i>Programa cliente fidelidade</span>
+      <span><i>🎉</i>Combos e edições especiais</span>
+    </div>
+    <p class="quote rv d4">“Pronto! Você está prestes a saborear<br>uma pizza feita com o máximo de capricho.”</p>
+  </div>
+</section>
+
+<!-- 05 PEDIDO -->
+<section class="panel shape-b wrap order" id="pedido">
+  <div>
+    <span class="caps num rv">05 — Como pedir</span>
+    <h2 class="rv d1">É muito fácil <em>pedir.</em></h2>
+    <ol class="how rv d2">
+      <li><span>Pelo <a href="https://app.cardapioweb.com/chamas_pizzas" target="_blank" rel="noopener">cardápio on-line</a></span></li>
+      <li><span>Pelo <a href="https://wa.me/5569992081026" target="_blank" rel="noopener">WhatsApp (69) 99208-1026</a></span></li>
+      <li><span>Ligando: <a href="tel:+5569992081026">(69) 99208-1026</a></span></li>
+      <li><span>Pelo iFood</span></li>
+    </ol>
+  </div>
+  <form class="form rv d2" id="orderForm">
+    <p class="caps" style="margin-bottom:16px;color:var(--cream)">Ou monte aqui e envie no WhatsApp</p>
+    <div class="types">
+      <label><input type="radio" name="tipo" value="Delivery" checked><span>🛵 Delivery</span></label>
+      <label><input type="radio" name="tipo" value="Retirada"><span>🥡 Retirada</span></label>
+      <label><input type="radio" name="tipo" value="No salão"><span>🍽️ Salão</span></label>
+    </div>
+    <div class="row">
+      <div class="field"><label for="fSabor">Pizza</label><select id="fSabor"></select></div>
+      <div class="field"><label for="fQtd">Quantidade</label><select id="fQtd"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+      <div class="field"><label for="fNome">Seu nome</label><input id="fNome" placeholder="Nome" autocomplete="name"></div>
+      <button class="go" type="submit" aria-label="Enviar pedido pelo WhatsApp">→</button>
+    </div>
+    <small>🔥 Sua pizza sai na hora do pedido</small>
+  </form>
+</section>
+
+<!-- LOCALIZAÇÃO -->
+<section class="panel shape-a wrap sec contact" id="contato">
+  <div class="info">
+    <span class="caps num rv">06 — Onde estamos</span>
+    <div class="rv d1"><h4>Endereço</h4><p>Av. Pinheiro Machado · Porto Velho – RO</p></div>
+    <div class="rv d2"><h4>Atendimento</h4><p>Delivery, salão e retirada</p></div>
+    <div class="rv d3"><h4>WhatsApp</h4><p><a href="https://wa.me/5569992081026" target="_blank" rel="noopener" style="color:var(--red)">(69) 99208-1026</a></p></div>
+    <div class="rv d4"><h4>Instagram</h4><p><a href="https://instagram.com/chamas_pizzas" target="_blank" rel="noopener" style="color:var(--red)">@chamas_pizzas</a></p></div>
+  </div>
+  <div class="map rv d2"><iframe loading="lazy" title="Mapa da Chamas Pizzas"
+    src="https://www.google.com/maps?q=Chamas+Pizzas+Av.+Pinheiro+Machado+Porto+Velho+RO&output=embed"></iframe></div>
+</section>
+</main>
+
+<footer class="wrap">
+  <a href="#inicio" class="logo"><img src="assets/logo.jpg" alt=""><div><b>Chamas</b><small>PIZZAS</small></div></a>
+  <nav><a href="#gigantes">Gigantes</a><a href="#cardapio">Cardápio</a><a href="#sobre">Sobre</a><a href="#contato">Localização</a><a href="https://instagram.com/chamas_pizzas" target="_blank" rel="noopener">Instagram</a></nav>
+  <span class="caps">© <span id="ano"></span> · Incendiando sua fome 🔥</span>
+</footer>
+
+<a class="pill pill-red fab" id="fab" href="#pedido">🍕 Pedir</a>
+<div class="toast" id="toast"></div>
+
+<script src="js/menu-data.js"></script>
+<script src="js/pizza-art.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
