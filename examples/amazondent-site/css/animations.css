@@ -1,0 +1,128 @@
+/* AmazonDent — camada de animações (cores da clínica: azul royal + dourado).
+   Tudo é desativado com prefers-reduced-motion. */
+
+/* ---------- Intro / preloader ---------- */
+.preloader { display: none; }
+.js .preloader { position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+  background: radial-gradient(500px 400px at 50% 45%, rgba(61, 91, 255, .16), transparent 70%), var(--night);
+  clip-path: inset(0 0 0 0); transition: clip-path 1s cubic-bezier(.77, 0, .18, 1); }
+.preloader.done { clip-path: inset(0 0 100% 0); pointer-events: none; }
+.pre-inner { position: relative; width: 190px; height: 190px; display: grid; place-items: center; }
+.pre-inner img { width: 160px; height: 160px; border-radius: 50%; opacity: 0; transform: scale(.85); animation: preLogo 1s .25s cubic-bezier(.2, .8, .2, 1) forwards; }
+.pre-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.pre-ring circle { fill: none; stroke: var(--rose); stroke-width: 2; stroke-dasharray: 580; stroke-dashoffset: 580; animation: preRing 1.4s cubic-bezier(.65, 0, .35, 1) forwards; }
+.pre-word { font-family: var(--display); text-transform: uppercase; letter-spacing: .35em; font-size: 13px; color: var(--rose-light); opacity: 0; animation: fadeUp .8s .7s ease forwards; }
+@keyframes preLogo { to { opacity: 1; transform: none; } }
+@keyframes preRing { to { stroke-dashoffset: 0; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Barra de progresso e brilho do cursor ---------- */
+.progress { position: fixed; top: 0; left: 0; height: 2px; width: 100%; z-index: 120; background: var(--grad); transform-origin: 0 50%; transform: scaleX(0); }
+.cursor-glow { position: fixed; z-index: 1; width: 520px; height: 520px; left: 0; top: 0; border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, rgba(61, 91, 255, .16), transparent 65%); transform: translate(-50%, -50%); transition: opacity .4s; mix-blend-mode: screen; }
+.cursor-glow.on { opacity: 1; }
+.hero > *:not(.skyline) { z-index: 2; }
+
+/* Header some ao descer e volta ao subir */
+.header { transition: background-color .3s, transform .4s ease; }
+.header.hide { transform: translateY(-100%); }
+
+/* ---------- Entrada do hero ---------- */
+.split-lines .line { display: block; overflow: hidden; padding-bottom: .04em; }
+.split-lines .line > span { display: inline-block; }
+.split-lines .accent { background: var(--grad-gold); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 5s linear infinite; }
+.js .split-lines .line > span { transform: translateY(110%); transition: transform 1.1s cubic-bezier(.2, .8, .2, 1); }
+.js body.loaded .split-lines .line > span { transform: none; }
+.js body.loaded .split-lines .line:nth-child(2) > span { transition-delay: .12s; }
+.js body.loaded .split-lines .line:nth-child(3) > span { transition-delay: .24s; }
+.js .intro { opacity: 0; transform: translateY(20px); transition: opacity .9s ease, transform .9s ease; }
+.js body.loaded .intro { opacity: 1; transform: none; }
+.js body.loaded .eyebrow.intro { transition-delay: .05s; }
+.js body.loaded .lead.intro { transition-delay: .45s; }
+.js body.loaded .hero-row.intro { transition-delay: .6s; }
+.js .intro-visual { opacity: 0; transform: scale(.9) translateY(30px); filter: blur(10px); transition: opacity 1.4s ease .2s, transform 1.4s cubic-bezier(.2, .8, .2, 1) .2s, filter 1.4s ease .2s; }
+.js body.loaded .intro-visual { opacity: 1; transform: none; filter: none; }
+.js .hero-text { border-left-color: transparent; }
+.hero-text { position: relative; }
+.hero-text::before { content: ""; position: absolute; left: -1px; top: 0; width: 1px; height: 100%; background: linear-gradient(var(--rose), transparent); transform-origin: top; transform: scaleY(0); transition: transform 1.6s cubic-bezier(.2, .8, .2, 1) .3s; }
+body.loaded .hero-text::before, html:not(.js) .hero-text::before { transform: none; }
+
+/* ---------- Dente 3D ---------- */
+.tooth-scene { transition: transform .6s cubic-bezier(.2, .8, .2, 1); transform-style: preserve-3d; will-change: transform; }
+.ring-shine { stroke-dasharray: 8 92; animation: orbit 4s linear infinite; filter: drop-shadow(0 0 6px #fff); }
+@keyframes orbit { to { stroke-dashoffset: -100; } }
+.tooth-shine { stroke-dasharray: 0 100; opacity: 0; }
+body.loaded .tooth-shine { animation: outline 2.4s 1s cubic-bezier(.65, 0, .35, 1) forwards; }
+@keyframes outline { 0% { opacity: 1; stroke-dasharray: 0 100; } 70% { opacity: 1; stroke-dasharray: 100 0; } 100% { opacity: 0; stroke-dasharray: 100 0; } }
+.sparkles { position: absolute; inset: 0; pointer-events: none; }
+.sparkles i { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: var(--rose-light); box-shadow: 0 0 10px 2px rgba(233, 211, 161, .7); opacity: 0; animation: rise var(--d, 6s) var(--delay, 0s) linear infinite; }
+.sparkles i.star { width: 10px; height: 10px; border-radius: 0; background: none; box-shadow: none; }
+.sparkles i.star::before { content: "✦"; position: absolute; inset: -4px; color: var(--cream); font-size: 12px; font-style: normal; text-shadow: 0 0 10px var(--rose); }
+@keyframes rise { 0% { opacity: 0; transform: translateY(0) scale(.6); } 15% { opacity: 1; } 85% { opacity: .9; } 100% { opacity: 0; transform: translateY(-160px) translateX(var(--x, 0px)) scale(1.1); } }
+.twinkle { animation: twinkle var(--t, 3s) var(--delay, 0s) ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { opacity: .1; } 50% { opacity: .85; } }
+
+/* ---------- Faixa rolante ---------- */
+.marquee { position: relative; z-index: 2; overflow: hidden; background: var(--night); border-block: 1px solid var(--line); padding: 26px 0; }
+.marquee-track { display: flex; align-items: center; gap: 40px; width: max-content; animation: marquee 36s linear infinite; }
+.marquee span { font-family: var(--display); text-transform: uppercase; font-size: clamp(28px, 4vw, 54px); line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(233, 211, 161, .55); white-space: nowrap; transition: color .3s; }
+.marquee span:nth-of-type(odd) { color: var(--cream); -webkit-text-stroke: 0; }
+.marquee i { font-style: normal; color: var(--rose); font-size: 22px; animation: spin 6s linear infinite; display: inline-block; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Reveals mais ricos ---------- */
+.reveal { transition: opacity .9s ease, transform .9s cubic-bezier(.2, .8, .2, 1), clip-path 1.1s cubic-bezier(.77, 0, .18, 1); }
+.feature-img { clip-path: inset(100% 0 0 0 round 12px); transition: clip-path 1.2s cubic-bezier(.77, 0, .18, 1), transform .2s ease; }
+.feature.visible .feature-img { clip-path: inset(0 0 0 0 round 12px); }
+.feature-img svg { transform: scale(1.25); transition: transform 1.6s cubic-bezier(.2, .8, .2, 1) .2s; }
+.feature.visible .feature-img svg { transform: none; }
+.feature-img svg path, .feature-img svg rect, .service-img svg path { stroke-dasharray: 400; stroke-dashoffset: 400; transition: stroke-dashoffset 2.2s ease .4s; }
+.visible .feature-img svg path, .visible .feature-img svg rect, .visible .service-img svg path { stroke-dashoffset: 0; }
+h2 { transition: letter-spacing 1.2s cubic-bezier(.2, .8, .2, 1); }
+.reveal:not(.visible) h2 { letter-spacing: .08em; }
+
+/* ---------- Cards 3D com reflexo ---------- */
+.tilt { position: relative; transform-style: preserve-3d; will-change: transform; }
+.tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .22), transparent 45%); }
+.tilt:hover::after { opacity: 1; }
+.service:hover { transform: none; }
+.service { transition: box-shadow .3s; }
+.service .corner { transition: transform .3s; }
+.service:hover .corner { transform: translate(3px, -3px) scale(1.2); }
+.service-img svg { transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+.service:hover .service-img svg { transform: scale(1.08) translateY(-4px); }
+
+/* ---------- Botões: brilho e ímã ---------- */
+.btn-primary { position: relative; overflow: hidden; }
+.btn-primary::after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; transform: skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .7), transparent); animation: sweep 4.5s ease-in-out infinite; }
+@keyframes sweep { 0%, 70% { left: -60%; } 100% { left: 130%; } }
+.magnetic { transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+.round { position: relative; }
+.round::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1px solid var(--rose); animation: pulse 2.4s ease-out infinite; }
+@keyframes pulse { 0% { opacity: .9; transform: scale(.9); } 100% { opacity: 0; transform: scale(1.45); } }
+.wa-float { animation: waPulse 2.4s ease-out infinite; }
+@keyframes waPulse { 0% { box-shadow: 0 0 0 0 rgba(61, 91, 255, .6); } 100% { box-shadow: 0 0 0 18px rgba(61, 91, 255, 0); } }
+
+/* ---------- Textos com brilho ---------- */
+@keyframes shimmer { to { background-position: -200% 0; } }
+h2 em { background-size: 200% 100%; animation: shimmer 5s linear infinite; }
+.stats strong { background-size: 200% 100%; animation: shimmer 6s linear infinite; }
+
+/* ---------- CTA: zoom com rolagem ---------- */
+.cta-photo img { transition: transform .1s linear; will-change: transform; }
+
+/* ---------- Acessibilidade ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .js .preloader, .cursor-glow, .sparkles, .tooth-shine { display: none; }
+  .js .split-lines .line > span, .js .intro, .js .intro-visual, .feature-img, .feature-img svg { transform: none !important; opacity: 1 !important; filter: none !important; clip-path: none !important; transition: none !important; }
+  .marquee-track, .ring-shine, .btn-primary::after, .round::before, .wa-float, .twinkle, .split-lines .accent, h2 em, .stats strong, .marquee i { animation: none !important; }
+  .feature-img svg path, .feature-img svg rect, .service-img svg path { stroke-dashoffset: 0; transition: none; }
+  .reveal:not(.visible) h2 { letter-spacing: normal; }
+}
+@media (hover: none) {
+  .cursor-glow { display: none; }
+}

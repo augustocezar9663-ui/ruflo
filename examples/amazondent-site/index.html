@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AmazonDent | Implantes e Próteses Dentárias em Porto Velho - RO</title>
+  <meta name="description" content="AmazonDent Odontologia — clínica especializada em implantes e próteses dentárias em Porto Velho/RO. Estética, aparelho ortodôntico, endodontia, periodontia e urgência. Nota 5,0 no Google." />
+  <meta property="og:title" content="AmazonDent Odontologia | Porto Velho" />
+  <meta property="og:description" content="Implantes e próteses dentárias com atendimento atencioso em Porto Velho/RO." />
+  <meta property="og:image" content="assets/logo.png" />
+  <meta name="theme-color" content="#070b1f" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <!-- INTRO / PRELOADER -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="pre-inner">
+      <svg class="pre-ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/></svg>
+      <img src="assets/logo.png" alt="" width="160" height="160" />
+    </div>
+    <span class="pre-word">Seu sorriso completo de novo</span>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- NAVEGAÇÃO -->
+  <header class="header" id="header">
+    <div class="container nav">
+      <a href="#inicio" class="brand" aria-label="AmazonDent - início">
+        <img src="assets/logo.png" alt="Logo AmazonDent" width="38" height="38" />
+        <span>AMAZONDENT</span>
+      </a>
+      <nav class="menu" id="menu" aria-label="Menu principal">
+        <a href="#sobre">A clínica</a>
+        <a href="#servicos">Tratamentos</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#equipe">Equipe</a>
+        <a href="#contato">Contato</a>
+        <a href="#agendar" class="btn btn-primary magnetic">Agendar</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <svg class="skyline" id="skyline" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <pattern id="win" width="14" height="18" patternUnits="userSpaceOnUse"><rect x="4" y="5" width="4" height="6" fill="#c9a45c" opacity=".22"/></pattern>
+          <linearGradient id="fadeSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070b1f" stop-opacity="0"/><stop offset="1" stop-color="#070b1f"/></linearGradient>
+        </defs>
+        <g fill="#101a4a">
+          <rect x="560" y="120" width="70" height="400"/><rect x="640" y="40" width="54" height="480"/><rect x="700" y="180" width="90" height="340"/>
+          <rect x="800" y="90" width="64" height="430"/><rect x="1180" y="150" width="80" height="370"/><rect x="1270" y="60" width="70" height="460"/>
+          <rect x="1350" y="200" width="90" height="320"/><rect x="1090" y="240" width="80" height="280"/><rect x="480" y="260" width="70" height="260"/>
+        </g>
+        <g fill="url(#win)">
+          <rect x="640" y="40" width="54" height="480"/><rect x="800" y="90" width="64" height="430"/><rect x="1270" y="60" width="70" height="460"/><rect x="1180" y="150" width="80" height="370"/>
+        </g>
+        <rect width="1440" height="520" fill="url(#fadeSky)"/>
+      </svg>
+      <span class="side-label" aria-hidden="true">AmazonDent · Clínica odontológica</span>
+
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <span class="eyebrow intro">Implantes e próteses dentárias em Porto Velho</span>
+          <h1 class="split-lines"><span class="line"><span>Implantes que</span></span><span class="line"><span>devolvem o seu</span></span><span class="line"><span class="accent">sorriso</span></span></h1>
+          <p class="lead intro">Clínica especializada em implantes e próteses, com estética, aparelho ortodôntico e atendimento de urgência — sempre com conforto e explicações claras.</p>
+          <div class="hero-row intro">
+            <a class="round-cta magnetic" href="https://wa.me/556932221796?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20AmazonDent." target="_blank" rel="noopener">
+              <span class="round">↗</span>
+              <span><strong>Agende sua consulta</strong><small>Avaliação pelo WhatsApp</small></span>
+            </a>
+            <div class="proof">
+              <div class="dots"><i>5,0</i><i>★</i><i>G</i></div>
+              <span><strong>5,0 · +200</strong><small>avaliações no Google</small></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual intro-visual" aria-hidden="true">
+          <div class="sparkles" id="sparkles"></div>
+          <svg viewBox="0 0 420 480" class="tooth-scene" id="toothScene">
+            <defs>
+              <radialGradient id="toothFill" cx="38%" cy="30%" r="75%">
+                <stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#e6ebf8"/><stop offset=".8" stop-color="#a9b4d6"/><stop offset="1" stop-color="#56628f"/>
+              </radialGradient>
+              <radialGradient id="dome" cx="50%" cy="35%" r="65%">
+                <stop offset="0" stop-color="#ffffff" stop-opacity=".07"/><stop offset=".85" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#e9d3a1" stop-opacity=".25"/>
+              </radialGradient>
+              <linearGradient id="ring" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#e9d3a1" stop-opacity=".1"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".85"/><stop offset="1" stop-color="#c9a45c" stop-opacity=".2"/>
+              </linearGradient>
+              <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#c9a45c" stop-opacity=".55"/><stop offset="1" stop-color="#c9a45c" stop-opacity="0"/>
+              </radialGradient>
+              <clipPath id="front"><rect x="0" y="240" width="420" height="240"/></clipPath>
+            </defs>
+            <ellipse cx="210" cy="420" rx="170" ry="40" fill="url(#glow)"/>
+            <ellipse cx="210" cy="410" rx="120" ry="20" fill="#101a4a" stroke="#c9a45c" stroke-opacity=".5"/>
+            <circle cx="210" cy="225" r="185" fill="url(#dome)" stroke="#ffffff" stroke-opacity=".12"/>
+            <g class="ring-spin"><ellipse cx="210" cy="250" rx="165" ry="48" fill="none" stroke="url(#ring)" stroke-width="10" transform="rotate(-14 210 250)"/></g>
+            <g class="tooth-float">
+              <path fill="url(#toothFill)" d="M210 92c-34-20-92-22-108 30-14 46 6 82 16 120 12 48 8 128 36 140 26 10 32-70 42-104 5-16 23-16 28 0 10 34 16 114 42 104 28-12 24-92 36-140 10-38 30-74 16-120-16-52-74-50-108-30z"/>
+              <path d="M150 120c-18 10-26 34-20 64" stroke="#fff" stroke-opacity=".8" stroke-width="6" fill="none" stroke-linecap="round"/>
+            </g>
+            <g class="ring-spin" clip-path="url(#front)"><ellipse cx="210" cy="250" rx="165" ry="48" fill="none" stroke="url(#ring)" stroke-width="10" transform="rotate(-14 210 250)"/></g>
+            <g class="ring-spin"><ellipse class="ring-shine" cx="210" cy="250" rx="165" ry="48" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" pathLength="100" transform="rotate(-14 210 250)"/></g>
+            <path class="tooth-shine" d="M210 92c-34-20-92-22-108 30-14 46 6 82 16 120 12 48 8 128 36 140 26 10 32-70 42-104 5-16 23-16 28 0 10 34 16 114 42 104 28-12 24-92 36-140 10-38 30-74 16-120-16-52-74-50-108-30z" fill="none" stroke="#f3e6c4" stroke-width="2" pathLength="100"/>
+          </svg>
+          <span class="side-note">Conforto.<br>Clareza.<br>Confiança.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAIXA ROLANTE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Implantes</span><i>✦</i><span>Próteses dentárias</span><i>✦</i><span>Estética do sorriso</span><i>✦</i><span>Aparelho ortodôntico</span><i>✦</i><span>Endodontia</span><i>✦</i><span>Urgência</span><i>✦</i>
+        <span>Implantes</span><i>✦</i><span>Próteses dentárias</span><i>✦</i><span>Estética do sorriso</span><i>✦</i><span>Aparelho ortodôntico</span><i>✦</i><span>Endodontia</span><i>✦</i><span>Urgência</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- DIFERENCIAIS (escuro) -->
+    <section class="section dark" id="sobre">
+      <div class="container split">
+        <div class="split-text reveal">
+          <span class="eyebrow">A clínica</span>
+          <h2>Estrutura moderna<br>do urgente ao estético</h2>
+          <p>A AmazonDent fica na Av. Mamoré, no bairro Esperança, em Porto Velho. Somos especializados em implantes e próteses dentárias e cuidamos de toda a família — com atendimento atencioso, cuidado com o conforto em cada procedimento e avaliações fáceis de entender.</p>
+          <a href="#servicos" class="link-arrow">Conheça os tratamentos <span>↗</span></a>
+        </div>
+        <div class="feature-cards">
+          <article class="feature reveal">
+            <div class="feature-img tilt">
+              <svg viewBox="0 0 120 120"><g fill="none" stroke="#e9d3a1" stroke-width="2"><rect x="20" y="20" width="80" height="80" rx="8" stroke-opacity=".3"/><path d="M20 47h80M20 73h80M47 20v80M73 20v80" stroke-opacity=".15"/><path d="M30 70c18 18 42 18 60 0" stroke-width="4" stroke-linecap="round"/><circle cx="45" cy="50" r="4" fill="#e9d3a1"/><circle cx="75" cy="50" r="4" fill="#e9d3a1"/></g></svg>
+            </div>
+            <div class="feature-body">
+              <span class="f-icon">◇</span>
+              <div><h3>Explicações claras</h3><p>Avaliação completa e um plano de tratamento que você entende do início ao fim.</p></div>
+            </div>
+          </article>
+          <article class="feature reveal">
+            <div class="feature-img tilt">
+              <svg viewBox="0 0 120 120"><g fill="none" stroke="#e9d3a1" stroke-width="2.5" stroke-linejoin="round"><path d="M60 30c-9-6-26-6-30 9-4 13 2 23 4 34 3 14 3 28 10 30 7 2 8-16 11-26 2-5 8-5 10 0 3 10 4 28 11 26 7-2 7-16 10-30 2-11 8-21 4-34-4-15-21-15-30-9z"/><path d="M88 22l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#e9d3a1"/></g></svg>
+            </div>
+            <div class="feature-body">
+              <span class="f-icon">✦</span>
+              <div><h3>Conforto em cada etapa</h3><p>Atenção à dor e ao bem-estar durante todos os procedimentos.</p></div>
+            </div>
+          </article>
+          <article class="feature reveal">
+            <div class="feature-img tilt">
+              <svg viewBox="0 0 120 120"><g fill="none" stroke="#e9d3a1" stroke-width="2.5" stroke-linejoin="round"><circle cx="62" cy="26" r="7"/><path d="M62 38v26h20l8 20" stroke-linecap="round"/><path d="M62 50h16" stroke-linecap="round"/><path d="M50 54a22 22 0 1 0 30 28" stroke-linecap="round"/></g></svg>
+            </div>
+            <div class="feature-body">
+              <span class="f-icon">○</span>
+              <div><h3>Acessível para todos</h3><p>Entrada, banheiro e estacionamento acessíveis, e atendimento infantil.</p></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRATAMENTOS (claro) -->
+    <section class="section light" id="servicos">
+      <div class="container">
+        <div class="head-row reveal">
+          <div>
+            <span class="eyebrow">Tratamentos</span>
+            <h2>Tudo o que o seu<br>sorriso precisa</h2>
+          </div>
+          <a href="#agendar" class="link-arrow dark-link">Agendar avaliação <span>↗</span></a>
+        </div>
+        <div class="services">
+          <article class="service reveal tilt">
+            <div class="service-img"><svg viewBox="0 0 160 110"><g fill="none" stroke="#2a45d8" stroke-width="2.5" stroke-linejoin="round"><path d="M80 20c-9-6-26-6-30 9-4 13 2 23 4 34 3 14 3 28 10 30 7 2 8-16 11-26 2-5 8-5 10 0 3 10 4 28 11 26 7-2 7-16 10-30 2-11 8-21 4-34-4-15-21-15-30-9z" fill="#fff"/><path d="M114 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM40 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#e9d3a1"/></g></svg></div>
+            <h3>Estética do sorriso</h3>
+            <p>Lentes, facetas e clareamento para um sorriso harmônico e natural.</p>
+            <span class="corner">↗</span>
+          </article>
+          <article class="service reveal tilt">
+            <div class="service-img"><svg viewBox="0 0 160 110"><g fill="#fff" stroke="#2a45d8" stroke-width="2.5"><rect x="38" y="30" width="22" height="46" rx="10"/><rect x="62" y="26" width="36" height="54" rx="14"/><rect x="100" y="30" width="22" height="46" rx="10"/></g><path d="M30 88c30 12 70 12 100 0" stroke="#e9d3a1" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+            <h3>Próteses dentárias</h3>
+            <p>Próteses fixas e móveis que devolvem estética, mastigação e segurança para sorrir.</p>
+            <span class="corner">↗</span>
+          </article>
+          <article class="service reveal tilt">
+            <div class="service-img"><svg viewBox="0 0 160 110"><g stroke="#2a45d8" stroke-width="2.5" stroke-linejoin="round"><path d="M80 10c-7-4-20-4-23 6-3 9 1 16 3 22h40c2-6 6-13 3-22-3-10-16-10-23-6z" fill="#fff"/><path d="M66 44h28l-4 50-10 8-10-8z" fill="#eef1f8"/><path d="M64 54h32M66 64h28M68 74h24M70 84h20" fill="none"/></g></svg></div>
+            <h3>Implantes dentários</h3>
+            <p>Nossa especialidade: reposição de dentes perdidos com implantes firmes e naturais.</p>
+            <span class="corner">↗</span>
+          </article>
+          <article class="service reveal tilt">
+            <div class="service-img"><svg viewBox="0 0 160 110"><path d="M24 70c10-40 102-40 112 0" fill="none" stroke="#2a45d8" stroke-width="10" stroke-opacity=".18" stroke-linecap="round"/><path d="M24 70c10-40 102-40 112 0" fill="none" stroke="#2a45d8" stroke-width="2.5" stroke-linecap="round"/><g fill="#fff" stroke="#2a45d8" stroke-width="2"><rect x="34" y="50" width="12" height="12" rx="2"/><rect x="56" y="38" width="12" height="12" rx="2"/><rect x="92" y="38" width="12" height="12" rx="2"/><rect x="114" y="50" width="12" height="12" rx="2"/></g></svg></div>
+            <h3>Aparelho ortodôntico</h3>
+            <p>Correção do alinhamento dos dentes e da mordida, para todas as idades.</p>
+            <span class="corner">↗</span>
+          </article>
+          <article class="service reveal tilt">
+            <div class="service-img"><svg viewBox="0 0 160 110"><g stroke="#2a45d8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M30 86l70-56" fill="none"/><rect x="96" y="16" width="30" height="18" rx="4" transform="rotate(-38 111 25)" fill="#fff"/><path d="M100 24l6 8M108 18l6 8M116 12l6 8" fill="none" stroke="#e9d3a1"/><circle cx="52" cy="40" r="5" fill="#e9d3a1" stroke="none"/><circle cx="40" cy="56" r="3" fill="#e9d3a1" stroke="none"/></g></svg></div>
+            <h3>Periodontia e limpeza</h3>
+            <p>Tratamento da gengiva, remoção de tártaro e prevenção para a saúde bucal em dia.</p>
+            <span class="corner">↗</span>
+          </article>
+          <article class="service reveal tilt">
+            <div class="service-img"><svg viewBox="0 0 160 110"><g stroke="#2a45d8" stroke-width="2.5" stroke-linejoin="round" fill="#fff"><path d="M50 40l10-16 10 12 10-14 10 14 10-12 10 16v30H50z"/><path d="M50 70h60v10H50z" fill="#e9d3a1"/></g></svg></div>
+            <h3>Endodontia e urgência</h3>
+            <p>Tratamento de canal e atendimento de urgência para aliviar a dor com rapidez.</p>
+            <span class="corner">↗</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTADOS + NÚMEROS -->
+    <section class="section dark" id="resultados">
+      <div class="container">
+        <div class="head-row reveal">
+          <div>
+            <span class="eyebrow">Resultados</span>
+            <h2>Sorrisos<br>transformados</h2>
+          </div>
+          <a href="https://www.instagram.com/amazondentpvh/" target="_blank" rel="noopener" class="link-arrow">Ver no Instagram <span>↗</span></a>
+        </div>
+        <div class="gallery">
+          <figure class="shot reveal photo"><img src="assets/sorriso-paciente.jpg" alt="Paciente sorrindo após tratamento estético" loading="lazy" /><figcaption class="ph"><small>Caso real</small>Estética</figcaption></figure>
+          <figure class="shot reveal photo"><img src="assets/lentes.jpg" alt="Close de lentes dentárias" loading="lazy" /><figcaption class="ph"><small>Caso real</small>Lentes</figcaption></figure>
+          <figure class="shot reveal photo"><img src="assets/antes-depois.jpg" alt="Antes e depois de reabilitação com prótese" loading="lazy" /><figcaption class="ph"><small>Caso real</small>Prótese</figcaption></figure>
+          <figure class="shot reveal photo"><img src="assets/sorriso-close.jpg" alt="Close de sorriso" loading="lazy" /><figcaption class="ph"><small>Caso real</small>Sorriso natural</figcaption></figure>
+        </div>
+        <div class="stats reveal">
+          <div><strong data-count="5" data-decimals="1">5,0</strong><span>Nota no Google</span></div>
+          <div><strong data-count="200" data-prefix="+">+200</strong><span>Avaliações de pacientes</span></div>
+          <div><strong data-count="1431" data-prefix="+">+1431</strong><span>Seguidores no Instagram</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EQUIPE + DEPOIMENTOS (claro) -->
+    <section class="section light" id="equipe">
+      <div class="container">
+        <div class="head-row reveal">
+          <div>
+            <span class="eyebrow">Equipe</span>
+            <h2>Quem cuida<br>do seu sorriso</h2>
+          </div>
+        </div>
+        <div class="team">
+          <article class="service member reveal">
+            <div class="avatar">+</div>
+            <h3>Nome do(a) dentista</h3>
+            <span class="cro">CRO/RO 0000 · Implantodontia</span>
+            <p>Espaço para apresentar o(a) responsável técnico(a) da clínica.</p>
+          </article>
+          <article class="service member reveal">
+            <div class="avatar">+</div>
+            <h3>Nome do(a) dentista</h3>
+            <span class="cro">CRO/RO 0000 · Ortodontia</span>
+            <p>Espaço para apresentar outro profissional da equipe.</p>
+          </article>
+          <blockquote class="service quote reveal">
+            <span class="stars">★★★★★</span>
+            <p>Atendimento atencioso, com cuidado com o conforto e a dor durante os procedimentos.</p>
+            <cite>O que os pacientes destacam</cite>
+          </blockquote>
+          <blockquote class="service quote reveal">
+            <span class="stars">★★★★★</span>
+            <p>Explicações claras, profissionais capacitados, agilidade e ambiente limpo e acolhedor.</p>
+            <cite>O que os pacientes destacam</cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="cta-band">
+      <div class="cta-photo reveal" id="ctaPhoto">
+        <img src="assets/recepcao.jpg" alt="Recepção da AmazonDent" loading="lazy" />
+        <span class="cta-brand">AMAZONDENT</span>
+      </div>
+      <div class="cta-text reveal">
+        <span class="eyebrow">Seu sorriso — nossa prioridade</span>
+        <h2>Volte a sorrir<br>com <em>segurança</em></h2>
+        <p>Agende sua avaliação — explicamos cada etapa e encontramos o tratamento ideal para você.</p>
+        <div class="cta-row">
+          <a href="#agendar" class="btn btn-primary btn-lg magnetic">Agendar online <span>↗</span></a>
+          <a href="tel:+556932221796" class="phone"><small>Ligue para nós</small>(69) 3222-1796</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- AGENDAR + CONTATO -->
+    <section class="section dark" id="agendar">
+      <div class="container book-grid">
+        <form class="form reveal" id="bookingForm" novalidate>
+          <span class="eyebrow">Agende sua consulta</span>
+          <h2>Envie pelo WhatsApp</h2>
+          <label>Nome
+            <input type="text" name="nome" required maxlength="80" autocomplete="name" placeholder="Seu nome" />
+          </label>
+          <label>Telefone / WhatsApp
+            <input type="tel" name="telefone" required maxlength="20" autocomplete="tel" placeholder="(69) 99999-9999" />
+          </label>
+          <div class="form-row">
+            <label>Tratamento
+              <select name="tratamento">
+                <option>Avaliação / consulta</option><option>Implantes</option><option>Próteses</option><option>Estética (lentes / clareamento)</option>
+                <option>Aparelho ortodôntico</option><option>Canal (endodontia)</option><option>Gengiva / limpeza</option><option>Urgência</option>
+              </select>
+            </label>
+            <label>Período
+              <select name="periodo"><option>Manhã</option><option>Tarde</option></select>
+            </label>
+          </div>
+          <p class="form-error" id="formError" role="alert"></p>
+          <button type="submit" class="btn btn-primary btn-lg magnetic">Enviar pelo WhatsApp <span>↗</span></button>
+        </form>
+
+        <div class="contact reveal" id="contato">
+          <span class="eyebrow">Contato</span>
+          <dl class="info">
+            <dt>Endereço</dt><dd>Av. Mamoré, 5060 – Sala 03, Esperança<br>Porto Velho – RO, 76829-628</dd>
+            <dt>Telefone</dt><dd><a href="tel:+556932221796">(69) 3222-1796</a></dd>
+            <dt>Horário</dt><dd>A partir das 8h · agende previamente</dd>
+            <dt>Acessibilidade</dt><dd>Entrada, banheiro e estacionamento acessíveis</dd>
+          </dl>
+          <div class="map">
+            <iframe title="Mapa AmazonDent" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=Av.+Mamor%C3%A9+5060+Esperan%C3%A7a+Porto+Velho+RO&output=embed"></iframe>
+          </div>
+          <a class="link-arrow" href="https://www.google.com/maps/search/?api=1&query=Av.+Mamor%C3%A9+5060+Esperan%C3%A7a+Porto+Velho+RO" target="_blank" rel="noopener">Como chegar <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <a href="#inicio" class="brand">
+        <img src="assets/logo.png" alt="" width="38" height="38" />
+        <span>AMAZONDENT</span>
+      </a>
+      <a href="https://www.instagram.com/amazondentpvh/" target="_blank" rel="noopener">@amazondentpvh</a>
+      <p>© <span id="year"></span> AmazonDent Odontologia · Porto Velho – RO</p>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/556932221796" class="wa-float" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+  </a>
+
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>
