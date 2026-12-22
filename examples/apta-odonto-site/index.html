@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apta Odonto | Dentista 24 horas com sedação em Boa Vista - RR</title>
+  <meta name="description" content="Apta Odonto, clínica odontológica no Cambará, em Boa Vista/RR. Sedação com óxido nitroso, odontopediatria na Apta Kids e urgência 24 horas. Nota 4,9 no Google. Agende pelo WhatsApp." />
+  <meta property="og:title" content="Apta Odonto | Clínica Odontológica em Boa Vista - RR" />
+  <meta property="og:description" content="Sem medo de dentista, a qualquer hora. Sedação, Apta Kids e urgência 24 horas." />
+  <meta property="og:image" content="assets/sala-atendimento.jpg" />
+  <meta name="theme-color" content="#0d100f" />
+  <link rel="icon" type="image/svg+xml" href="assets/simbolo.svg" />
+  <link rel="preload" as="image" href="assets/logo-abertura.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <!-- Símbolo da marca e degradês usados na página toda -->
+  <svg class="sprite" aria-hidden="true">
+    <defs>
+      <path id="dente" fill-rule="evenodd" clip-rule="evenodd" d="M178.3 27.5C156.3 13.5 133.1 8.1 107.9 8.5C40.2 9.7 0 83.9 0 176.8C0 261.9 38.3 347 75.8 420.5C86.7 441.8 95.2 450.7 103.7 450.7C118.4 450.7 132.3 426.3 141.6 391.5C150.9 356.7 162.5 324.6 185.3 324.6C206.6 324.6 208.5 354.7 217.4 391.5C225.1 423.6 234.4 442.6 249.9 442.6C265.4 442.6 280.1 418.6 303.3 386.5C353.6 319.9 400 234.8 400 145.8C400 64.6 347.8 0 300.2 0C260.7 0 225.9 25.1 191.1 42.2C159.4 57.6 117.6 60.7 83.9 47.6C121.5 48.4 156.3 40.6 178.3 27.5ZM246.8 53.8H193.4C180.3 53.8 174.1 62.7 169.1 74.7L57.6 348.9H126.1C140.8 312.2 156.3 282 189.6 282C225.9 282 258.8 316.1 292.5 336.9C307.2 345.5 316.4 335.4 314.5 318.4C313.3 306.4 311 298.6 308.3 287ZM205.4 118.8L162.1 239.5C185.3 224.8 214.3 224.8 242.2 251.1Z"/>
+      <linearGradient id="verde" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1fb07a"/><stop offset=".45" stop-color="#0c8757"/><stop offset="1" stop-color="#05593a"/></linearGradient>
+      <linearGradient id="brilho"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#eafff5" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="quina" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5f5d2"/><stop offset=".35" stop-color="#3fc994" stop-opacity=".5"/><stop offset="1" stop-color="#0c8757" stop-opacity="0"/></linearGradient>
+      <clipPath id="recorteDente"><use href="#dente"/></clipPath>
+    </defs>
+  </svg>
+
+  <!-- ABERTURA: ripas da recepção se abrindo depois que o logo é escrito -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <img class="pre-logo" id="preLogo" src="assets/logo-abertura.svg" alt="" width="460" height="238" />
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- NAVEGAÇÃO -->
+  <header class="header" id="header">
+    <div class="container nav">
+      <a href="#inicio" class="brand" aria-label="Apta Odonto - início"><img src="assets/logo.svg" alt="Apta Odonto" width="93" height="48" /></a>
+      <nav class="menu" id="menu" aria-label="Menu principal">
+        <a href="#sobre">A clínica</a>
+        <a href="#servicos">Tratamentos</a>
+        <a href="#resultados">Estrutura</a>
+        <a href="#equipe">Equipe</a>
+        <a href="#contato">Contato</a>
+        <a href="#agendar" class="btn btn-primary magnetic">Agendar</a>
+      </nav>
+      <a href="tel:+5595991414735" class="urgent"><i class="live red"></i>Urgência 24h</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO: a parede da recepção, com o letreiro em relevo e a luz dos spots -->
+    <section class="hero" id="inicio">
+      <div class="wall" id="wall" aria-hidden="true"></div>
+      <div class="lights" aria-hidden="true"></div>
+      <div class="cone" aria-hidden="true"></div>
+      <div class="ledge" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="slats" id="slats" aria-hidden="true"></div>
+      <span class="side-label" aria-hidden="true">Apta Odonto · Clínica odontológica</span>
+
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <span class="eyebrow intro"><i class="live"></i>Aberto 24 horas em Boa Vista</span>
+          <h1 class="split-lines"><span class="line"><span>Sem medo</span></span> <span class="line"><span>de dentista</span></span> <span class="script">a qualquer hora</span></h1>
+          <p class="lead intro">Se a cadeira do dentista te assusta, aqui tem sedação com óxido nitroso. Tem também um espaço só das crianças, a Apta Kids, e urgência 24 horas.</p>
+          <div class="hero-row intro">
+            <a class="round-cta magnetic" href="https://wa.me/5595991414735?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20na%20Apta%20Odonto." target="_blank" rel="noopener">
+              <span class="round">↗</span>
+              <span><strong>Chamar no WhatsApp</strong><small>Agende sua avaliação</small></span>
+            </a>
+            <div class="proof">
+              <div class="dots"><i>4,9</i><i>★</i><i>G</i></div>
+              <span><strong>4,9 no Google</strong><small>664 avaliações</small></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual intro-visual" aria-hidden="true">
+          <div class="sparkles" id="sparkles"></div>
+          <div class="sign-shadow" id="signShadow"><svg viewBox="0 0 400 451"><use href="#dente"/></svg></div>
+          <div class="sign" id="toothScene">
+            <div class="sign-swing">
+              <div class="sign-depth" id="signDepth"></div>
+              <svg class="sign-front" viewBox="0 0 400 451">
+                <use href="#dente" fill="url(#verde)"/>
+                <g clip-path="url(#recorteDente)"><rect class="sign-sweep" x="-260" y="-40" width="180" height="540" fill="url(#brilho)"/></g>
+                <use href="#dente" fill="none" stroke="url(#quina)" stroke-width="3"/>
+                <use class="sign-off" href="#dente" fill="#03150e"/>
+              </svg>
+            </div>
+          </div>
+          <span class="side-note">Adulto.<br>Kids.<br>24 horas.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAIXA ROLANTE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Sedação</span><svg viewBox="0 0 400 451"><use href="#dente"/></svg><span>Odontopediatria</span><svg viewBox="0 0 400 451"><use href="#dente"/></svg><span>Implantes</span><svg viewBox="0 0 400 451"><use href="#dente"/></svg><span>Ortodontia</span><svg viewBox="0 0 400 451"><use href="#dente"/></svg><span>Clareamento</span><svg viewBox="0 0 400 451"><use href="#dente"/></svg><span>Urgência 24h</span><svg viewBox="0 0 400 451"><use href="#dente"/></svg>
+        <span>Sedação</span><svg viewBox="0 0 400 451"><use href="#dente"/></svg><span>Odontopediatria</span><svg viewBox="0 0 400 451"><use href="#dente"/></svg><span>Implantes</span><svg viewBox="0 0 400 451"><use href="#dente"/></svg><span>Ortodontia</span><svg viewBox="0 0 400 451"><use href="#dente"/></svg><span>Clareamento</span><svg viewBox="0 0 400 451"><use href="#dente"/></svg><span>Urgência 24h</span><svg viewBox="0 0 400 451"><use href="#dente"/></svg>
+      </div>
+    </div>
+
+    <!-- DIFERENCIAIS (escuro) -->
+    <section class="section dark" id="sobre">
+      <div class="container split">
+        <div class="split-text reveal">
+          <span class="eyebrow">A clínica</span>
+          <h2>Aqui o dentista<br>não dá <em>medo</em></h2>
+          <p>A Apta fica no Cambará, em Boa Vista. Tem sedação para quem trava só de ouvir o motorzinho, uma clínica pensada para os pequenos e atendimento de urgência a qualquer hora.</p>
+          <a href="#servicos" class="link-arrow">Conheça os tratamentos <span>↗</span></a>
+        </div>
+        <div class="feature-cards">
+          <!-- Sedação: máscara nasal e respiração calma -->
+          <article class="feature reveal">
+            <div class="feature-img tilt calm">
+              <svg viewBox="0 0 240 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <g class="breath" stroke="#37d394"><circle cx="120" cy="150" r="78"/><circle cx="120" cy="150" r="78"/><circle cx="120" cy="150" r="78"/></g>
+                <path d="M120 230c-42 0-84 12-100 74h200c-16-62-58-74-100-74z" fill="#0c7f52"/>
+                <path d="M100 208v26c0 12 40 12 40 0v-26z" fill="#d9a987"/>
+                <path d="M70 146c0-38 21-62 50-62s50 24 50 62c0 43-22 76-50 76s-50-33-50-76z" fill="#eabf9f"/>
+                <path d="M66 152c-10-52 16-86 56-86s64 32 52 86c-4-24-12-38-24-48-20 10-46 12-62 4-12 10-18 24-22 44z" fill="#2a1d17"/>
+                <path d="M86 146c5 6 15 6 20 0M134 146c5 6 15 6 20 0" stroke="#2a1d17" stroke-width="3"/>
+                <path d="M88 134c5-4 12-4 17-1M135 133c5-3 12-3 17 1" stroke="#2a1d17" stroke-width="2.5" stroke-opacity=".7"/>
+                <path d="M120 148v22M113 175c4 3 10 3 14 0" stroke="#b98262" stroke-width="2.5"/>
+                <g stroke-width="8"><path d="M100 181C80 190 60 178 53 146" stroke="#dff6ea"/><path d="M140 181c20 9 40-3 47-35" stroke="#dff6ea"/></g>
+                <g stroke="#0c7f52" stroke-width="2.6"><path class="flow" d="M53 146c7 32 27 44 47 35"/><path class="flow" d="M187 146c-7 32-27 44-47 35"/></g>
+                <path d="M120 152c-6 0-10 4-13 11l-10 19c-3 7 2 11 9 11h28c7 0 12-4 9-11l-10-19c-3-7-7-11-13-11z" fill="#d9fbea" fill-opacity=".72" stroke="#0c7f52" stroke-width="2.6"/>
+                <path d="M101 184h38" stroke="#0c7f52" stroke-width="2" stroke-opacity=".55"/><circle cx="120" cy="173" r="5.5" fill="#0c7f52"/><circle cx="120" cy="173" r="2" fill="#d9fbea"/>
+                <path d="M107 205c8 6 18 6 26 0" stroke="#a24b3f" stroke-width="3"/>
+              </svg>
+            </div>
+            <div class="feature-body">
+              <span class="f-icon"><svg viewBox="0 0 400 451"><use href="#dente"/></svg></span>
+              <div><h3>Sedação com óxido nitroso</h3><p>Para quem tem receio de dentista. Você relaxa e continua acordado o tempo todo.</p></div>
+            </div>
+          </article>
+          <!-- Apta Kids: o neon e a girafa da recepção -->
+          <article class="feature reveal">
+            <div class="feature-img tilt kids">
+              <svg viewBox="0 0 240 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <g class="giraffe"><g transform="translate(3 78) scale(.95)">
+                  <rect x="176" y="118" width="38" height="260" rx="5" fill="#f4b63f"/>
+                  <path d="M176 142h10M176 160h16M176 178h10M176 196h16M176 214h10M176 232h16M176 250h10M176 268h16M176 286h10M176 304h16M176 322h10" stroke="#7c4a13" stroke-width="2.5"/>
+                  <path d="M199 140c6-3 11 1 10 7s-9 7-12 2-2-7 2-9zM201 176c5-2 9 2 8 8s-8 5-10 0 0-7 2-8zM198 210c6-3 12 0 11 7s-10 7-13 2-2-7 2-9zM202 246c5-2 8 2 7 7s-8 5-9 1 0-7 2-8z" fill="#c67a20"/>
+                  <path d="M166 90c-10-6-18-2-20 2 6 6 14 6 22 4zM224 90c10-6 18-2 20 2-6 6-14 6-22 4z" fill="#f4b63f"/>
+                  <path d="M184 72V58M206 72V58" stroke="#c67a20" stroke-width="5"/><circle cx="184" cy="56" r="5" fill="#8a4c14"/><circle cx="206" cy="56" r="5" fill="#8a4c14"/>
+                  <path d="M195 66c-18 0-30 12-30 30 0 20 12 34 30 34s30-14 30-34c0-18-12-30-30-30z" fill="#f4b63f"/>
+                  <path d="M195 100c-14 0-23 7-23 17s9 17 23 17 23-7 23-17-9-17-23-17z" fill="#fde6bd"/>
+                  <g class="blink"><circle cx="182" cy="92" r="4.5" fill="#2a1a0c"/><circle cx="208" cy="92" r="4.5" fill="#2a1a0c"/></g>
+                  <path d="M187 120c5 4 11 4 16 0" stroke="#7c4a13" stroke-width="2.5"/><circle cx="188" cy="110" r="1.6" fill="#7c4a13"/><circle cx="202" cy="110" r="1.6" fill="#7c4a13"/>
+                </g></g>
+                <g class="neon" transform="translate(18 60) scale(.15)" stroke-width="13"><path class="n1" d="M122.5 2H156.5L281 321H236L194.8 213H75.6L33.8 321H0ZM134.4 56L88 181H182.4Z"/><path class="n2" d="M313 3C333 1 354 0 376 0C456 0 501.5 27 501.5 85.5C501.5 145 455 176 393 176C379 176 366 175.3 354 174V321H313ZM354 33.5V143.5C366 144.8 379 145.5 392 145.5C436 145.5 465 123 465 85.5C465 48.5 432 31.5 383 31.5C372 31.5 362 32.2 354 33.5Z"/><path class="n3" d="M520 2H737.4V33.5H646V321H606.5V33.5H520Z"/><path class="n4" d="M841.4 2H875.4L999.9 321H954.9L913.7 213H794.5L752.7 321H718.9ZM853.3 56L806.9 181H901.3Z"/></g>
+                <g class="neon" transform="translate(65 121) scale(.272)" stroke-width="7"><path class="k1" d="M74.5 108Q68.8 100.7 63.8 94.2Q58.8 87.8 54 81.6L37.8 60.8H30.8V44.2H37.6L51.9 27.1Q56.9 21 61.9 15Q66.9 9 73.4 1H97.9Q90.5 9.5 83.5 17.7Q76.5 25.9 69.4 34.1L51.5 54.9L51.1 45.7L71 71.1Q75.6 77 80.9 83.7Q86.2 90.5 91.2 96.8Q96.2 103.2 100 108ZM11.6 108Q11.6 99.3 11.6 91.1Q11.6 83 11.6 73V36.8Q11.6 26.5 11.6 18.2Q11.6 9.9 11.6 1H32.6Q32.6 9.9 32.6 18.2Q32.6 26.5 32.6 36.8V73Q32.6 83 32.6 91.1Q32.6 99.3 32.6 108Z"/><path class="k2" d="M123.4 108Q123.4 99.3 123.4 91.1Q123.4 83 123.4 73V36.8Q123.4 26.5 123.4 18.2Q123.4 9.9 123.4 1H144.9Q144.9 9.9 144.9 18.2Q144.9 26.5 144.9 36.8V73Q144.9 83 144.9 91.1Q144.9 99.3 144.9 108Z"/><path class="k3" d="M176.5 108Q176.5 99.3 176.5 91.1Q176.5 83 176.5 73V36.8Q176.5 26.5 176.5 18.2Q176.5 9.9 176.5 1Q182.9 1 189.7 1Q196.4 1 203.3 1Q210.2 1 217.4 1Q229.7 1 239.2 4.6Q248.8 8.1 255.4 15Q261.9 21.8 265.3 31.7Q268.8 41.5 268.8 54.1Q268.8 65.5 265.8 75.3Q262.8 85 256.1 92.4Q249.6 99.8 238.8 103.9Q227.9 108 212.4 108Q205.4 108 199.4 108Q193.4 108 187.9 108Q182.3 108 176.5 108ZM197.6 91H212.4Q225.2 91 232.8 86.2Q240.3 81.4 243.6 72.9Q246.9 64.5 246.9 53.9Q246.9 45.8 245 39.1Q243 32.5 239 27.8Q235 23 228.7 20.5Q222.4 18 213.8 18H197.6Q197.6 23.5 197.6 29Q197.6 34.6 197.6 41.5V68.1Q197.6 74.8 197.6 80.2Q197.6 85.7 197.6 91Z"/><path class="k4" d="M327.7 109.9Q321 109.9 314.1 108.7Q307.1 107.5 301.2 105.8Q295.2 104 291.5 102.2L293.1 83.2Q298.3 86.1 303.9 88.2Q309.4 90.3 315.1 91.4Q320.8 92.5 326.2 92.5Q331.8 92.5 336.1 91.1Q340.5 89.7 342.9 86.7Q345.4 83.7 345.4 79Q345.4 74.3 342.5 71.2Q339.6 68.2 334.2 65.9Q328.7 63.6 321.2 61.4Q311.2 58.4 304.2 54.6Q297.2 50.8 293.5 44.9Q289.8 39.1 289.8 29.9Q289.8 20.9 293.9 13.8Q298 6.8 306.1 2.9Q314.3 -1 326.6 -1Q331.5 -1 336.4 -0.4Q341.4 0.2 346 1.3Q350.6 2.4 354.4 3.8Q358.3 5.2 361.1 6.7L359.4 25.7Q354.8 22.7 349.6 20.6Q344.5 18.5 339.5 17.5Q334.5 16.4 330.3 16.4Q325.3 16.4 321.1 17.8Q316.9 19.2 314.4 22Q311.9 24.8 311.9 29.1Q311.9 33.2 314.2 36Q316.4 38.8 321.2 41Q326 43.1 333.5 45.5Q346.4 49.4 353.8 53.5Q361.2 57.7 364.3 63.5Q367.4 69.2 367.4 77.9Q367.4 87.4 363.3 94.6Q359.1 101.8 350.3 105.8Q341.6 109.9 327.7 109.9Z"/></g>
+              </svg>
+            </div>
+            <div class="feature-body">
+              <span class="f-icon kids-dot"><svg viewBox="0 0 400 451"><use href="#dente"/></svg></span>
+              <div><h3>Apta Kids</h3><p>Odontopediatria com recepção própria, neon na parede e paciência com os pequenos.</p></div>
+            </div>
+          </article>
+          <!-- Urgência 24h: sol e lua dando a volta no relógio -->
+          <article class="feature reveal">
+            <div class="feature-img tilt night">
+              <svg viewBox="0 0 240 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="120" cy="150" r="74" stroke="#fff" stroke-opacity=".4" stroke-width="8" stroke-linecap="butt" stroke-dasharray="2.4 16.973"/>
+                <circle class="lap" cx="120" cy="150" r="92" stroke="#ff4a43" stroke-width="3" pathLength="100"/>
+                <g class="orbit"><g class="sun"><circle cx="120" cy="58" r="13" fill="#f5c469"/><path d="M120 37v-5M120 84v-4M99 58h-4M145 58h-4M105 43l-3-3M138 76l-3-3M135 43l3-3M102 76l3-3" stroke="#f5c469" stroke-width="3"/></g><path d="M127 230a13 13 0 1 0 6 20 11 11 0 0 1-6-20z" fill="#e8efe9"/></g>
+                <text x="120" y="133" text-anchor="middle" class="t-urg">URGÊNCIA</text>
+                <text x="120" y="179" text-anchor="middle" class="t-24">24H</text>
+              </svg>
+            </div>
+            <div class="feature-body">
+              <span class="f-icon red-dot"><i class="live red"></i></span>
+              <div><h3>Urgência 24 horas</h3><p>Dor de dente não escolhe hora. A clínica atende urgências de dia e de noite.</p></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRATAMENTOS (claro) -->
+    <section class="section light" id="servicos">
+      <div class="container">
+        <div class="head-row reveal">
+          <div>
+            <span class="eyebrow">Tratamentos</span>
+            <h2>Do primeiro dentinho<br>ao <em>implante</em></h2>
+          </div>
+          <a href="#agendar" class="link-arrow dark-link">Agendar avaliação <span>↗</span></a>
+        </div>
+        <div class="services">
+          <article class="service reveal tilt">
+            <div class="service-img"><svg viewBox="0 0 160 110" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <g class="confetti"><circle cx="32" cy="32" r="5" fill="#8ac64b"/><circle cx="128" cy="28" r="6" fill="#5db6e8"/><circle cx="38" cy="78" r="4" fill="#f6c63a"/><circle cx="124" cy="76" r="5" fill="#f08fb4"/></g>
+              <path class="d" d="M76.7 24.1C73.4 22 70 21.2 66.2 21.3C56 21.5 50 32.6 50 46.5C50 59.3 55.7 72 61.4 83.1C63 86.3 64.3 87.6 65.6 87.6C67.8 87.6 69.8 83.9 71.2 78.7C72.6 73.5 74.4 68.7 77.8 68.7C81 68.7 81.3 73.2 82.6 78.7C83.8 83.5 85.2 86.4 87.5 86.4C89.8 86.4 92 82.8 95.5 78C103 68 110 55.2 110 41.9C110 29.7 102.2 20 95 20C89.1 20 83.9 23.8 78.7 26.3C73.9 28.6 67.6 29.1 62.6 27.1C68.2 27.3 73.4 26.1 76.7 24.1Z" fill="#fff" stroke="#0b7a4f" stroke-width="2.5"/>
+              <circle cx="70" cy="46" r="2.8" fill="#14201a"/><circle cx="91" cy="46" r="2.8" fill="#14201a"/><path d="M73 54c4 5 11 5 15 0" stroke="#14201a" stroke-width="2.5"/><circle cx="63" cy="53" r="3.6" fill="#f08fb4" fill-opacity=".65"/><circle cx="98" cy="53" r="3.6" fill="#f08fb4" fill-opacity=".65"/></svg></div>
+            <h3>Odontopediatria</h3>
+            <p>Na Apta Kids, a criança é atendida no tempo dela, sem pressa e sem susto.</p>
+            <span class="corner">↗</span>
+          </article>
+          <article class="service reveal tilt">
+            <div class="service-img"><svg viewBox="0 0 160 110" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <g stroke="#0b7a4f" stroke-opacity=".35" stroke-width="2.5" fill="#fff" fill-opacity=".6"><path transform="translate(-61)" d="M76.7 24.1C73.4 22 70 21.2 66.2 21.3C56 21.5 50 32.6 50 46.5C50 59.3 55.7 72 61.4 83.1C63 86.3 64.3 87.6 65.6 87.6C67.8 87.6 69.8 83.9 71.2 78.7C72.6 73.5 74.4 68.7 77.8 68.7C81 68.7 81.3 73.2 82.6 78.7C83.8 83.5 85.2 86.4 87.5 86.4C89.8 86.4 92 82.8 95.5 78C103 68 110 55.2 110 41.9C110 29.7 102.2 20 95 20C89.1 20 83.9 23.8 78.7 26.3C73.9 28.6 67.6 29.1 62.6 27.1C68.2 27.3 73.4 26.1 76.7 24.1Z"/><path transform="translate(61)" d="M76.7 24.1C73.4 22 70 21.2 66.2 21.3C56 21.5 50 32.6 50 46.5C50 59.3 55.7 72 61.4 83.1C63 86.3 64.3 87.6 65.6 87.6C67.8 87.6 69.8 83.9 71.2 78.7C72.6 73.5 74.4 68.7 77.8 68.7C81 68.7 81.3 73.2 82.6 78.7C83.8 83.5 85.2 86.4 87.5 86.4C89.8 86.4 92 82.8 95.5 78C103 68 110 55.2 110 41.9C110 29.7 102.2 20 95 20C89.1 20 83.9 23.8 78.7 26.3C73.9 28.6 67.6 29.1 62.6 27.1C68.2 27.3 73.4 26.1 76.7 24.1Z"/><path transform="translate(-122)" d="M76.7 24.1C73.4 22 70 21.2 66.2 21.3C56 21.5 50 32.6 50 46.5C50 59.3 55.7 72 61.4 83.1C63 86.3 64.3 87.6 65.6 87.6C67.8 87.6 69.8 83.9 71.2 78.7C72.6 73.5 74.4 68.7 77.8 68.7C81 68.7 81.3 73.2 82.6 78.7C83.8 83.5 85.2 86.4 87.5 86.4C89.8 86.4 92 82.8 95.5 78C103 68 110 55.2 110 41.9C110 29.7 102.2 20 95 20C89.1 20 83.9 23.8 78.7 26.3C73.9 28.6 67.6 29.1 62.6 27.1C68.2 27.3 73.4 26.1 76.7 24.1Z"/><path transform="translate(122)" d="M76.7 24.1C73.4 22 70 21.2 66.2 21.3C56 21.5 50 32.6 50 46.5C50 59.3 55.7 72 61.4 83.1C63 86.3 64.3 87.6 65.6 87.6C67.8 87.6 69.8 83.9 71.2 78.7C72.6 73.5 74.4 68.7 77.8 68.7C81 68.7 81.3 73.2 82.6 78.7C83.8 83.5 85.2 86.4 87.5 86.4C89.8 86.4 92 82.8 95.5 78C103 68 110 55.2 110 41.9C110 29.7 102.2 20 95 20C89.1 20 83.9 23.8 78.7 26.3C73.9 28.6 67.6 29.1 62.6 27.1C68.2 27.3 73.4 26.1 76.7 24.1Z"/></g>
+              <path class="d" d="M76.7 24.1C73.4 22 70 21.2 66.2 21.3C56 21.5 50 32.6 50 46.5C50 59.3 55.7 72 61.4 83.1C63 86.3 64.3 87.6 65.6 87.6C67.8 87.6 69.8 83.9 71.2 78.7C72.6 73.5 74.4 68.7 77.8 68.7C81 68.7 81.3 73.2 82.6 78.7C83.8 83.5 85.2 86.4 87.5 86.4C89.8 86.4 92 82.8 95.5 78C103 68 110 55.2 110 41.9C110 29.7 102.2 20 95 20C89.1 20 83.9 23.8 78.7 26.3C73.9 28.6 67.6 29.1 62.6 27.1C68.2 27.3 73.4 26.1 76.7 24.1Z" fill="#fff" stroke="#0b7a4f" stroke-width="2.5"/>
+              <path d="M-60 38c60 16 220 16 280 0" stroke="#c8893a" stroke-width="3"/>
+              <g fill="#f0c474" stroke="#8f5a1c" stroke-width="2"><rect x="72" y="43" width="16" height="14" rx="3"/><rect x="11" y="41" width="15" height="13" rx="3"/><rect x="134" y="41" width="15" height="13" rx="3"/><rect x="-49" y="35" width="14" height="13" rx="3"/><rect x="195" y="35" width="14" height="13" rx="3"/></g></svg></div>
+            <h3>Ortodontia</h3>
+            <p>Aparelho para alinhar os dentes e acertar a mordida.</p>
+            <span class="corner">↗</span>
+          </article>
+          <article class="service reveal tilt">
+            <div class="service-img"><svg viewBox="0 0 160 110" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M-60 62c30-9 60 4 90-2 16-3 26 3 38 0h24c12 3 22-3 38 0 30 6 60-7 90 2v90H-60z" fill="#f6d2ca" stroke="#e3aa9f" stroke-width="2.5"/>
+              <path class="d" d="M58 44C52 27 60 14 73 14c4 0 6 2 10 1 5-2 8-3 12-1 11 3 13 17 7 30-1 4-3 5-6 5H64c-3 0-5-1-6-5z" fill="#fff" stroke="#0b7a4f" stroke-width="2.5"/>
+              <path class="d" d="M69 57h22l-3 36-8 9-8-9z" fill="#e4ebe7" stroke="#0b7a4f" stroke-width="2.5"/>
+              <path class="d" d="M66 64h28M68 73h24M69 82h22M71 91h18" stroke="#c8893a" stroke-width="3"/><rect x="73" y="49" width="14" height="8" fill="#f0c474" stroke="#8f5a1c" stroke-width="2"/></svg></div>
+            <h3>Implantes</h3>
+            <p>Repõe o dente perdido com raiz e coroa fixas.</p>
+            <span class="corner">↗</span>
+          </article>
+          <article class="service reveal tilt">
+            <div class="service-img"><svg viewBox="0 0 160 110" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <defs><clipPath id="metade"><rect class="wipe" x="44" y="14" width="36" height="80"/></clipPath></defs>
+              <path class="d" d="M76.7 24.1C73.4 22 70 21.2 66.2 21.3C56 21.5 50 32.6 50 46.5C50 59.3 55.7 72 61.4 83.1C63 86.3 64.3 87.6 65.6 87.6C67.8 87.6 69.8 83.9 71.2 78.7C72.6 73.5 74.4 68.7 77.8 68.7C81 68.7 81.3 73.2 82.6 78.7C83.8 83.5 85.2 86.4 87.5 86.4C89.8 86.4 92 82.8 95.5 78C103 68 110 55.2 110 41.9C110 29.7 102.2 20 95 20C89.1 20 83.9 23.8 78.7 26.3C73.9 28.6 67.6 29.1 62.6 27.1C68.2 27.3 73.4 26.1 76.7 24.1Z" fill="#fff" stroke="#0b7a4f" stroke-width="2.5"/><path clip-path="url(#metade)" d="M76.7 24.1C73.4 22 70 21.2 66.2 21.3C56 21.5 50 32.6 50 46.5C50 59.3 55.7 72 61.4 83.1C63 86.3 64.3 87.6 65.6 87.6C67.8 87.6 69.8 83.9 71.2 78.7C72.6 73.5 74.4 68.7 77.8 68.7C81 68.7 81.3 73.2 82.6 78.7C83.8 83.5 85.2 86.4 87.5 86.4C89.8 86.4 92 82.8 95.5 78C103 68 110 55.2 110 41.9C110 29.7 102.2 20 95 20C89.1 20 83.9 23.8 78.7 26.3C73.9 28.6 67.6 29.1 62.6 27.1C68.2 27.3 73.4 26.1 76.7 24.1Z" fill="#ecd3a0" stroke="#0b7a4f" stroke-width="2.5"/>
+              <path class="glint" d="M124 18l3.5 9 9 3.5-9 3.5-3.5 9-3.5-9-9-3.5 9-3.5zM136 60l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM114 62l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#e2a648"/></svg></div>
+            <h3>Clareamento dental</h3>
+            <p>Dentes mais claros, com orientação da dentista do começo ao fim.</p>
+            <span class="corner">↗</span>
+          </article>
+          <article class="service reveal tilt">
+            <div class="service-img"><svg viewBox="0 0 160 110" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path class="d" d="M76.7 24.1C73.4 22 70 21.2 66.2 21.3C56 21.5 50 32.6 50 46.5C50 59.3 55.7 72 61.4 83.1C63 86.3 64.3 87.6 65.6 87.6C67.8 87.6 69.8 83.9 71.2 78.7C72.6 73.5 74.4 68.7 77.8 68.7C81 68.7 81.3 73.2 82.6 78.7C83.8 83.5 85.2 86.4 87.5 86.4C89.8 86.4 92 82.8 95.5 78C103 68 110 55.2 110 41.9C110 29.7 102.2 20 95 20C89.1 20 83.9 23.8 78.7 26.3C73.9 28.6 67.6 29.1 62.6 27.1C68.2 27.3 73.4 26.1 76.7 24.1Z" fill="#fff" stroke="#0b7a4f" stroke-width="2.5"/>
+              <path d="M71 37c5-5 12-2 17-1s10 6 5 11-10 1-15 3-10 0-10-5 0-5 3-8z" fill="#f0c474" stroke="#8f5a1c" stroke-width="2"/><path d="M75 41c3-2 6-2 9-1" stroke="#fff" stroke-width="2.5"/>
+              <path class="d" d="M150 6l-34 25" stroke="#4e5a53" stroke-width="6"/><path d="M116 31l-14 8" stroke="#8d9a92" stroke-width="3"/></svg></div>
+            <h3>Restaurações</h3>
+            <p>Dente quebrado ou com cárie volta a ter forma e função.</p>
+            <span class="corner">↗</span>
+          </article>
+          <article class="service reveal tilt">
+            <div class="service-img"><svg viewBox="0 0 160 110" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <g transform="rotate(16 80 54) translate(0 -8)"><path class="d" d="M76.7 24.1C73.4 22 70 21.2 66.2 21.3C56 21.5 50 32.6 50 46.5C50 59.3 55.7 72 61.4 83.1C63 86.3 64.3 87.6 65.6 87.6C67.8 87.6 69.8 83.9 71.2 78.7C72.6 73.5 74.4 68.7 77.8 68.7C81 68.7 81.3 73.2 82.6 78.7C83.8 83.5 85.2 86.4 87.5 86.4C89.8 86.4 92 82.8 95.5 78C103 68 110 55.2 110 41.9C110 29.7 102.2 20 95 20C89.1 20 83.9 23.8 78.7 26.3C73.9 28.6 67.6 29.1 62.6 27.1C68.2 27.3 73.4 26.1 76.7 24.1Z" fill="#fff" stroke="#0b7a4f" stroke-width="2.5"/></g>
+              <path d="M-60 80c26-8 48 6 72 0s36 4 50-2c8-3 16-3 24 0 16 6 34-4 54 2s50-8 80 0v70H-60z" fill="#f6d2ca" stroke="#e3aa9f" stroke-width="2.5"/>
+              <path class="d" d="M118 66c10-12 12-26 6-40" stroke="#c8893a" stroke-width="3"/><path d="M116 32l7-8 8 7" stroke="#c8893a" stroke-width="3"/></svg></div>
+            <h3>Cirurgias</h3>
+            <p>Extrações e outros procedimentos, com opção de sedação.</p>
+            <span class="corner">↗</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESTRUTURA + NÚMEROS -->
+    <section class="section dark" id="resultados">
+      <div class="container">
+        <div class="head-row reveal">
+          <div>
+            <span class="eyebrow">A estrutura</span>
+            <h2>Conheça<br>a <em>Apta</em></h2>
+          </div>
+          <a href="https://www.instagram.com/apta.odonto/" target="_blank" rel="noopener" class="link-arrow">Ver no Instagram <span>↗</span></a>
+        </div>
+        <div class="gallery">
+          <figure class="shot photo reveal big"><img src="assets/sala-atendimento.jpg" alt="Sala da Apta Odonto com o símbolo da clínica em relevo na parede de cimento" loading="lazy" width="1272" height="845" /><figcaption class="ph"><small>Bem-vindo(a)</small>Sala de atendimento</figcaption></figure>
+          <figure class="shot photo reveal tall"><img src="assets/consultorio.jpg" alt="Cadeira odontológica em consultório com ripas pretas ao fundo" loading="lazy" width="900" height="1257" /><figcaption class="ph"><small>Conforto</small>Consultório</figcaption></figure>
+          <figure class="shot photo reveal"><img src="assets/apta-kids.jpg" alt="Recepção da Apta Kids com letreiro de neon e régua de girafa" loading="lazy" width="800" height="562" style="--x: 44%; --xm: 26%" /><figcaption class="ph"><small>Só das crianças</small>Apta Kids</figcaption></figure>
+          <figure class="shot photo reveal"><img src="assets/fachada.jpg" alt="Fachada da Apta Odonto na Av. Gen. Ataíde Teive" loading="lazy" width="800" height="487" style="--x: 66%; --xm: 46%" /><figcaption class="ph"><small>Av. Gen. Ataíde Teive</small>Fachada</figcaption></figure>
+        </div>
+        <div class="stats reveal">
+          <div><strong data-count="4.9" data-decimals="1">4,9</strong><span>Nota no Google</span></div>
+          <div><strong data-count="900" data-prefix="+">+900</strong><span>Avaliações no Google, com a Apta Kids</span></div>
+          <div><strong data-count="24" data-suffix="h">24h</strong><span>Urgência de dia e de noite</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EQUIPE + DEPOIMENTOS (claro) -->
+    <section class="section light" id="equipe">
+      <div class="container">
+        <div class="head-row reveal">
+          <div>
+            <span class="eyebrow">Equipe</span>
+            <h2>Quem cuida<br>de <em>você</em></h2>
+          </div>
+          <p class="team-note">Também atendem na Apta: Dra. Halicya Augusta e Dra. Ilana Pinheiro. Responsável técnica: Dra. Nayara Matias, CRO/RR&nbsp;1091.</p>
+        </div>
+        <div class="team">
+          <article class="service member reveal tilt">
+            <div class="portrait"><i class="halo"></i><div class="cut"><img src="assets/dra-sara-bernardes.webp" alt="Dra. Sara Bernardes" loading="lazy" width="600" height="640" /></div></div>
+            <h3>Dra. Sara Bernardes</h3>
+            <span class="cro">Apta Kids<i> · </i>CRO/RR&nbsp;1257</span>
+            <a class="handle" href="https://www.instagram.com/dra.sarabernardes/" target="_blank" rel="noopener">@dra.sarabernardes</a>
+          </article>
+          <article class="service member reveal tilt">
+            <div class="portrait"><i class="halo"></i><div class="cut"><img src="assets/dra-barbara-vittoria.webp" alt="Dra. Bárbara Vittória" loading="lazy" width="600" height="640" /></div></div>
+            <h3>Dra. Bárbara Vittória</h3>
+            <span class="cro">Apta Kids</span>
+            <a class="handle" href="https://www.instagram.com/dra.barbaravittoria/" target="_blank" rel="noopener">@dra.barbaravittoria</a>
+          </article>
+          <article class="service member reveal tilt">
+            <div class="portrait"><i class="halo"></i><div class="cut"><img src="assets/dra-lia-reis.webp" alt="Dra. Lia Reis" loading="lazy" width="600" height="640" /></div></div>
+            <h3>Dra. Lia Reis</h3>
+            <span class="cro">Apta Odonto</span>
+            <a class="handle" href="https://www.instagram.com/draliareis/" target="_blank" rel="noopener">@draliareis</a>
+          </article>
+          <article class="service member reveal tilt">
+            <div class="portrait"><i class="halo"></i><div class="cut"><img src="assets/dra-iliria-schau.webp" alt="Dra. Iliria Schau" loading="lazy" width="600" height="640" /></div></div>
+            <h3>Dra. Iliria Schau</h3>
+            <span class="cro">Apta Odonto</span>
+            <a class="handle" href="https://www.instagram.com/dra.iliria_schau/" target="_blank" rel="noopener">@dra.iliria_schau</a>
+          </article>
+        </div>
+        <div class="quotes">
+          <blockquote class="service quote reveal">
+            <span class="stars" aria-label="5 estrelas">★★★★★</span>
+            <p>“Experiência MARAVILHOSA na APTA Kids!”</p>
+            <cite>Renato C. · Google</cite>
+          </blockquote>
+          <blockquote class="service quote reveal">
+            <span class="stars"><b>4,9</b> no Google</span>
+            <p>Avaliações destacam a sedação com óxido nitroso para quem tem receio de dentista.</p>
+            <cite>Resumo das avaliações · Google</cite>
+          </blockquote>
+          <blockquote class="service quote reveal">
+            <span class="stars"><b>5,0</b> Apta Kids no Google</span>
+            <p>Clientes elogiam o atendimento infantil acolhedor e paciente para crianças.</p>
+            <cite>Resumo das avaliações · Google</cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL: a fachada anoitece com a rolagem e os letreiros acendem -->
+    <section class="cta-band">
+      <div class="cta-photo reveal">
+        <svg class="facade lit" id="facade" viewBox="0 0 900 640" role="img" aria-label="Ilustração da fachada da Apta Odonto à noite, com os letreiros acesos">
+          <defs>
+            <linearGradient id="ceuDia" x2="0" y2="1"><stop offset="0" stop-color="#5d93c4"/><stop offset=".55" stop-color="#e6c3a2"/><stop offset=".9" stop-color="#f0a56b"/></linearGradient>
+            <linearGradient id="ceuNoite" x2="0" y2="1"><stop offset="0" stop-color="#050908"/><stop offset=".6" stop-color="#0b231d"/><stop offset=".9" stop-color="#1a4a3a"/></linearGradient>
+            <linearGradient id="parede" x2="0" y2="1"><stop offset="0" stop-color="#8b8e89"/><stop offset="1" stop-color="#6d706c"/></linearGradient>
+            <linearGradient id="sombraTeto" x2="0" y2="1"><stop offset="0" stop-opacity=".45"/><stop offset="1" stop-opacity="0"/></linearGradient>
+            <radialGradient id="arandela" cx=".5" cy="0" r="1" gradientTransform="matrix(.5 0 0 1 .25 0)"><stop offset="0" stop-color="#fff0cd" stop-opacity=".95"/><stop offset=".3" stop-color="#ffd28a" stop-opacity=".5"/><stop offset="1" stop-color="#ffc56b" stop-opacity="0"/></radialGradient>
+            <clipPath id="rua"><path d="M-10 568h920v80H-10z"/></clipPath>
+            <radialGradient id="hVerm"><stop offset="0" stop-color="#ff3b34" stop-opacity=".6"/><stop offset="1" stop-color="#ff3b34" stop-opacity="0"/></radialGradient>
+            <radialGradient id="hVerde"><stop offset="0" stop-color="#22c283" stop-opacity=".5"/><stop offset="1" stop-color="#22c283" stop-opacity="0"/></radialGradient>
+            <radialGradient id="hQuente"><stop offset="0" stop-color="#ffc56b" stop-opacity=".6"/><stop offset="1" stop-color="#ffc56b" stop-opacity="0"/></radialGradient>
+            <pattern id="porta" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M8 1l7 7-7 7-7-7z" fill="none" stroke="#0a0f0d" stroke-width="2.5"/></pattern>
+            <pattern id="zebra" width="20" height="8" patternUnits="userSpaceOnUse"><path d="M0 0h10v8H0z" fill="#1a1a18"/><path d="M10 0h10v8H10z" fill="#e8c23a"/></pattern>
+          </defs>
+          <path d="M0-700h900V1H0z" fill="#5d93c4"/><rect width="900" height="640" fill="url(#ceuDia)"/>
+          <circle class="sol" cx="610" cy="150" r="42" fill="#fff0cc"/>
+          <g class="n"><path d="M0-700h900V1H0z" fill="#050908"/><rect width="900" height="640" fill="url(#ceuNoite)"/></g>
+          <g class="n" fill="#fff"><circle cx="90" cy="-40" r="1.4"/><circle cx="210" cy="-92" r="1.7"/><circle cx="352" cy="-34" r="1.2"/><circle cx="468" cy="-112" r="1.5"/><circle cx="588" cy="-52" r="1.3"/><circle cx="694" cy="-134" r="1.8"/><circle cx="824" cy="-70" r="1.4"/><circle cx="140" cy="-182" r="1.3"/><circle cx="304" cy="-232" r="1.6"/><circle cx="540" cy="-214" r="1.2"/><circle cx="764" cy="-246" r="1.5"/><circle cx="862" cy="-190" r="1.2"/><circle cx="58" cy="-292" r="1.5"/><circle cx="420" cy="-316" r="1.3"/><circle cx="660" cy="-338" r="1.6"/><circle cx="60" cy="60" r="1.6"/><circle cx="130" cy="130" r="1.2"/><circle cx="196" cy="44" r="1.8"/><circle cx="262" cy="104" r="1.1"/><circle cx="318" cy="36" r="1.4"/><circle cx="372" cy="150" r="1.6"/><circle cx="438" cy="72" r="1.2"/><circle cx="500" cy="118" r="1.7"/><circle cx="548" cy="30" r="1.3"/><circle cx="612" cy="92" r="1.1"/><circle cx="668" cy="160" r="1.5"/><circle cx="792" cy="150" r="1.3"/><circle cx="840" cy="40" r="1.7"/><circle cx="872" cy="112" r="1.2"/><circle cx="100" cy="186" r="1.4"/><circle cx="580" cy="178" r="1.2"/></g>
+          <g class="lua"><circle cx="722" cy="84" r="62" fill="url(#hQuente)" opacity=".5"/><path d="M730 52a34 34 0 1 0 24 48 28 28 0 0 1-24-48z" fill="#f7efd6"/></g>
+          <!-- prédio -->
+          <path d="M-10 226h706l14-14h200v356H-10z" fill="url(#parede)"/>
+          <path d="M696 226l14-14h200v194H696z" fill="#3c403d"/>
+          <path d="M-10 226h706l14-14h200v7H713l-14 14H-10z" fill="#a4a7a2"/>
+          <path d="M322 250h588v14H342v142h-20z" fill="#0b8d60"/><path d="M322 250h588v4H322z" fill="#3cc794"/>
+          <path d="M342 264h354v142H342z" fill="#2c302e"/><path d="M342 264h568v26H342z" fill="url(#sombraTeto)"/>
+          <path d="M-10 428h920v140H-10z" fill="#b5aca1"/>
+          <path d="M24 428h112v140H24z" fill="#8f877d"/><path d="M136 428h62v140h-62z" fill="#4a4e4b"/>
+          <path d="M230 428h104v140H230z" fill="#23292a"/><path d="M230 428h104v140H230z" fill="url(#porta)"/><path d="M356 440h42v128h-42z" fill="#23292a"/>
+          <path d="M424 536h272v32H424z" fill="#5f635f"/><path d="M740 436h122v118H740z" fill="#383c39"/>
+          <path d="M-10 428h920v20H-10z" fill="url(#sombraTeto)"/>
+          <path d="M-10 404h920v24H-10z" fill="#676b67"/><path d="M-10 404h920v5H-10z" fill="#8c908b"/>
+          <path d="M-10 568h920v16H-10z" fill="#cdbfad"/><path d="M-10 584h920v60H-10z" fill="#555350"/>
+          <path d="M44 560h120v8H44zM232 560h100v8H232z" fill="url(#zebra)"/>
+          <!-- noite por cima do prédio -->
+          <path class="n" d="M-10 226h706l14-14h200v432H-10z" fill="#04110d" fill-opacity=".72"/>
+          <!-- luzes -->
+          <g class="acesa">
+            <path d="M230 428h104v140H230z" fill="#ffc873" fill-opacity=".75"/><path d="M230 428h104v140H230z" fill="url(#porta)"/><path d="M356 440h42v128h-42z" fill="#ffd793" fill-opacity=".85"/><path d="M377 440v128M356 500h42" stroke="#23292a" stroke-width="3"/>
+            <g fill="url(#arandela)"><path d="M396 428h140v124H396z"/><path d="M490 428h140v124H490z"/><path d="M584 428h140v124H584z"/><path d="M10 428h140v132H10z"/></g>
+            <ellipse cx="166" cy="376" rx="210" ry="96" fill="url(#hVerm)"/><ellipse cx="520" cy="340" rx="230" ry="120" fill="url(#hVerde)"/><ellipse cx="803" cy="336" rx="130" ry="80" fill="url(#hVerde)" opacity=".7"/>
+            <g clip-path="url(#rua)"><ellipse cx="160" cy="572" rx="210" ry="66" fill="url(#hVerm)"/><ellipse cx="530" cy="572" rx="250" ry="70" fill="url(#hVerde)"/><ellipse cx="300" cy="568" rx="130" ry="80" fill="url(#hQuente)"/><ellipse cx="803" cy="572" rx="120" ry="52" fill="url(#hVerde)" opacity=".6"/><path d="M-10 592h920M-10 604h920M-10 618h920M-10 632h920" stroke="#0b1512" stroke-opacity=".34" stroke-width="3" stroke-dasharray="46 22 90 34 24 40"/></g>
+            <path d="M-10 415h920" stroke="#fff3d6" stroke-width="4"/><path d="M-10 415h920" stroke="#ffe2a6" stroke-opacity=".3" stroke-width="14"/>
+          </g>
+          <!-- letreiros -->
+          <text class="s-red" x="34" y="402" textLength="262" lengthAdjust="spacingAndGlyphs">URGÊNCIA 24H</text>
+          <image class="s-logo" href="assets/logo.svg" x="398" y="272" width="246" height="127"/>
+          <text class="s-apta" x="803" y="334" text-anchor="middle">APTA</text>
+          <text class="s-kids" x="803" y="366" text-anchor="middle"><tspan fill="#9bd65a">K</tspan><tspan fill="#ff9cc2">I</tspan><tspan fill="#ffd84f">D</tspan><tspan fill="#6cc3f3">S</tspan></text>
+          <g class="painel" text-anchor="middle"><text x="801" y="470">Urgência 24h</text><text x="801" y="494" fill="#fff">95 99141-4735</text></g>
+        </svg>
+      </div>
+      <div class="cta-text reveal">
+        <span class="eyebrow urg-eyebrow"><i class="live red"></i>Urgência 24 horas</span>
+        <h2>Dor de dente<br>não tem <em>hora</em></h2>
+        <p>Quebrou, inchou ou não deixa dormir? Chama a Apta. A clínica fica na Av. Gen. Ataíde Teive, 6057, no Cambará.</p>
+        <div class="cta-row">
+          <a href="https://wa.me/5595991414735?text=Ol%C3%A1!%20Estou%20com%20uma%20urg%C3%AAncia%20e%20preciso%20de%20atendimento%20na%20Apta%20Odonto." target="_blank" rel="noopener" class="btn btn-primary btn-lg magnetic">Chamar agora <span>↗</span></a>
+          <a href="tel:+5595991414735" class="phone"><small>Ligue para a clínica</small>(95) 99141-4735</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- AGENDAR + CONTATO -->
+    <section class="section dark" id="agendar">
+      <div class="container book-grid">
+        <form class="form reveal" id="bookingForm" novalidate>
+          <span class="eyebrow">Agende sua consulta</span>
+          <h2>Envie pelo WhatsApp</h2>
+          <label>Nome
+            <input type="text" name="nome" required maxlength="80" autocomplete="name" placeholder="Seu nome" />
+          </label>
+          <label>Telefone / WhatsApp
+            <input type="tel" name="telefone" required maxlength="20" autocomplete="tel" placeholder="(95) 99999-9999" />
+          </label>
+          <div class="form-row">
+            <label>Tratamento
+              <select name="tratamento">
+                <option>Avaliação odontológica</option><option>Odontopediatria (Apta Kids)</option><option>Atendimento com sedação</option><option>Ortodontia</option>
+                <option>Implantes</option><option>Clareamento dental</option><option>Restauração</option><option>Cirurgia</option><option>Urgência</option>
+              </select>
+            </label>
+            <label>Período
+              <select name="periodo"><option>Manhã</option><option>Tarde</option><option>Noite</option><option>Agora (urgência)</option></select>
+            </label>
+          </div>
+          <p class="form-error" id="formError" role="alert"></p>
+          <button type="submit" class="btn btn-primary btn-lg magnetic">Enviar pelo WhatsApp <span>↗</span></button>
+        </form>
+
+        <div class="contact reveal" id="contato">
+          <span class="eyebrow">Contato</span>
+          <dl class="info">
+            <dt>Endereço</dt><dd>Av. Gen. Ataíde Teive, 6057 – Cambará<br>Boa Vista – RR, 69313-432</dd>
+            <dt>WhatsApp</dt><dd><a href="tel:+5595991414735">(95) 99141-4735</a></dd>
+            <dt>Horário</dt><dd>Aberto 24 horas</dd>
+            <dt>Instagram</dt><dd><a href="https://www.instagram.com/apta.odonto/" target="_blank" rel="noopener">@apta.odonto</a></dd>
+          </dl>
+          <div class="map">
+            <iframe title="Mapa da Apta Odonto" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=Apta+Odonto,+Av.+Gen.+Ata%C3%ADde+Teive,+6057,+Boa+Vista+RR&output=embed"></iframe>
+          </div>
+          <a class="link-arrow" href="https://www.google.com/maps/search/?api=1&query=Apta+Odonto,+Av.+Gen.+Ata%C3%ADde+Teive,+6057,+Boa+Vista+RR" target="_blank" rel="noopener">Como chegar <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <a href="#inicio" class="brand"><img src="assets/logo.svg" alt="Apta Odonto" width="93" height="48" loading="lazy" /></a>
+      <a href="https://www.instagram.com/apta.odonto/" target="_blank" rel="noopener">@apta.odonto</a>
+      <p>© <span id="year"></span> Apta Odonto · Boa Vista – RR<br><small>Responsável técnica: Dra. Nayara Matias · CRO/RR 1091 · EPAO 180</small></p>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/5595991414735" class="wa-float" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+  </a>
+
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>
