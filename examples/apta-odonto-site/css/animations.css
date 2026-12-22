@@ -113,6 +113,7 @@ h2 em { background-size: 200% 100% !important; animation: shimmer 7s linear infi
 .tilt { position: relative; transform-style: preserve-3d; }
 .tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .2), transparent 45%); }
 .tilt:hover::after { opacity: 1; }
+.member.tilt::after { content: none; } /* nas fotos da equipe a luz só embaçava o rosto */
 .service { transition: box-shadow .3s; }
 .service .corner { transition: transform .3s; }
 .service:hover .corner { transform: translate(3px, -3px) scale(1.2); }
