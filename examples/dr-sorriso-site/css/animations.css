@@ -78,7 +78,7 @@
 @keyframes acende { 0% { opacity: 0; } 9% { opacity: .8; } 14% { opacity: .08; } 26% { opacity: .95; } 32% { opacity: .3; } 46%, 100% { opacity: 1; } }
 
 /* ---------- Entradas ao rolar ---------- */
-.reveal { transition: opacity .9s ease, transform .9s cubic-bezier(.2, .8, .2, 1); }
+.reveal { transition: opacity .9s ease, transform .9s cubic-bezier(.2, .8, .2, 1), box-shadow .3s; }
 .js .feature-img { clip-path: inset(100% 0 0 0 round 14px); transition: clip-path 1.2s cubic-bezier(.77, 0, .18, 1), transform .2s ease; }
 .js .feature.visible .feature-img { clip-path: inset(0 0 0 0 round 14px); }
 .js .d { stroke-dasharray: 460; stroke-dashoffset: 460; transition: stroke-dashoffset 2s ease .35s; }
@@ -122,7 +122,6 @@ h2 em { background-size: 200% 100% !important; animation: shimmer 7s linear infi
 .tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .2), transparent 45%); }
 .tilt:hover::after { opacity: 1; }
 .member.tilt::after { content: none; }
-.service { transition: box-shadow .3s; }
 .service .corner { transition: transform .3s; }
 .service:hover .corner { transform: translate(3px, -3px) scale(1.2); }
 .service-img svg { transition: transform .6s cubic-bezier(.2, .8, .2, 1); }

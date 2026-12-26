@@ -172,16 +172,17 @@
   })();
 
   // ---------- Cards com inclinação 3D e reflexo ----------
+  var ENTRADA = 'opacity .9s ease, clip-path 1.2s cubic-bezier(.77, 0, .18, 1), box-shadow .3s, transform '; // o mouse em cima não corta a entrada do card
   document.querySelectorAll('.tilt').forEach(function (el) {
     el.addEventListener('mousemove', function (e) {
       var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       var k = el.classList.contains('member') ? 4 : 10; // o card largo gira menos
-      el.style.transition = 'transform .12s ease-out';
+      el.style.transition = ENTRADA + '.12s ease-out';
       el.style.transform = 'perspective(800px) rotateY(' + (x - 0.5) * k + 'deg) rotateX(' + (0.5 - y) * k + 'deg) translateY(-4px)';
       el.style.setProperty('--mx', x * 100 + '%'); el.style.setProperty('--my', y * 100 + '%');
     });
     el.addEventListener('mouseleave', function () {
-      el.style.transition = 'transform .6s cubic-bezier(.2,.8,.2,1)';
+      el.style.transition = ENTRADA + '.6s cubic-bezier(.2,.8,.2,1)';
       el.style.transform = '';
     });
   });
