@@ -142,7 +142,7 @@
     header.classList.toggle('hide', y > lastY && y > 400 && !menu.classList.contains('open'));
     lastY = y;
     var r = facade.parentNode.getBoundingClientRect(), h = innerHeight;
-    var n = limit((h - r.height * 0.7 - r.top) / (h * 0.57 - r.height * 0.2), 0, 1); // é noite até 70% da fachada aparecer; é dia logo depois de ela centralizar
+    var n = limit((h - r.height * 0.7 - r.top) / (h * 0.5 - r.height * 0.2), 0, 1); // é noite até 70% da fachada aparecer; é dia quando ela centraliza
     if (n !== day) {
       day = n;
       facade.style.setProperty('--d', n.toFixed(3));
