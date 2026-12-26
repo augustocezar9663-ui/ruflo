@@ -18,6 +18,8 @@
 .p2 { stroke-width: 28; --t: .4s; --d: .82s; }
 .pl { stroke-width: 40; animation-timing-function: linear; }
 @keyframes escreve { to { stroke-dashoffset: 0; } }
+.tampa { animation: some .06s .8s forwards; } /* esconde a ponta do segundo traço até a caneta chegar nela */
+@keyframes some { to { opacity: 0; } }
 .preloader.done { pointer-events: none; }
 .preloader.done .pre-lines { animation: none; clip-path: none; }
 .preloader.done .pre-full { animation: none; opacity: 1; }
