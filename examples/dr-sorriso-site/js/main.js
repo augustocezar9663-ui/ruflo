@@ -7,9 +7,12 @@
   // Ano no rodapé
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Header com fundo ao rolar
-  var header = document.getElementById('header');
-  function onScroll() { header.classList.toggle('scrolled', window.scrollY > 30); }
+  // Header com fundo ao rolar; no celular, o botão flutuante só aparece depois do botão principal
+  var header = document.getElementById('header'), hero = document.getElementById('inicio');
+  function onScroll() {
+    header.classList.toggle('scrolled', window.scrollY > 30);
+    document.body.classList.toggle('desceu', window.scrollY > hero.offsetHeight * 0.55);
+  }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 

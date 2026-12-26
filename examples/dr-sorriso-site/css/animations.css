@@ -46,6 +46,8 @@
 .js body.loaded .intro { opacity: 1; transform: none; transition-delay: .5s; }
 .js body.loaded .lead.intro { transition-delay: 1.05s; }
 .js body.loaded .hero-row.intro { transition-delay: 1.25s; }
+.js .hero-text::before, .js .hero-text::after { opacity: 0; transition: opacity 1.8s ease 1.2s; }
+.js body.loaded .hero-text::before, .js body.loaded .hero-text::after { opacity: 1; }
 
 /* ---------- Fachada ao amanhecer (o JS move o sol, as sombras e o letreiro) ---------- */
 .js .dawn { opacity: .9; }
@@ -151,6 +153,10 @@ h2 em { background-size: 200% 100% !important; animation: shimmer 7s linear infi
 .round::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1px solid var(--gold-light); animation: pulse 2.4s ease-out infinite; }
 @keyframes pulse { 0% { opacity: .9; transform: scale(.9); } 100% { opacity: 0; transform: scale(1.45); } }
 .wa-float { box-shadow: 0 8px 26px rgba(8, 12, 18, .35); }
+@media (max-width: 600px) {
+  .js .wa-float { opacity: 0; visibility: hidden; transform: translateY(26px); transition: opacity .35s, transform .35s, visibility 0s .35s; }
+  .js .desceu .wa-float { opacity: 1; visibility: visible; transform: none; transition: opacity .35s, transform .35s; }
+}
 .wa-float::before { content: ""; position: absolute; inset: 0; border-radius: 50%; animation: waPulse 2.4s ease-out infinite; }
 @keyframes waPulse { 0% { box-shadow: 0 0 0 0 rgba(53, 180, 74, .6); } 100% { box-shadow: 0 0 0 18px rgba(53, 180, 74, 0); } }
 .stats strong { background-size: 200% 100%; animation: shimmer 7s linear infinite; }
@@ -169,7 +175,7 @@ h2 em { background-size: 200% 100% !important; animation: shimmer 7s linear infi
   html { scroll-behavior: auto; }
   .js .preloader, .cursor-glow, .sign-sweep, .onda { display: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .js .reveal, .js .intro, .js .sign, .js .sign-shadow, .js .claro, .js .led path, .js .ouro-luz, .js .pontos, .js .canopy::before { opacity: 1 !important; }
+  .js .hero-text::before, .js .hero-text::after, .js .reveal, .js .intro, .js .sign, .js .sign-shadow, .js .claro, .js .led path, .js .ouro-luz, .js .pontos, .js .canopy::before { opacity: 1 !important; }
   .js .reveal, .js .intro, .js .split-lines .line > span { transform: none; }
   .js .script { -webkit-mask-image: none; mask-image: none; }
   .js .dawn, .hero .star { opacity: 0; }
