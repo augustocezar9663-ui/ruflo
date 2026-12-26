@@ -141,9 +141,8 @@
     progress.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
     header.classList.toggle('hide', y > lastY && y > 400 && !menu.classList.contains('open'));
     lastY = y;
-    var r = facade.parentNode.getBoundingClientRect();
-    var p = (innerHeight - r.top) / (innerHeight + r.height);            // 0 entrando, 1 saindo
-    var n = limit((p - 0.2) / 0.27, 0, 1);
+    var r = facade.parentNode.getBoundingClientRect(), h = innerHeight;
+    var n = limit((h - r.height * 0.7 - r.top) / (h * 0.57 - r.height * 0.2), 0, 1); // é noite até 70% da fachada aparecer; é dia logo depois de ela centralizar
     if (n !== day) {
       day = n;
       facade.style.setProperty('--d', n.toFixed(3));
